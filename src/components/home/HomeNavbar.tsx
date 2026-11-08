@@ -5,19 +5,37 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
-export function HomeNavbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export interface NavLinkItem {
+  title: string;
+  href: string;
+}
 
-  const navLinks = [
-    { title: "Home", href: "/" },
-    { title: "About Us", href: "/about" },
-    { title: "Solutions", href: "#solutions" },
-    { title: "Reviews", href: "#reviews" },
-    { title: "Pricing", href: "#pricing" },
-    { title: "Policies", href: "/policies" },
-    { title: "FAQ", href: "/faq" },
-    { title: "Contact", href: "/contact" },
-  ];
+export const secondaryNavLinks: NavLinkItem[] = [
+  { title: "Home", href: "/" },
+  { title: "About", href: "/about" },
+  { title: "Policies", href: "/policies" },
+  { title: "FAQ", href: "/faq" },
+  { title: "Contact", href: "/contact" },
+];
+
+export const defaultHomeNavLinks: NavLinkItem[] = [
+  { title: "Home", href: "/" },
+  { title: "About Us", href: "/about" },
+  { title: "Solutions", href: "/#solutions" },
+  { title: "Reviews", href: "/#reviews" },
+  { title: "Pricing", href: "/#pricing" },
+  { title: "Policies", href: "/policies" },
+  { title: "FAQ", href: "/faq" },
+  { title: "Contact", href: "/contact" },
+];
+
+interface HomeNavbarProps {
+  links?: NavLinkItem[];
+}
+
+export function HomeNavbar({ links }: HomeNavbarProps = {}) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navLinks = links || defaultHomeNavLinks;
 
   return (
     <nav className="fixed top-4 sm:top-6 inset-x-0 z-50 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
