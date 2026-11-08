@@ -78,7 +78,7 @@ export function AuthLayout({
 
           {/* Bottom Security / Compliance Badge */}
           <div className="mt-8 pt-4 border-t border-slate-300/60 flex items-center justify-between text-[11px] text-slate-400">
-            <span>HIPAA Compliant & ISO 27001</span>
+            <span>&copy; 2026 MedVision.ai • HIPAA Compliant</span>
             <span className="hidden sm:inline">256-Bit TLS Diagnostic Link</span>
           </div>
         </div>
