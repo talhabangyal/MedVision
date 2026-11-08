@@ -8,14 +8,11 @@ import {
   Settings,
   Bell,
   User,
-  LogOut,
   ChevronDown,
-  Activity,
   ShieldCheck,
   Stethoscope,
   Menu,
   X,
-  ExternalLink,
 } from "lucide-react";
 
 interface DashboardHeaderProps {
@@ -100,42 +97,8 @@ export function DashboardHeader({
           })}
         </nav>
 
-        {/* Right Side: Settings, Notifications, Role Switcher & Profile */}
+        {/* Right Side: Settings, Notifications & Profile */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Quick Role Switcher Pill */}
-          <div className="hidden md:flex items-center p-1 rounded-full bg-slate-100/80 border border-slate-200/70 text-[11px] font-bold">
-            <Link
-              href="/patient/dashboard"
-              className={`px-2.5 py-1 rounded-full transition-colors ${
-                currentRole === "patient"
-                  ? "bg-white text-[#009966] shadow-xs"
-                  : "text-slate-500 hover:text-slate-900"
-              }`}
-            >
-              Patient
-            </Link>
-            <Link
-              href="/doctor/dashboard"
-              className={`px-2.5 py-1 rounded-full transition-colors ${
-                currentRole === "doctor"
-                  ? "bg-white text-[#009966] shadow-xs"
-                  : "text-slate-500 hover:text-slate-900"
-              }`}
-            >
-              Doctor
-            </Link>
-            <Link
-              href="/admin/dashboard"
-              className={`px-2.5 py-1 rounded-full transition-colors ${
-                currentRole === "admin"
-                  ? "bg-white text-[#009966] shadow-xs"
-                  : "text-slate-500 hover:text-slate-900"
-              }`}
-            >
-              Admin
-            </Link>
-          </div>
-
           {/* Settings Pill */}
           <button
             type="button"
@@ -177,7 +140,7 @@ export function DashboardHeader({
             )}
           </div>
 
-          {/* User Profile Capsule with Dropdown */}
+          {/* User Profile Capsule with Dropdown (strictly contains Profile and Setting) */}
           <div className="relative">
             <button
               type="button"
@@ -202,7 +165,7 @@ export function DashboardHeader({
             </button>
 
             {profileDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-56 rounded-3xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-2xl p-2.5 space-y-1 z-50 animate-in fade-in-50 duration-150">
+              <div className="absolute right-0 mt-2 w-48 rounded-3xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-2xl p-2.5 space-y-1 z-50 animate-in fade-in-50 duration-150">
                 <div className="px-3 py-2 border-b border-slate-100">
                   <p className="text-xs font-bold text-[#373435]">{userName}</p>
                   <p className="text-[11px] text-slate-500 capitalize">{currentRole} Account</p>
@@ -210,59 +173,22 @@ export function DashboardHeader({
 
                 <div className="pt-1 space-y-0.5 text-xs font-semibold text-slate-700">
                   <Link
-                    href={`/${currentRole}/dashboard`}
+                    href="#"
                     onClick={() => setProfileDropdownOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 transition-colors"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-100/80 transition-colors"
                   >
-                    <Activity className="w-4 h-4 text-[#009966]" />
-                    <span>My Dashboard</span>
+                    <User className="w-4 h-4 text-[#009966]" />
+                    <span>Profile</span>
                   </Link>
 
-                  <div className="border-t border-slate-100 my-1 pt-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 block mb-1">
-                      Switch Role
-                    </span>
-                    <Link
-                      href="/patient/dashboard"
-                      onClick={() => setProfileDropdownOpen(false)}
-                      className={`flex items-center justify-between px-3 py-1.5 rounded-xl hover:bg-slate-100 transition-colors ${
-                        currentRole === "patient" ? "text-[#009966] font-bold" : ""
-                      }`}
-                    >
-                      <span>Patient</span>
-                      {currentRole === "patient" && <span className="text-[10px]">• Active</span>}
-                    </Link>
-                    <Link
-                      href="/doctor/dashboard"
-                      onClick={() => setProfileDropdownOpen(false)}
-                      className={`flex items-center justify-between px-3 py-1.5 rounded-xl hover:bg-slate-100 transition-colors ${
-                        currentRole === "doctor" ? "text-[#009966] font-bold" : ""
-                      }`}
-                    >
-                      <span>Medical Officer</span>
-                      {currentRole === "doctor" && <span className="text-[10px]">• Active</span>}
-                    </Link>
-                    <Link
-                      href="/admin/dashboard"
-                      onClick={() => setProfileDropdownOpen(false)}
-                      className={`flex items-center justify-between px-3 py-1.5 rounded-xl hover:bg-slate-100 transition-colors ${
-                        currentRole === "admin" ? "text-[#009966] font-bold" : ""
-                      }`}
-                    >
-                      <span>Admin</span>
-                      {currentRole === "admin" && <span className="text-[10px]">• Active</span>}
-                    </Link>
-                  </div>
-
-                  <div className="border-t border-slate-100 my-1 pt-1">
-                    <Link
-                      href="/auth/login"
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 transition-colors"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      <span>Sign Out</span>
-                    </Link>
-                  </div>
+                  <Link
+                    href="#"
+                    onClick={() => setProfileDropdownOpen(false)}
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-100/80 transition-colors"
+                  >
+                    <Settings className="w-4 h-4 text-[#009966]" />
+                    <span>Setting</span>
+                  </Link>
                 </div>
               </div>
             )}
@@ -294,15 +220,6 @@ export function DashboardHeader({
                 {item.title}
               </Link>
             ))}
-          </div>
-
-          <div className="border-t border-slate-100 pt-2 flex items-center justify-between text-xs font-bold text-slate-600">
-            <span>Switch Role:</span>
-            <div className="flex gap-2">
-              <Link href="/patient/dashboard" className="px-2.5 py-1 rounded-lg bg-slate-100 hover:text-[#009966]">Patient</Link>
-              <Link href="/doctor/dashboard" className="px-2.5 py-1 rounded-lg bg-slate-100 hover:text-[#009966]">Doctor</Link>
-              <Link href="/admin/dashboard" className="px-2.5 py-1 rounded-lg bg-slate-100 hover:text-[#009966]">Admin</Link>
-            </div>
           </div>
         </div>
       )}
