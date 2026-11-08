@@ -4,21 +4,9 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Menu, X, Home, Info, Mail, HelpCircle } from "lucide-react";
-import { PolicySidebar } from "./PolicySidebar";
 
 export function PolicyHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  React.useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileMenuOpen]);
 
   const mainNavLinks = [
     { title: "Home", href: "/", icon: Home },
@@ -77,7 +65,7 @@ export function PolicyHeader() {
             ))}
           </nav>
 
-          {/* Right Side: Back to Sign In Action Button (HIPAA telemetry pill removed from desktop view) */}
+          {/* Right Side: Back to Sign In Action Button */}
           <div className="flex items-center gap-3">
             <Link
               href="/auth/login"
@@ -90,61 +78,24 @@ export function PolicyHeader() {
         </div>
       </div>
 
-      {/* Mobile Drawer / Overlay with Proper Viewport Height & Smooth Scroll */}
+      {/* Mobile Navigation Dropdown Menu: Strictly showing Home, About Us, Contact, FAQ */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-16 bottom-0 h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] z-50 bg-[#F2F6F3]/98 backdrop-blur-2xl p-5 sm:p-6 overflow-y-auto overscroll-contain pb-32 shadow-2xl space-y-6 animate-in fade-in-50 duration-200">
-          {/* Main Navigation Links in Mobile */}
-          <div className="space-y-2">
-            <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-[#373435]/80">
-              Navigation
-            </h3>
-            <div className="grid grid-cols-2 gap-2.5">
-              {mainNavLinks.map((link) => {
-                const IconComponent = link.icon;
-                return (
-                  <Link
-                    key={link.title}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-3 rounded-2xl bg-white/80 hover:bg-white border border-white/90 text-xs font-bold text-slate-700 hover:text-[#009966] transition-all shadow-2xs"
-                  >
-                    <IconComponent className="w-4 h-4 text-[#009966]" />
-                    <span>{link.title}</span>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Legal & Clinical Policies Section in Mobile Drawer */}
-          <div className="pt-3 border-t border-slate-200/80 space-y-2">
-            <div className="flex items-center justify-between px-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#373435]/80">
-                Policies &amp; Legal
-              </span>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-xs text-[#009966] font-semibold hover:underline cursor-pointer"
-              >
-                Close Menu
-              </button>
-            </div>
-            <div className="bg-white/60 backdrop-blur-md rounded-2xl p-3 border border-white/80 shadow-xs">
-              <PolicySidebar onItemClick={() => setMobileMenuOpen(false)} />
-            </div>
-          </div>
-
-          {/* Quick Sign In Action in Mobile Drawer */}
-          <div className="pt-2">
-            <Link
-              href="/auth/login"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-3 px-5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] shadow-[0_8px_20px_-4px_rgba(0,153,102,0.4)] flex items-center justify-center gap-2 active:scale-98 transition-transform"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Sign In</span>
-            </Link>
+        <div className="md:hidden border-b border-white/80 bg-white/95 backdrop-blur-2xl shadow-xl px-4 py-4 animate-in fade-in-50 duration-150">
+          <div className="grid grid-cols-2 gap-2.5">
+            {mainNavLinks.map((link) => {
+              const IconComponent = link.icon;
+              return (
+                <Link
+                  key={link.title}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-3.5 py-3 rounded-2xl bg-[#F2F6F3]/75 hover:bg-[#F2F6F3] border border-white/90 text-xs font-bold text-slate-700 hover:text-[#009966] transition-all shadow-2xs"
+                >
+                  <IconComponent className="w-4 h-4 text-[#009966]" />
+                  <span>{link.title}</span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       )}
