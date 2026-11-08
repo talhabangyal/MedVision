@@ -93,16 +93,33 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-between p-6 sm:p-12 font-sans">
-      <header className="w-full max-w-4xl flex items-center justify-between border-b border-slate-800 pb-6 mb-8">
+      <header className="w-full max-w-4xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
         <div className="flex items-center gap-3">
           <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></div>
           <h1 className="text-xl font-bold tracking-tight text-white">
-            Next.js (React) + Python (FastAPI)
+            MedVision AI <span className="text-sm font-normal text-slate-400">• Medical Image Analysis</span>
           </h1>
         </div>
-        <span className="text-xs uppercase tracking-wider font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full">
-          Vercel Deployment Ready
-        </span>
+        <div className="flex items-center gap-2.5">
+          <a
+            href="/auth/login"
+            className="text-xs font-semibold bg-[#1E4D38] hover:bg-[#163B2B] text-white px-3.5 py-1.5 rounded-full transition-colors"
+          >
+            Sign In ↗
+          </a>
+          <a
+            href="/auth/signup"
+            className="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-1.5 rounded-full transition-colors border border-slate-700"
+          >
+            Sign Up
+          </a>
+          <a
+            href="/auth/forgot-password"
+            className="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-1.5 rounded-full transition-colors border border-slate-700"
+          >
+            Forgot Password
+          </a>
+        </div>
       </header>
 
       <main className="w-full max-w-4xl flex-1 flex flex-col gap-8">

@@ -1,0 +1,166 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { User, Mail, Lock, ShieldCheck } from "lucide-react";
+import {
+  AuthLayout,
+  AuthInput,
+  AuthRoleSelector,
+  SocialAuthButtons,
+  AuthButton,
+} from "@/components/auth";
+
+export default function SignUpPage() {
+  const [role, setRole] = useState("radiologist");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [agreeTerms, setAgreeTerms] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage("");
+
+    if (!name.trim()) {
+      setErrorMessage("Please enter your full name.");
+      return;
+    }
+    if (!email.trim()) {
+      setErrorMessage("Please enter your hospital or institutional email.");
+      return;
+    }
+    if (password.length < 8) {
+      setErrorMessage("Password must be at least 8 characters.");
+      return;
+    }
+    if (!agreeTerms) {
+      setErrorMessage("Please accept the HIPAA & Medical Data Privacy Agreement.");
+      return;
+    }
+
+    setIsLoading(true);
+    // Simulate signup registration for medical imaging platform
+    setTimeout(() => {
+      setIsLoading(false);
+      alert(
+        `Account created successfully for ${name} (${email}) as ${role.toUpperCase()}!`
+      );
+    }, 1200);
+  };
+
+  return (
+    <AuthLayout
+      title="Create Account"
+      subtitle="Register your credentials for clinical imaging and analysis"
+      quote={{
+        text: "The volumetric rendering and automated tumor segmentation features in MedVision accelerated our clinical trials significantly. Onboarding our entire research lab took just minutes.",
+        author: "Prof. Marcus Thorne",
+        role: "Head of Computational Pathology, Oxford Medical Science",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=160&h=160",
+      }}
+    >
+      <form onSubmit={handleSubmit} className="space-y-3.5">
+        {/* Role Selector matching reference image */}
+        <AuthRoleSelector
+          selectedRole={role}
+          onChange={setRole}
+          options={[
+            { id: "radiologist", label: "As a Clinician" },
+            { id: "researcher", label: "As a Researcher" },
+          ]}
+        />
+
+        {/* Social / Institutional Sign Up */}
+        <SocialAuthButtons
+          rolePrefix="Sign up"
+          onGoogleClick={() => alert("Signing up via Google Workspace...")}
+          onAppleClick={() => alert("Signing up via Hospital Institutional SSO...")}
+        />
+
+        {/* Name Input */}
+        <AuthInput
+          label="Full Name"
+          required
+          type="text"
+          placeholder="Dr. Alexander Reed"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          leftIcon={<User className="w-4 h-4" />}
+        />
+
+        {/* Email Input */}
+        <AuthInput
+          label="Institutional Email"
+          required
+          type="email"
+          placeholder="alex.reed@medical.org"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          leftIcon={<Mail className="w-4 h-4" />}
+        />
+
+        {/* Password Input */}
+        <AuthInput
+          label="Password"
+          required
+          type="password"
+          placeholder="At least 8 characters"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          leftIcon={<Lock className="w-4 h-4" />}
+        />
+
+        {/* Medical & HIPAA Agreement Checkbox */}
+        <label className="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={agreeTerms}
+            onChange={(e) => setAgreeTerms(e.target.checked)}
+            className="mt-0.5 w-4 h-4 rounded text-[#1E4D38] border-slate-300 focus:ring-[#1E4D38] cursor-pointer"
+          />
+          <span className="text-[11px] text-slate-500 leading-snug">
+            I agree to the{" "}
+            <span className="text-[#1E4D38] font-semibold underline">
+              HIPAA Privacy Standards
+            </span>{" "}
+            and{" "}
+            <span className="text-[#1E4D38] font-semibold underline">
+              Terms of Clinical Use
+            </span>
+            .
+          </span>
+        </label>
+
+        {errorMessage && (
+          <p className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
+            {errorMessage}
+          </p>
+        )}
+
+        {/* Submit Button */}
+        <div className="pt-2">
+          <AuthButton type="submit" isLoading={isLoading}>
+            Create Account
+          </AuthButton>
+        </div>
+
+        {/* Footer Link */}
+        <div className="text-center pt-2">
+          <p className="text-xs text-slate-600">
+            Already have an account?{" "}
+            <Link
+              href="/auth/login"
+              className="text-[#1E4D38] hover:text-[#143526] font-semibold hover:underline"
+            >
+              Sign In
+            </Link>
+          </p>
+        </div>
+      </form>
+    </AuthLayout>
+  );
+}
