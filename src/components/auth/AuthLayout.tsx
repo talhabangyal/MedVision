@@ -36,33 +36,33 @@ export function AuthLayout({
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-[#121B17] flex items-center justify-center p-3 sm:p-6 md:p-10 font-sans select-none">
-      {/* Dynamic Apple-style Liquid Ambient Mesh Background tuned to Logo Colors (#009966 and #ED3237) */}
+    <div className="relative min-h-screen w-full overflow-hidden bg-[#F2F6F3] flex items-center justify-center p-3 sm:p-6 md:p-10 font-sans select-none">
+      {/* Light Apple-style Liquid Ambient Mesh Background tuned to Logo Colors (#009966 and #ED3237) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Deep charcoal-jade fluid base */}
-        <div className="absolute inset-0 bg-radial from-[#1A2E26] via-[#121B17] to-[#0A100D]" />
+        {/* Soft pearl jade-white fluid base */}
+        <div className="absolute inset-0 bg-radial from-[#FFFFFF] via-[#F1F6F3] to-[#DFEBE4]" />
 
         {/* Ambient Blurred Liquid Glowing Orbs */}
-        <div className="absolute -top-32 -left-32 w-[540px] h-[540px] rounded-full bg-[#009966]/25 blur-[120px] mix-blend-screen animate-pulse" />
-        <div className="absolute top-1/3 -right-28 w-[580px] h-[580px] rounded-full bg-[#009966]/20 blur-[130px] mix-blend-screen" />
-        <div className="absolute -bottom-40 left-1/3 w-[520px] h-[520px] rounded-full bg-[#ED3237]/15 blur-[130px] mix-blend-screen" />
-        <div className="absolute top-1/2 left-1/4 w-[400px] h-[400px] rounded-full bg-[#009966]/15 blur-[100px] mix-blend-screen" />
+        <div className="absolute -top-32 -left-32 w-[540px] h-[540px] rounded-full bg-[#009966]/15 blur-[120px] mix-blend-multiply animate-pulse" />
+        <div className="absolute top-1/3 -right-28 w-[580px] h-[580px] rounded-full bg-[#009966]/12 blur-[130px] mix-blend-multiply" />
+        <div className="absolute -bottom-40 left-1/3 w-[520px] h-[520px] rounded-full bg-[#ED3237]/10 blur-[130px] mix-blend-multiply" />
+        <div className="absolute top-1/2 left-1/4 w-[400px] h-[400px] rounded-full bg-[#00A870]/10 blur-[100px] mix-blend-multiply" />
 
-        {/* Delicate glass noise texture overlay */}
+        {/* Subtle glass grain texture overlay */}
         <div
-          className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none"
+          className="absolute inset-0 opacity-[0.025] mix-blend-overlay pointer-events-none"
           style={{
-            backgroundImage: `radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px)`,
+            backgroundImage: `radial-gradient(rgba(0,0,0,0.8) 1px, transparent 1px)`,
             backgroundSize: "24px 24px",
           }}
         />
       </div>
 
-      {/* Master Apple Liquid Glass Container */}
-      <div className="relative z-10 w-full max-w-[1240px] min-h-[760px] rounded-[36px] sm:rounded-[44px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 backdrop-blur-[50px] bg-white/[0.72] border border-white/70 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.45),_inset_0_1px_2px_rgba(255,255,255,0.9),_inset_0_-1px_1px_rgba(0,0,0,0.05)]">
+      {/* Master Apple Liquid Glass Container (Light Theme) */}
+      <div className="relative z-10 w-full max-w-[1240px] min-h-[760px] rounded-[36px] sm:rounded-[44px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 backdrop-blur-[50px] bg-white/[0.78] border border-white/90 shadow-[0_25px_80px_-15px_rgba(0,40,25,0.08),_0_10px_25px_-5px_rgba(0,0,0,0.03),_inset_0_1px_2px_rgba(255,255,255,1),_inset_0_-1px_1px_rgba(0,0,0,0.02)]">
         
         {/* Left Column: Glass Form & Navigation */}
-        <div className="lg:col-span-6 bg-white/[0.45] backdrop-blur-[35px] p-6 sm:p-10 md:p-14 flex flex-col justify-between relative border-b lg:border-b-0 lg:border-r border-white/60">
+        <div className="lg:col-span-6 bg-white/[0.55] backdrop-blur-[35px] p-6 sm:p-10 md:p-14 flex flex-col justify-between relative border-b lg:border-b-0 lg:border-r border-slate-200/50">
           
           {/* Brand Logo Header - NO BACKGROUND ON LOGO */}
           <div className="flex items-center justify-between mb-8">
@@ -104,17 +104,17 @@ export function AuthLayout({
           </div>
 
           {/* Bottom Copyright - Centered without extra text */}
-          <div className="mt-8 pt-4 border-t border-slate-300/50 flex items-center justify-center text-[11px] text-slate-500 text-center font-medium">
+          <div className="mt-8 pt-4 border-t border-slate-200/60 flex items-center justify-center text-[11px] text-slate-500 text-center font-medium">
             <span suppressHydrationWarning>&copy; {year} copyright Medvision.ai</span>
           </div>
         </div>
 
         {/* Right Column: Liquid Glass Testimonial & Architectural Illustration */}
-        <div className="hidden lg:flex lg:col-span-6 bg-gradient-to-br from-white/[0.25] via-white/[0.15] to-[#009966]/[0.06] backdrop-blur-[35px] p-10 md:p-14 flex-col justify-between relative overflow-hidden">
+        <div className="hidden lg:flex lg:col-span-6 bg-gradient-to-br from-white/[0.45] via-white/[0.25] to-[#009966]/[0.05] backdrop-blur-[35px] p-10 md:p-14 flex-col justify-between relative overflow-hidden">
           
           {/* Floating Liquid Glass Testimonial Card */}
           <div className="w-full max-w-md mx-auto pt-4 z-10">
-            <div className="p-7 rounded-[32px] bg-white/[0.55] backdrop-blur-2xl border border-white/80 shadow-[0_20px_50px_rgba(0,0,0,0.06),_inset_0_1px_2px_rgba(255,255,255,0.95)] transition-all hover:bg-white/[0.62]">
+            <div className="p-7 rounded-[32px] bg-white/[0.75] backdrop-blur-2xl border border-white/95 shadow-[0_20px_50px_rgba(0,0,0,0.04),_inset_0_1px_2px_rgba(255,255,255,1)] transition-all hover:bg-white/[0.82]">
               {/* Crimson Accent Quote Mark matching logo's #ED3237 */}
               <div className="text-[#ED3237] font-serif text-5xl leading-none select-none mb-2 drop-shadow-xs">
                 “

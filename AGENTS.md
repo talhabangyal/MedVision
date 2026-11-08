@@ -53,18 +53,18 @@ All UI elements, charts, buttons, highlights, borders, and ambient lighting **mu
 
 This project implements an **Apple Liquid Glass (visionOS / macOS Sequoia)** glassmorphic aesthetic. Every new screen, dialog, modal, and card must follow this structure:
 
-### 3.1. Ambient Liquid Mesh Backdrop
-Glassmorphism requires a rich, colored backdrop to refract light. Always include the ambient luminous canvas:
-- **Base Canvas:** Deep charcoal-jade fluid mesh (`#121B17` via `#1A2E26` to `#0A100D`).
+### 3.1. Ambient Liquid Mesh Backdrop (Light Theme)
+Glassmorphism requires a rich, colored backdrop to refract light. The light canvas provides an ultra-clean, clinical aesthetic:
+- **Base Canvas:** Soft pearl jade-white fluid mesh (`#FFFFFF` via `#F1F6F3` to `#DFEBE4`).
 - **Luminous Blurred Orbs:**
-  - Emerald Orb: `bg-[#009966]/25 blur-[120px]`
-  - Pulse Crimson Glow: `bg-[#ED3237]/15 blur-[130px]`
-  - Secondary Emerald Orb: `bg-[#009966]/20 blur-[130px]`
-- **Subtle Glass Grain:** Fine overlay with `radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px)` at 3% opacity.
+  - Emerald Orb: `bg-[#009966]/15 blur-[120px] mix-blend-multiply`
+  - Pulse Crimson Glow: `bg-[#ED3237]/10 blur-[130px] mix-blend-multiply`
+  - Secondary Emerald Orb: `bg-[#009966]/12 blur-[130px] mix-blend-multiply`
+- **Subtle Glass Grain:** Fine overlay with `radial-gradient(rgba(0,0,0,0.8) 1px, transparent 1px)` at 2.5% opacity.
 
 ### 3.2. Master Liquid Glass Shell
-- **Classes:** `backdrop-blur-[50px] bg-white/[0.72] border border-white/70 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.45),_inset_0_1px_2px_rgba(255,255,255,0.9),_inset_0_-1px_1px_rgba(0,0,0,0.05)] rounded-[36px] sm:rounded-[44px]`
-- **Internal Panels:** `bg-white/[0.45] backdrop-blur-[35px] border-white/60`
+- **Classes:** `backdrop-blur-[50px] bg-white/[0.78] border border-white/90 shadow-[0_25px_80px_-15px_rgba(0,40,25,0.08),_0_10px_25px_-5px_rgba(0,0,0,0.03),_inset_0_1px_2px_rgba(255,255,255,1),_inset_0_-1px_1px_rgba(0,0,0,0.02)] rounded-[36px] sm:rounded-[44px]`
+- **Internal Panels:** `bg-white/[0.55] backdrop-blur-[35px] border-slate-200/50`
 
 ### 3.3. Form Component Specifications
 1. **Liquid Glass Inputs (`AuthInput`):**
