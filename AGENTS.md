@@ -141,7 +141,16 @@ npm run build      # Production Next.js build (Turbopack + TypeScript checks)
 4. **Auth Root (`/auth`):**
    - Redirects cleanly to `/auth/login`.
 
-### 4.3. Policies & Legal System (`src/app/policies/` & `src/components/policies/`)
+### 4.4. Role-Based Dashboards (`src/app/patient/`, `src/app/doctor/`, `src/app/admin/` & `src/components/dashboard/`)
+- Bento-grid medical dashboard inspired by modern visual productivity design adhering to the Apple Liquid Glass aesthetic:
+  - **Shared Dashboard Header (`DashboardHeader.tsx`):** Floating liquid glass pill navbar with transparent floating logo, role indicator badge, active role tab, settings, interactive notifications dropdown with unread alert badge, and multi-role switcher menu.
+  - **Modular Bento View (`BentoDashboardView.tsx`):** Universal dashboard layout with horizontal segmented progress pill, 3 prominent telemetry counters, left profile card with expandable accordion, center-left weekly bar chart with highlighted active day & tooltip, center circular stopwatch dial with live play/pause timer, center calendar schedule with overlapping attendee avatars, right task progress bar, and floating high-contrast dark checklist card (`bg-[#252324]`).
+  - **Patient Dashboard (`/patient/dashboard`):** Tailored for patients (Sarah Jenkins) tracking scans on file, plain-language brain MRI explanations, fasting timer, telehealth consultations with Dr. Elena Vance, and pre-scan checklist.
+  - **Doctor Dashboard (`/doctor/dashboard`):** Tailored for radiologists (Dr. Elena Vance) with emergency/pre-read ratio bars, studies read (78), pre-segmented scans (56), verified reports (203), Barco 12MP reading station, tumor board schedule, study review timer, and priority diagnostic queue.
+  - **Admin Dashboard (`/admin/dashboard`):** Tailored for hospital systems administrators (Marcus Thorne) tracking hospital PACS nodes (42), clinicians (128), daily studies (1.8K), Epic Radiant WADO-RS relays, 99.98% fluid compute uptime, and HIPAA security audit tasks.
+  - **Root Redirects:** `/patient` -> `/patient/dashboard`, `/doctor` -> `/doctor/dashboard`, `/admin` -> `/admin/dashboard`.
+
+### 4.5. Policies & Legal System (`src/app/policies/` & `src/components/policies/`)
 - Categorized left navigation sidebar based on reference layout:
   - **User Agreements:** Terms of Service (`/policies/terms`), Terms of Clinical Use (`/policies/clinical-terms`).
   - **Privacy and Data Protection:** Privacy Policy (`/policies/privacy`), Cookies Policy (`/policies/cookies`), HIPAA Privacy Standards (`/policies/hipaa`).
