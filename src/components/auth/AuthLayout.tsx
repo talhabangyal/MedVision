@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Activity } from "lucide-react";
+import Image from "next/image";
 import { MedicalAuthIllustration } from "./AuthIllustration";
 
 interface AuthLayoutProps {
@@ -43,17 +43,14 @@ export function AuthLayout({
               href="/"
               className="flex items-center gap-2.5 text-slate-900 group"
             >
-              <div className="w-8 h-8 rounded-xl bg-[#1E4D38] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
-                <Activity className="w-4 h-4 text-emerald-300" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-bold text-lg tracking-tight text-[#1E4D38] leading-none">
-                  MedVision<span className="text-emerald-600">.ai</span>
-                </span>
-                <span className="text-[10px] text-slate-500 font-medium uppercase tracking-wider mt-0.5">
-                  Medical Imaging Suite
-                </span>
-              </div>
+              <Image
+                src="/logo/logo.svg"
+                alt="Medical Image Analysis Logo"
+                width={170}
+                height={45}
+                priority
+                className="h-8 sm:h-9 w-auto max-w-[180px] object-contain group-hover:opacity-90 transition-opacity"
+              />
             </Link>
 
             <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 bg-emerald-100/70 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">

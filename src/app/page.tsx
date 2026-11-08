@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
 
 interface HealthData {
   status: string;
@@ -95,10 +97,25 @@ export default function Home() {
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-between p-6 sm:p-12 font-sans">
       <header className="w-full max-w-4xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
         <div className="flex items-center gap-3">
-          <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></div>
-          <h1 className="text-xl font-bold tracking-tight text-white">
-            MedVision AI <span className="text-sm font-normal text-slate-400">• Medical Image Analysis</span>
-          </h1>
+          <Link
+            href="/"
+            className="bg-white hover:bg-slate-100 px-3 py-1.5 rounded-xl transition-all shadow-xs flex items-center"
+          >
+            <Image
+              src="/logo/logo.svg"
+              alt="Medical Image Analysis Logo"
+              width={140}
+              height={36}
+              priority
+              className="h-7 w-auto object-contain"
+            />
+          </Link>
+          <div className="hidden sm:flex items-center gap-2">
+            <span className="text-slate-600">•</span>
+            <span className="text-xs text-slate-400 font-medium">
+              Medical Image Analysis Suite
+            </span>
+          </div>
         </div>
         <div className="flex items-center gap-2.5">
           <a
