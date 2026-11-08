@@ -41,8 +41,8 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Floating Navbar with Book Demo Trigger */}
-      <HomeNavbar onBookDemo={() => setIsDemoModalOpen(true)} />
+      {/* Floating Navbar */}
+      <HomeNavbar />
 
       {/* Main Sections */}
       <main className="relative z-10">

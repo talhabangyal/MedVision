@@ -5,11 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
-interface HomeNavbarProps {
-  onBookDemo?: () => void;
-}
-
-export function HomeNavbar({ onBookDemo }: HomeNavbarProps) {
+export function HomeNavbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
@@ -41,26 +37,15 @@ export function HomeNavbar({ onBookDemo }: HomeNavbarProps) {
 
         {/* Desktop Links */}
         <div className="hidden lg:flex items-center gap-1 xl:gap-2">
-          {navLinks.map((item) =>
-            item.action ? (
-              <button
-                key={item.title}
-                type="button"
-                onClick={item.action}
-                className="px-3 py-1.5 rounded-full text-xs font-bold text-[#009966] hover:bg-[#009966]/10 transition-all duration-150 cursor-pointer"
-              >
-                {item.title}
-              </button>
-            ) : (
-              <Link
-                key={item.title}
-                href={item.href!}
-                className="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#009966] hover:bg-slate-100/60 transition-all duration-150"
-              >
-                {item.title}
-              </Link>
-            )
-          )}
+          {navLinks.map((item) => (
+            <Link
+              key={item.title}
+              href={item.href}
+              className="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#009966] hover:bg-slate-100/60 transition-all duration-150"
+            >
+              {item.title}
+            </Link>
+          ))}
         </div>
 
         {/* Right CTA Button & Mobile Toggle */}
@@ -92,30 +77,16 @@ export function HomeNavbar({ onBookDemo }: HomeNavbarProps) {
       {mobileMenuOpen && (
         <div className="lg:hidden mt-2 p-4 rounded-3xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-xl space-y-1 animate-in fade-in-50 duration-150">
           <div className="grid grid-cols-2 gap-1.5">
-            {navLinks.map((item) =>
-              item.action ? (
-                <button
-                  key={item.title}
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    item.action!();
-                  }}
-                  className="px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#009966] bg-[#009966]/10 hover:bg-[#009966]/20 transition-colors text-left cursor-pointer"
-                >
-                  {item.title}
-                </button>
-              ) : (
-                <Link
-                  key={item.title}
-                  href={item.href!}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:text-[#009966] hover:bg-slate-100/80 transition-colors"
-                >
-                  {item.title}
-                </Link>
-              )
-            )}
+            {navLinks.map((item) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:text-[#009966] hover:bg-slate-100/80 transition-colors"
+              >
+                {item.title}
+              </Link>
+            ))}
           </div>
         </div>
       )}
