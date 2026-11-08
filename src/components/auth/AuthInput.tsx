@@ -51,7 +51,7 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
 
         <div className="relative flex items-center group">
           {leftIcon && (
-            <div className="absolute inset-y-0 left-4 flex items-center justify-center pointer-events-none text-slate-400 group-focus-within:text-[#009966] transition-colors">
+            <div className="absolute inset-y-0 left-4 flex items-center justify-center pointer-events-none text-slate-900 group-focus-within:text-[#009966] transition-colors">
               {leftIcon}
             </div>
           )}

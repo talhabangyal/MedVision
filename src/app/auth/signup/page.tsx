@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { User, Mail, Lock, ShieldCheck } from "lucide-react";
+import { User, Mail, Lock, ShieldCheck, Stethoscope, Hospital } from "lucide-react";
 import {
   AuthLayout,
   AuthInput,
@@ -14,6 +14,8 @@ import {
 export default function SignUpPage() {
   const [role, setRole] = useState("patient");
   const [name, setName] = useState("");
+  const [specialization, setSpecialization] = useState("");
+  const [hospitalName, setHospitalName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [agreeTerms, setAgreeTerms] = useState(true);
@@ -28,8 +30,22 @@ export default function SignUpPage() {
       setErrorMessage("Please enter your full name.");
       return;
     }
+    if (role === "medical_officer") {
+      if (!specialization.trim()) {
+        setErrorMessage("Please enter your medical specialization.");
+        return;
+      }
+      if (!hospitalName.trim()) {
+        setErrorMessage("Please enter your hospital or institution name.");
+        return;
+      }
+    }
     if (!email.trim()) {
-      setErrorMessage("Please enter your hospital or institutional email.");
+      setErrorMessage(
+        role === "medical_officer"
+          ? "Please enter your hospital or institutional email."
+          : "Please enter your email address."
+      );
       return;
     }
     if (password.length < 8) {
@@ -45,8 +61,12 @@ export default function SignUpPage() {
     // Simulate signup registration for medical imaging platform
     setTimeout(() => {
       setIsLoading(false);
+      const extraInfo =
+        role === "medical_officer"
+          ? ` [${specialization} at ${hospitalName}]`
+          : "";
       alert(
-        `Account created successfully for ${name} (${email}) as ${role.toUpperCase().replace("_", " ")}!`
+        `Account created successfully for ${name}${extraInfo} (${email}) as ${role.toUpperCase().replace("_", " ")}!`
       );
     }, 1200);
   };
@@ -86,18 +106,42 @@ export default function SignUpPage() {
           label="Full Name"
           required
           type="text"
-          placeholder="Dr. Alexander Reed"
+          placeholder={role === "medical_officer" ? "Dr. Alexander Reed" : "Alexander Reed"}
           value={name}
           onChange={(e) => setName(e.target.value)}
           leftIcon={<User className="w-[18px] h-[18px]" strokeWidth={1.8} />}
         />
 
+        {/* Dynamic Medical Officer Fields: Specialization & Hospital Name */}
+        {role === "medical_officer" && (
+          <>
+            <AuthInput
+              label="Specialization"
+              required
+              type="text"
+              placeholder="e.g. Diagnostic Radiology, Oncology"
+              value={specialization}
+              onChange={(e) => setSpecialization(e.target.value)}
+              leftIcon={<Stethoscope className="w-[18px] h-[18px]" strokeWidth={1.8} />}
+            />
+            <AuthInput
+              label="Hospital Name"
+              required
+              type="text"
+              placeholder="e.g. Johns Hopkins Hospital"
+              value={hospitalName}
+              onChange={(e) => setHospitalName(e.target.value)}
+              leftIcon={<Hospital className="w-[18px] h-[18px]" strokeWidth={1.8} />}
+            />
+          </>
+        )}
+
         {/* Email Input */}
         <AuthInput
-          label="Institutional Email"
+          label={role === "medical_officer" ? "Institutional Email" : "Email Address"}
           required
           type="email"
-          placeholder="alex.reed@medical.org"
+          placeholder={role === "medical_officer" ? "alex.reed@medical.org" : "alex@example.com"}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           leftIcon={<Mail className="w-[18px] h-[18px]" strokeWidth={1.8} />}

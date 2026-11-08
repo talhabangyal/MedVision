@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Mail, Lock } from "lucide-react";
+import { Mail, Lock, Stethoscope, Hospital } from "lucide-react";
 import {
   AuthLayout,
   AuthInput,
@@ -13,6 +13,8 @@ import {
 
 export default function LoginPage() {
   const [role, setRole] = useState("admin");
+  const [specialization, setSpecialization] = useState("");
+  const [hospitalName, setHospitalName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -21,6 +23,17 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage("");
+
+    if (role === "medical_officer") {
+      if (!specialization.trim()) {
+        setErrorMessage("Please enter your medical specialization.");
+        return;
+      }
+      if (!hospitalName.trim()) {
+        setErrorMessage("Please enter your hospital or institution name.");
+        return;
+      }
+    }
 
     if (!email || !password) {
       setErrorMessage("Please enter both email and password.");
@@ -31,7 +44,9 @@ export default function LoginPage() {
     // Simulate authentication processing for medical imaging platform
     setTimeout(() => {
       setIsLoading(false);
-      alert(`Authenticated successfully as ${role.toUpperCase().replace("_", " ")}: ${email}`);
+      const extra =
+        role === "medical_officer" ? ` (${specialization} - ${hospitalName})` : "";
+      alert(`Authenticated successfully as ${role.toUpperCase().replace("_", " ")}${extra}: ${email}`);
     }, 1000);
   };
 
@@ -51,7 +66,10 @@ export default function LoginPage() {
         {/* Role Selector: 1st Admin, 2nd Patient, 3rd Medical Officer */}
         <AuthRoleSelector
           selectedRole={role}
-          onChange={setRole}
+          onChange={(newRole) => {
+            setRole(newRole);
+            setErrorMessage("");
+          }}
           options={[
             { id: "admin", label: "Admin" },
             { id: "patient", label: "Patient" },
@@ -66,12 +84,36 @@ export default function LoginPage() {
           onAppleClick={() => alert("Initiating Hospital Institutional SSO...")}
         />
 
+        {/* Dynamic Medical Officer Fields: Specialization & Hospital Name */}
+        {role === "medical_officer" && (
+          <>
+            <AuthInput
+              label="Specialization"
+              required
+              type="text"
+              placeholder="e.g. Diagnostic Radiology, Oncology"
+              value={specialization}
+              onChange={(e) => setSpecialization(e.target.value)}
+              leftIcon={<Stethoscope className="w-[18px] h-[18px]" strokeWidth={1.8} />}
+            />
+            <AuthInput
+              label="Hospital Name"
+              required
+              type="text"
+              placeholder="e.g. Johns Hopkins Hospital"
+              value={hospitalName}
+              onChange={(e) => setHospitalName(e.target.value)}
+              leftIcon={<Hospital className="w-[18px] h-[18px]" strokeWidth={1.8} />}
+            />
+          </>
+        )}
+
         {/* Email Input */}
         <AuthInput
-          label="Email"
+          label={role === "medical_officer" ? "Institutional Email" : "Email"}
           required
           type="email"
-          placeholder="doctor@hospital.org"
+          placeholder={role === "medical_officer" ? "doctor@hospital.org" : "user@domain.com"}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           leftIcon={<Mail className="w-[18px] h-[18px]" strokeWidth={1.8} />}

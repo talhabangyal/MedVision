@@ -110,11 +110,13 @@ npm run build      # Production Next.js build (Turbopack + TypeScript checks)
 ### 4.2. Authentication System (`src/app/auth/`)
 1. **Login Page (`/auth/login`):**
    - Multi-role support: **Admin**, **Patient**, **Medical Officer** (defaults to `Admin`).
+   - Dynamic Medical Officer inputs: Selecting **Medical Officer** conditionally requests **Specialization** (`Stethoscope` icon) and **Hospital Name** (`Hospital` icon).
    - Social & Institutional SSO: Google Workspace & Hospital/Apple SSO buttons.
    - Email and Password with visibility toggle and "Forgot password?" right link.
 2. **Sign Up Page (`/auth/signup`):**
    - Strict role constraint: **Admin option is hidden**; shows only **Patient** and **Medical Officer** (defaults to `Patient`).
-   - Inputs: Full Name, Institutional Email, Password (8+ character validation).
+   - Dynamic Medical Officer inputs: Selecting **Medical Officer** dynamically reveals **Specialization** and **Hospital Name** fields with clinical validation.
+   - Inputs: Full Name, Specialization (Medical Officer only), Hospital Name (Medical Officer only), Institutional Email, Password (8+ character validation).
    - Medical Privacy & HIPAA Agreement checkbox.
 3. **Forgot Password Page (`/auth/forgot-password`):**
    - **Step 1 (Email):** Takes registered email and requests a 6-character code.
