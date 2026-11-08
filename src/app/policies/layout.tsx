@@ -1,5 +1,5 @@
 import React from "react";
-import { PolicyHeader, PolicySidebar } from "@/components/policies";
+import { PolicyHeader, PolicySidebar, PolicyMobileDropdown } from "@/components/policies";
 
 export const metadata = {
   title: "Legal Notes & Clinical Policies — MedVision AI",
@@ -33,7 +33,7 @@ export default function PoliciesLayout({
       <PolicyHeader />
 
       {/* Content Container */}
-      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
           {/* Desktop Left Sidebar matching reference image */}
           <aside className="hidden md:block md:col-span-4 lg:col-span-3">
@@ -44,6 +44,9 @@ export default function PoliciesLayout({
 
           {/* Right Main Content Card - Apple Liquid Glass Document Shell */}
           <div className="md:col-span-8 lg:col-span-9">
+            {/* Mobile View Dropdown showing all categories and links from the desktopview sidebar */}
+            <PolicyMobileDropdown />
+
             <div className="backdrop-blur-[45px] bg-white/[0.82] border border-white/90 shadow-[0_20px_60px_-15px_rgba(0,40,25,0.06),_0_10px_25px_-5px_rgba(0,0,0,0.02),_inset_0_1px_2px_rgba(255,255,255,1)] rounded-[28px] sm:rounded-[36px] p-6 sm:p-10 lg:p-12">
               {children}
             </div>
