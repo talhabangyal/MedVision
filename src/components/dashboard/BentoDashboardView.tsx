@@ -155,8 +155,8 @@ export function BentoDashboardView(props: BentoDashboardProps) {
             {/* Segmented Ratio Pill Bar (matching reference layout) */}
             <div className="space-y-1.5">
               <div className="flex items-center gap-3 text-xs font-semibold text-slate-500">
-                {props.ratioBar.map((seg) => (
-                  <span key={seg.label} className="min-w-[60px]">
+                {props.ratioBar.map((seg, idx) => (
+                  <span key={`${seg.label}-${idx}`} className="min-w-[60px]">
                     {seg.label}
                   </span>
                 ))}
@@ -166,7 +166,7 @@ export function BentoDashboardView(props: BentoDashboardProps) {
               <div className="flex items-center gap-1.5 p-1 rounded-full bg-white/70 border border-white/90 shadow-2xs backdrop-blur-md max-w-md">
                 {props.ratioBar.map((seg, idx) => (
                   <div
-                    key={seg.label}
+                    key={`${seg.label}-${idx}`}
                     className={`h-9 px-3 rounded-full flex items-center justify-center text-xs font-bold transition-all ${seg.bgClass} ${
                       seg.textClass || "text-white"
                     }`}
@@ -181,10 +181,10 @@ export function BentoDashboardView(props: BentoDashboardProps) {
 
           {/* Right Stat Numbers */}
           <div className="flex items-center gap-6 sm:gap-10 border-t lg:border-t-0 lg:border-l border-slate-200/80 pt-4 lg:pt-0 lg:pl-10">
-            {props.statCounters.map((stat) => {
+            {props.statCounters.map((stat, idx) => {
               const IconComp = stat.icon;
               return (
-                <div key={stat.label} className="space-y-1 text-left">
+                <div key={`${stat.label}-${idx}`} className="space-y-1 text-left">
                   <div className="text-3xl sm:text-4xl font-extrabold text-[#252324] tracking-tight">
                     {stat.count}
                   </div>
@@ -300,8 +300,8 @@ export function BentoDashboardView(props: BentoDashboardProps) {
 
                   {/* Bars container */}
                   <div className="flex items-end justify-between gap-2 h-28 pt-2">
-                    {props.progressCard.bars.map((bar) => (
-                      <div key={bar.day} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+                    {props.progressCard.bars.map((bar, idx) => (
+                      <div key={`${bar.day}-${idx}`} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
                         <div
                           className={`w-2.5 rounded-full transition-all duration-300 ${
                             bar.active
