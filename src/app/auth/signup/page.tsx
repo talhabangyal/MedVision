@@ -12,7 +12,7 @@ import {
 } from "@/components/auth";
 
 export default function SignUpPage() {
-  const [role, setRole] = useState("admin");
+  const [role, setRole] = useState("patient");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -64,12 +64,11 @@ export default function SignUpPage() {
       }}
     >
       <form onSubmit={handleSubmit} className="space-y-3.5">
-        {/* Role Selector: 1st Admin, 2nd Patient, 3rd Medical Officer */}
+        {/* Role Selector: Patient, Medical Officer (Admin excluded from signup) */}
         <AuthRoleSelector
           selectedRole={role}
           onChange={setRole}
           options={[
-            { id: "admin", label: "Admin" },
             { id: "patient", label: "Patient" },
             { id: "medical_officer", label: "Medical Officer" },
           ]}
