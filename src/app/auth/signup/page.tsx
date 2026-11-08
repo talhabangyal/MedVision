@@ -12,7 +12,7 @@ import {
 } from "@/components/auth";
 
 export default function SignUpPage() {
-  const [role, setRole] = useState("radiologist");
+  const [role, setRole] = useState("admin");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -46,7 +46,7 @@ export default function SignUpPage() {
     setTimeout(() => {
       setIsLoading(false);
       alert(
-        `Account created successfully for ${name} (${email}) as ${role.toUpperCase()}!`
+        `Account created successfully for ${name} (${email}) as ${role.toUpperCase().replace("_", " ")}!`
       );
     }, 1200);
   };
@@ -64,13 +64,14 @@ export default function SignUpPage() {
       }}
     >
       <form onSubmit={handleSubmit} className="space-y-3.5">
-        {/* Role Selector matching reference image */}
+        {/* Role Selector: 1st Admin, 2nd Patient, 3rd Medical Officer */}
         <AuthRoleSelector
           selectedRole={role}
           onChange={setRole}
           options={[
-            { id: "radiologist", label: "As a Clinician" },
-            { id: "researcher", label: "As a Researcher" },
+            { id: "admin", label: "Admin" },
+            { id: "patient", label: "Patient" },
+            { id: "medical_officer", label: "Medical Officer" },
           ]}
         />
 

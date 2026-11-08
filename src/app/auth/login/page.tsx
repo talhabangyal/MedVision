@@ -12,7 +12,7 @@ import {
 } from "@/components/auth";
 
 export default function LoginPage() {
-  const [role, setRole] = useState("radiologist");
+  const [role, setRole] = useState("admin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -31,7 +31,7 @@ export default function LoginPage() {
     // Simulate authentication processing for medical imaging platform
     setTimeout(() => {
       setIsLoading(false);
-      alert(`Authenticated successfully as ${role.toUpperCase()}: ${email}`);
+      alert(`Authenticated successfully as ${role.toUpperCase().replace("_", " ")}: ${email}`);
     }, 1000);
   };
 
@@ -48,13 +48,14 @@ export default function LoginPage() {
       }}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Role Selector matching reference image */}
+        {/* Role Selector: 1st Admin, 2nd Patient, 3rd Medical Officer */}
         <AuthRoleSelector
           selectedRole={role}
           onChange={setRole}
           options={[
-            { id: "radiologist", label: "As a Clinician" },
-            { id: "researcher", label: "As a Researcher" },
+            { id: "admin", label: "Admin" },
+            { id: "patient", label: "Patient" },
+            { id: "medical_officer", label: "Medical Officer" },
           ]}
         />
 
