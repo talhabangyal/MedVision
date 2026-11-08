@@ -126,7 +126,23 @@ npm run build      # Production Next.js build (Turbopack + TypeScript checks)
 4. **Auth Root (`/auth`):**
    - Redirects cleanly to `/auth/login`.
 
-### 4.3. Reusable Component Library (`src/components/auth/`)
+### 4.3. Policies & Legal System (`src/app/policies/` & `src/components/policies/`)
+- Categorized left navigation sidebar based on reference layout:
+  - **User Agreements:** Terms of Service (`/policies/terms`), Terms of Clinical Use (`/policies/clinical-terms`).
+  - **Privacy and Data Protection:** Privacy Policy (`/policies/privacy`), Cookies Policy (`/policies/cookies`), HIPAA Privacy Standards (`/policies/hipaa`).
+  - **Compliance & Security:** Security & Access Controls (`/policies/security`).
+- `/policies`: Clean redirect to `/policies/privacy`.
+- Direct links configured from Sign Up page checkbox:
+  - "HIPAA Privacy Standards" -> [`/policies/hipaa`](/policies/hipaa)
+  - "Terms of Clinical Use" -> [`/policies/clinical-terms`](/policies/clinical-terms)
+- Components:
+  - [`policyNavData.ts`](src/components/policies/policyNavData.ts): Single source of truth for categories, routes, titles, descriptions.
+  - [`PolicySidebar.tsx`](src/components/policies/PolicySidebar.tsx): Sticky sidebar with dynamic active route indicator.
+  - [`PolicyHeader.tsx`](src/components/policies/PolicyHeader.tsx): Top header with floating transparent logo, compliance telemetry pill, and mobile drawer.
+  - [`PolicyDocument.tsx`](src/components/policies/PolicyDocument.tsx): Reusable document renderer with breadcrumbs (`Legal Notes > [Title]`), numbered sections, print, copy link, and dynamic copyright.
+  - [`layout.tsx`](src/app/policies/layout.tsx): Shared Apple Liquid Glass layout with fluid mesh backdrop and responsive 12-column grid.
+
+### 4.4. Reusable Component Library (`src/components/auth/`)
 - [`AuthLayout.tsx`](src/components/auth/AuthLayout.tsx): Master Apple Liquid Glass split layout with live quote testimonial and auto-updating copyright footer.
 - [`AuthInput.tsx`](src/components/auth/AuthInput.tsx): Translucent liquid glass input with left icon and password show/hide toggle.
 - [`AuthButton.tsx`](src/components/auth/AuthButton.tsx): Specular emerald gradient action button with loading spinner.

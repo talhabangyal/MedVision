@@ -168,13 +168,21 @@ export default function SignUpPage() {
           />
           <span className="text-[11px] text-slate-500 leading-snug">
             I agree to the{" "}
-            <span className="text-[#009966] font-semibold underline">
+            <Link
+              href="/policies/hipaa"
+              target="_blank"
+              className="text-[#009966] font-semibold underline hover:text-[#007A52] transition-colors"
+            >
               HIPAA Privacy Standards
-            </span>{" "}
+            </Link>{" "}
             and{" "}
-            <span className="text-[#009966] font-semibold underline">
+            <Link
+              href="/policies/clinical-terms"
+              target="_blank"
+              className="text-[#009966] font-semibold underline hover:text-[#007A52] transition-colors"
+            >
               Terms of Clinical Use
-            </span>
+            </Link>
             .
           </span>
         </label>
