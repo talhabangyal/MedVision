@@ -98,7 +98,21 @@ Glassmorphism requires a rich, colored backdrop to refract light. The light canv
 
 ## 4. Current Implementation Ledger
 
-### 4.1. Development Scripts (`package.json`)
+### 4.1. Homepage Architecture (`src/app/page.tsx` & `src/components/home/`)
+- Responsive medical imaging landing page inspired by modern visual motion design:
+  - [`HomeNavbar.tsx`](src/components/home/HomeNavbar.tsx): Floating liquid glass pill navbar with transparent floating logo, quick links, "Launch Platform" CTA, and responsive mobile drawer.
+  - [`HeroSection.tsx`](src/components/home/HeroSection.tsx): Asymmetrical curved hero container in `#373435` with ambient emerald glows, decorative squiggles, headline, social proof (10K+ clinicians, 4.9 stars), and specialist visual.
+  - [`HospitalTicker.tsx`](src/components/home/HospitalTicker.tsx): Trust banner highlighting top health systems and research centers.
+  - [`DiagnosticChallengeSection.tsx`](src/components/home/DiagnosticChallengeSection.tsx): Clinical challenge breakdown with dual overlapping rounded image cards.
+  - [`ClinicalPartnerSection.tsx`](src/components/home/ClinicalPartnerSection.tsx): Feature spotlight on the clinical AI engine, credentials, and specialist profile card.
+  - [`SolutionsAccordion.tsx`](src/components/home/SolutionsAccordion.tsx): 4 interactive rounded service/feature cards with icon badges and expandable descriptions.
+  - [`ReviewsSection.tsx`](src/components/home/ReviewsSection.tsx): Stack of frosted glass clinical reviews and ratings.
+  - [`PricingSection.tsx`](src/components/home/PricingSection.tsx): Transparent 2-card comparison (Clinical Department vs. Hospital Enterprise in deep charcoal with gold badge).
+  - [`CtaBanner.tsx`](src/components/home/CtaBanner.tsx): Expansive curved banner card with constellations and demo launcher.
+  - [`ResearchGrid.tsx`](src/components/home/ResearchGrid.tsx): 3 latest publication cards with tags, dates, and study links.
+  - [`HomeFooter.tsx`](src/components/home/HomeFooter.tsx): Deep charcoal master footer with newsletter subscribe, links, dynamic copyright, and giant background watermark typography.
+
+### 4.2. Development Scripts (`package.json`)
 ```bash
 npm run dev:all    # Launches Next.js frontend (3000) AND FastAPI backend (8000) concurrently
 npm run dev        # Next.js standalone dev server
