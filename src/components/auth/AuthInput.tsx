@@ -51,7 +51,7 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
 
         <div className="relative flex items-center group">
           {leftIcon && (
-            <div className="absolute left-4 text-slate-400 group-focus-within:text-[#009966] pointer-events-none flex items-center justify-center transition-colors">
+            <div className="absolute inset-y-0 left-4 flex items-center justify-center pointer-events-none text-slate-400 group-focus-within:text-[#009966] transition-colors">
               {leftIcon}
             </div>
           )}
@@ -74,10 +74,14 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-4 text-slate-400 hover:text-slate-700 transition-colors p-1 rounded-full hover:bg-white/60"
+              className="absolute inset-y-0 right-3.5 my-auto h-8 w-8 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors rounded-full hover:bg-slate-100/60"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
-              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              {showPassword ? (
+                <EyeOff className="w-[18px] h-[18px]" strokeWidth={1.8} />
+              ) : (
+                <Eye className="w-[18px] h-[18px]" strokeWidth={1.8} />
+              )}
             </button>
           )}
         </div>

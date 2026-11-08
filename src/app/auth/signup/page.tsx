@@ -89,7 +89,7 @@ export default function SignUpPage() {
           placeholder="Dr. Alexander Reed"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          leftIcon={<User className="w-4 h-4" />}
+          leftIcon={<User className="w-[18px] h-[18px]" strokeWidth={1.8} />}
         />
 
         {/* Email Input */}
@@ -100,7 +100,7 @@ export default function SignUpPage() {
           placeholder="alex.reed@medical.org"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          leftIcon={<Mail className="w-4 h-4" />}
+          leftIcon={<Mail className="w-[18px] h-[18px]" strokeWidth={1.8} />}
         />
 
         {/* Password Input */}
@@ -111,7 +111,7 @@ export default function SignUpPage() {
           placeholder="At least 8 characters"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          leftIcon={<Lock className="w-4 h-4" />}
+          leftIcon={<Lock className="w-[18px] h-[18px]" strokeWidth={1.8} />}
         />
 
         {/* Medical & HIPAA Agreement Checkbox */}

@@ -173,7 +173,7 @@ export default function ForgotPasswordPage() {
             placeholder="doctor@hospital.org"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            leftIcon={<Mail className="w-4 h-4" />}
+            leftIcon={<Mail className="w-[18px] h-[18px]" strokeWidth={1.8} />}
           />
 
           {errorMessage && (
@@ -288,7 +288,7 @@ export default function ForgotPasswordPage() {
             placeholder="Enter new password (min. 8 chars)"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            leftIcon={<Lock className="w-4 h-4" />}
+            leftIcon={<Lock className="w-[18px] h-[18px]" strokeWidth={1.8} />}
           />
 
           {/* Confirm Password */}
@@ -299,7 +299,7 @@ export default function ForgotPasswordPage() {
             placeholder="Confirm new password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            leftIcon={<Lock className="w-4 h-4" />}
+            leftIcon={<Lock className="w-[18px] h-[18px]" strokeWidth={1.8} />}
           />
 
           {errorMessage && (

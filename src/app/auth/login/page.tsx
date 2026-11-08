@@ -74,7 +74,7 @@ export default function LoginPage() {
           placeholder="doctor@hospital.org"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          leftIcon={<Mail className="w-4 h-4" />}
+          leftIcon={<Mail className="w-[18px] h-[18px]" strokeWidth={1.8} />}
         />
 
         {/* Password Input with Forgot Password link */}
@@ -85,7 +85,7 @@ export default function LoginPage() {
           placeholder="Enter password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          leftIcon={<Lock className="w-4 h-4" />}
+          leftIcon={<Lock className="w-[18px] h-[18px]" strokeWidth={1.8} />}
           rightLink={{
             text: "Forgot password?",
             href: "/auth/forgot-password",
