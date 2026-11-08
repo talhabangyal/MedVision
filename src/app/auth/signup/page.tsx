@@ -120,15 +120,15 @@ export default function SignUpPage() {
             type="checkbox"
             checked={agreeTerms}
             onChange={(e) => setAgreeTerms(e.target.checked)}
-            className="mt-0.5 w-4 h-4 rounded text-[#1E4D38] border-slate-300 focus:ring-[#1E4D38] cursor-pointer"
+            className="mt-0.5 w-4 h-4 rounded text-[#009966] accent-[#009966] border-slate-300 focus:ring-[#009966] cursor-pointer"
           />
           <span className="text-[11px] text-slate-500 leading-snug">
             I agree to the{" "}
-            <span className="text-[#1E4D38] font-semibold underline">
+            <span className="text-[#009966] font-semibold underline">
               HIPAA Privacy Standards
             </span>{" "}
             and{" "}
-            <span className="text-[#1E4D38] font-semibold underline">
+            <span className="text-[#009966] font-semibold underline">
               Terms of Clinical Use
             </span>
             .
@@ -136,7 +136,7 @@ export default function SignUpPage() {
         </label>
 
         {errorMessage && (
-          <p className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
+          <p className="text-xs text-[#ED3237] bg-rose-50/80 border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium shadow-2xs">
             {errorMessage}
           </p>
         )}
@@ -154,7 +154,7 @@ export default function SignUpPage() {
             Already have an account?{" "}
             <Link
               href="/auth/login"
-              className="text-[#1E4D38] hover:text-[#143526] font-semibold hover:underline"
+              className="text-[#009966] hover:text-[#007A52] font-bold hover:underline"
             >
               Sign In
             </Link>

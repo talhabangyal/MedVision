@@ -35,8 +35,8 @@ export function AuthRoleSelector({
             onClick={() => onChange(option.id)}
             className={`flex-1 min-w-0 py-2 px-2.5 sm:px-3.5 rounded-full text-xs sm:text-[13px] font-semibold transition-all duration-200 cursor-pointer text-center truncate select-none ${
               isSelected
-                ? "bg-white/95 text-[#1E4D38] shadow-[0_4px_12px_rgba(0,0,0,0.06),_inset_0_1px_1px_rgba(255,255,255,1)] border border-white/80"
-                : "text-slate-600 hover:text-slate-900 hover:bg-white/40"
+                ? "bg-white/95 text-[#009966] shadow-[0_4px_12px_rgba(0,153,102,0.12),_inset_0_1px_1px_rgba(255,255,255,1)] border border-white/80"
+                : "text-slate-600 hover:text-[#373435] hover:bg-white/40"
             }`}
           >
             {option.label}

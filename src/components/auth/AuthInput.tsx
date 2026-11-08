@@ -36,13 +36,13 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
     return (
       <div className="w-full space-y-1.5 text-left">
         <div className="flex items-center justify-between text-xs font-semibold px-1">
-          <label className="text-slate-800 drop-shadow-2xs">
-            {label} {required && <span className="text-emerald-700">*</span>}
+          <label className="text-[#373435] drop-shadow-2xs">
+            {label} {required && <span className="text-[#ED3237] font-bold">*</span>}
           </label>
           {rightLink && (
             <a
               href={rightLink.href}
-              className="text-emerald-800 hover:text-emerald-950 font-medium hover:underline transition-colors"
+              className="text-[#009966] hover:text-[#007A52] font-semibold hover:underline transition-colors"
             >
               {rightLink.text}
             </a>
@@ -51,7 +51,7 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
 
         <div className="relative flex items-center group">
           {leftIcon && (
-            <div className="absolute left-4 text-slate-500 group-focus-within:text-[#1E4D38] pointer-events-none flex items-center justify-center transition-colors">
+            <div className="absolute left-4 text-slate-400 group-focus-within:text-[#009966] pointer-events-none flex items-center justify-center transition-colors">
               {leftIcon}
             </div>
           )}
@@ -60,13 +60,13 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
           <input
             ref={ref}
             type={resolvedType}
-            className={`w-full bg-white/70 hover:bg-white/85 focus:bg-white/95 text-slate-900 text-sm rounded-full py-3.5 border backdrop-blur-md transition-all duration-200 ${
+            className={`w-full bg-white/70 hover:bg-white/85 focus:bg-white/95 text-[#373435] text-sm rounded-full py-3.5 border backdrop-blur-md transition-all duration-200 ${
               error
-                ? "border-rose-400 ring-2 ring-rose-300/50 bg-rose-50/50"
-                : "border-white/80 focus:border-[#1E4D38]/50 focus:ring-4 focus:ring-[#1E4D38]/15"
+                ? "border-[#ED3237] ring-2 ring-[#ED3237]/20 bg-rose-50/50"
+                : "border-white/80 focus:border-[#009966]/60 focus:ring-4 focus:ring-[#009966]/15"
             } ${leftIcon ? "pl-11" : "pl-5"} ${
               isPassword ? "pr-12" : "pr-5"
-            } placeholder:text-slate-400 shadow-[0_2px_10px_rgba(0,0,0,0.03),_inset_0_1px_1px_rgba(255,255,255,0.9)] focus:shadow-[0_4px_16px_rgba(30,77,56,0.08),_inset_0_1px_2px_rgba(255,255,255,1)] outline-none ${className}`}
+            } placeholder:text-slate-400 shadow-[0_2px_10px_rgba(0,0,0,0.03),_inset_0_1px_1px_rgba(255,255,255,0.9)] focus:shadow-[0_4px_16px_rgba(0,153,102,0.1),_inset_0_1px_2px_rgba(255,255,255,1)] outline-none ${className}`}
             {...props}
           />
 
@@ -82,7 +82,7 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
           )}
         </div>
 
-        {error && <p className="text-xs text-rose-600 pl-3 font-medium">{error}</p>}
+        {error && <p className="text-xs text-[#ED3237] pl-3 font-medium">{error}</p>}
       </div>
     );
   }

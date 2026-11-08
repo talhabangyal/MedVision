@@ -93,12 +93,12 @@ export default function LoginPage() {
         />
 
         {errorMessage && (
-          <p className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
+          <p className="text-xs text-[#ED3237] bg-rose-50/80 border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium shadow-2xs">
             {errorMessage}
           </p>
         )}
 
-        {/* Dark Forest Green Submit Button matching image */}
+        {/* Action Button */}
         <div className="pt-2">
           <AuthButton type="submit" isLoading={isLoading}>
             Sign In
@@ -111,7 +111,7 @@ export default function LoginPage() {
             Don&apos;t have an account?{" "}
             <Link
               href="/auth/signup"
-              className="text-[#1E4D38] hover:text-[#143526] font-semibold hover:underline"
+              className="text-[#009966] hover:text-[#007A52] font-bold hover:underline"
             >
               Sign Up
             </Link>

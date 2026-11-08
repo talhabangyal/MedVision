@@ -28,14 +28,12 @@ export function VerificationCodeInput({
     const filtered = rawVal.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
 
     if (!filtered) {
-      // User deleted character
       const next = [...chars];
       next[index] = "";
       onChange(next.join(""));
       return;
     }
 
-    // Take the last character entered
     const char = filtered[filtered.length - 1];
     const next = [...chars];
     next[index] = char;
@@ -98,16 +96,16 @@ export function VerificationCodeInput({
               onPaste={handlePaste}
               className={`w-11 h-14 sm:w-12 sm:h-16 text-center font-mono text-xl sm:text-2xl font-bold rounded-2xl bg-white/70 hover:bg-white/85 focus:bg-white/95 backdrop-blur-md border shadow-[0_4px_16px_rgba(0,0,0,0.03),_inset_0_1px_1px_rgba(255,255,255,0.95)] transition-all duration-200 outline-none ${
                 error
-                  ? "border-rose-400 ring-2 ring-rose-200 text-rose-700 bg-rose-50/60"
+                  ? "border-[#ED3237] ring-2 ring-[#ED3237]/20 text-[#ED3237] bg-rose-50/60"
                   : isFilled
-                  ? "border-[#1E4D38] text-slate-900 bg-white/95 ring-2 ring-[#1E4D38]/20 shadow-[0_6px_20px_rgba(30,77,56,0.1),_inset_0_1px_2px_rgba(255,255,255,1)]"
+                  ? "border-[#009966] text-[#373435] bg-white/95 ring-2 ring-[#009966]/25 shadow-[0_6px_20px_rgba(0,153,102,0.15),_inset_0_1px_2px_rgba(255,255,255,1)]"
                   : "border-white/80 text-slate-800 hover:border-slate-300"
-              } focus:border-[#1E4D38] focus:ring-4 focus:ring-[#1E4D38]/20 disabled:opacity-50`}
+              } focus:border-[#009966] focus:ring-4 focus:ring-[#009966]/20 disabled:opacity-50`}
             />
           );
         })}
       </div>
-      {error && <p className="text-xs text-rose-600 text-center font-medium">{error}</p>}
+      {error && <p className="text-xs text-[#ED3237] text-center font-medium">{error}</p>}
     </div>
   );
 }

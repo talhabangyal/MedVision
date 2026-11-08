@@ -36,21 +36,21 @@ export function AuthLayout({
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-[#0d261c] flex items-center justify-center p-3 sm:p-6 md:p-10 font-sans select-none">
-      {/* Dynamic Apple-style Liquid Ambient Mesh Background */}
+    <div className="relative min-h-screen w-full overflow-hidden bg-[#121B17] flex items-center justify-center p-3 sm:p-6 md:p-10 font-sans select-none">
+      {/* Dynamic Apple-style Liquid Ambient Mesh Background tuned to Logo Colors (#009966 and #ED3237) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Deep emerald-teal fluid base */}
-        <div className="absolute inset-0 bg-radial from-[#184e38] via-[#0d2a1f] to-[#071711]" />
+        {/* Deep charcoal-jade fluid base */}
+        <div className="absolute inset-0 bg-radial from-[#1A2E26] via-[#121B17] to-[#0A100D]" />
 
         {/* Ambient Blurred Liquid Glowing Orbs */}
-        <div className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-emerald-400/25 blur-[120px] mix-blend-screen animate-pulse" />
-        <div className="absolute top-1/4 -right-28 w-[600px] h-[600px] rounded-full bg-teal-300/20 blur-[140px] mix-blend-screen" />
-        <div className="absolute -bottom-40 left-1/3 w-[550px] h-[550px] rounded-full bg-amber-400/15 blur-[130px] mix-blend-screen" />
-        <div className="absolute top-1/2 left-1/4 w-[420px] h-[420px] rounded-full bg-emerald-600/20 blur-[100px] mix-blend-screen" />
+        <div className="absolute -top-32 -left-32 w-[540px] h-[540px] rounded-full bg-[#009966]/25 blur-[120px] mix-blend-screen animate-pulse" />
+        <div className="absolute top-1/3 -right-28 w-[580px] h-[580px] rounded-full bg-[#009966]/20 blur-[130px] mix-blend-screen" />
+        <div className="absolute -bottom-40 left-1/3 w-[520px] h-[520px] rounded-full bg-[#ED3237]/15 blur-[130px] mix-blend-screen" />
+        <div className="absolute top-1/2 left-1/4 w-[400px] h-[400px] rounded-full bg-[#009966]/15 blur-[100px] mix-blend-screen" />
 
         {/* Delicate glass noise texture overlay */}
         <div
-          className="absolute inset-0 opacity-[0.035] mix-blend-overlay pointer-events-none"
+          className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none"
           style={{
             backgroundImage: `radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px)`,
             backgroundSize: "24px 24px",
@@ -59,29 +59,29 @@ export function AuthLayout({
       </div>
 
       {/* Master Apple Liquid Glass Container */}
-      <div className="relative z-10 w-full max-w-[1240px] min-h-[760px] rounded-[36px] sm:rounded-[44px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 backdrop-blur-[50px] bg-white/[0.68] border border-white/70 shadow-[0_30px_90px_-20px_rgba(5,20,13,0.5),_inset_0_1px_2px_rgba(255,255,255,0.9),_inset_0_-1px_1px_rgba(0,0,0,0.05)]">
+      <div className="relative z-10 w-full max-w-[1240px] min-h-[760px] rounded-[36px] sm:rounded-[44px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 backdrop-blur-[50px] bg-white/[0.72] border border-white/70 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.45),_inset_0_1px_2px_rgba(255,255,255,0.9),_inset_0_-1px_1px_rgba(0,0,0,0.05)]">
         
         {/* Left Column: Glass Form & Navigation */}
         <div className="lg:col-span-6 bg-white/[0.45] backdrop-blur-[35px] p-6 sm:p-10 md:p-14 flex flex-col justify-between relative border-b lg:border-b-0 lg:border-r border-white/60">
           
-          {/* Brand Logo Header */}
+          {/* Brand Logo Header - NO BACKGROUND ON LOGO */}
           <div className="flex items-center justify-between mb-8">
             <Link
               href="/"
-              className="inline-flex items-center p-2 px-3 rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/80 shadow-[0_4px_16px_rgba(0,0,0,0.03),_inset_0_1px_1px_rgba(255,255,255,0.9)] transition-all group"
+              className="inline-flex items-center transition-transform hover:opacity-90 active:scale-[0.99] group"
             >
               <Image
                 src="/logo/logo.svg"
                 alt="Medical Image Analysis Logo"
-                width={160}
-                height={42}
+                width={175}
+                height={46}
                 priority
-                className="h-8 sm:h-9 w-auto max-w-[170px] object-contain group-hover:scale-[1.02] transition-transform"
+                className="h-8 sm:h-9 w-auto max-w-[190px] object-contain group-hover:scale-[1.02] transition-transform drop-shadow-2xs"
               />
             </Link>
 
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-900 bg-white/60 backdrop-blur-md border border-white/80 shadow-[0_2px_8px_rgba(0,0,0,0.03),_inset_0_1px_1px_rgba(255,255,255,0.8)] px-3 py-1 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#009966] bg-[#009966]/10 backdrop-blur-md border border-[#009966]/20 shadow-[0_2px_8px_rgba(0,153,102,0.08)] px-3 py-1 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ED3237] animate-pulse" />
               Clinical DICOM v3.0
             </span>
           </div>
@@ -89,7 +89,7 @@ export function AuthLayout({
           {/* Centered Form Wrapper */}
           <div className="w-full max-w-[400px] mx-auto my-auto py-2">
             <div className="text-center mb-6">
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 drop-shadow-xs">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#373435] drop-shadow-xs">
                 {title}
               </h1>
               {subtitle && (
@@ -110,23 +110,23 @@ export function AuthLayout({
         </div>
 
         {/* Right Column: Liquid Glass Testimonial & Architectural Illustration */}
-        <div className="hidden lg:flex lg:col-span-6 bg-gradient-to-br from-white/[0.25] via-white/[0.15] to-emerald-500/[0.08] backdrop-blur-[35px] p-10 md:p-14 flex-col justify-between relative overflow-hidden">
+        <div className="hidden lg:flex lg:col-span-6 bg-gradient-to-br from-white/[0.25] via-white/[0.15] to-[#009966]/[0.06] backdrop-blur-[35px] p-10 md:p-14 flex-col justify-between relative overflow-hidden">
           
           {/* Floating Liquid Glass Testimonial Card */}
           <div className="w-full max-w-md mx-auto pt-4 z-10">
             <div className="p-7 rounded-[32px] bg-white/[0.55] backdrop-blur-2xl border border-white/80 shadow-[0_20px_50px_rgba(0,0,0,0.06),_inset_0_1px_2px_rgba(255,255,255,0.95)] transition-all hover:bg-white/[0.62]">
-              {/* Orange Specular Quote Mark */}
-              <div className="text-[#E26D2F] font-serif text-5xl leading-none select-none mb-2 drop-shadow-xs">
+              {/* Crimson Accent Quote Mark matching logo's #ED3237 */}
+              <div className="text-[#ED3237] font-serif text-5xl leading-none select-none mb-2 drop-shadow-xs">
                 “
               </div>
 
               {/* Testimonial Body */}
-              <p className="text-slate-800 font-semibold text-[17px] leading-snug tracking-tight mb-4">
+              <p className="text-[#373435] font-semibold text-[17px] leading-snug tracking-tight mb-4">
                 {quote.text}
               </p>
 
               {/* Bottom Closing Quote Mark */}
-              <div className="text-[#E26D2F] font-serif text-5xl leading-none select-none text-right -mt-4 mb-2 drop-shadow-xs">
+              <div className="text-[#ED3237] font-serif text-5xl leading-none select-none text-right -mt-4 mb-2 drop-shadow-xs">
                 ”
               </div>
 
@@ -140,12 +140,12 @@ export function AuthLayout({
                     className="w-11 h-11 rounded-full object-cover border-2 border-white shadow-md"
                   />
                 ) : (
-                  <div className="w-11 h-11 rounded-full bg-[#1E4D38] text-white flex items-center justify-center font-bold text-sm shadow-md">
+                  <div className="w-11 h-11 rounded-full bg-[#009966] text-white flex items-center justify-center font-bold text-sm shadow-md">
                     {quote.author[0]}
                   </div>
                 )}
                 <div className="flex flex-col">
-                  <span className="text-xs font-bold text-slate-900 leading-tight">
+                  <span className="text-xs font-bold text-[#373435] leading-tight">
                     {quote.author}
                   </span>
                   <span className="text-[11px] text-slate-500 font-medium leading-tight">

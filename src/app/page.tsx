@@ -99,15 +99,15 @@ export default function Home() {
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="bg-white hover:bg-slate-100 px-3 py-1.5 rounded-xl transition-all shadow-xs flex items-center"
+            className="inline-flex items-center transition-opacity hover:opacity-90"
           >
             <Image
               src="/logo/logo.svg"
               alt="Medical Image Analysis Logo"
-              width={140}
-              height={36}
+              width={160}
+              height={42}
               priority
-              className="h-7 w-auto object-contain"
+              className="h-8 w-auto object-contain"
             />
           </Link>
           <div className="hidden sm:flex items-center gap-2">
@@ -120,7 +120,7 @@ export default function Home() {
         <div className="flex items-center gap-2.5">
           <a
             href="/auth/login"
-            className="text-xs font-semibold bg-[#1E4D38] hover:bg-[#163B2B] text-white px-3.5 py-1.5 rounded-full transition-colors"
+            className="text-xs font-semibold bg-[#009966] hover:bg-[#007A52] text-white px-4 py-1.5 rounded-full transition-colors shadow-xs"
           >
             Sign In ↗
           </a>
@@ -228,7 +228,7 @@ export default function Home() {
             <button
               type="submit"
               disabled={echoLoading}
-              className="px-5 py-2.5 bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white text-sm font-medium rounded-xl transition-colors shrink-0"
+              className="px-5 py-2.5 bg-[#009966] hover:bg-[#007A52] disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition-colors shrink-0 shadow-xs"
             >
               {echoLoading ? "Sending..." : "Send to Python"}
             </button>
@@ -239,7 +239,7 @@ export default function Home() {
               <p className="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wide">
                 FastAPI Pydantic Response
               </p>
-              <pre className="text-xs text-emerald-400 font-mono overflow-x-auto p-2 bg-slate-900 rounded-lg">
+              <pre className="text-xs text-[#009966] font-mono overflow-x-auto p-2 bg-slate-900 rounded-lg">
                 {JSON.stringify(echoResult, null, 2)}
               </pre>
             </div>
@@ -253,7 +253,7 @@ export default function Home() {
               href="/api/py/docs"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sky-400 hover:underline flex items-center gap-1.5 text-xs font-medium"
+              className="text-[#009966] hover:underline flex items-center gap-1.5 text-xs font-medium"
             >
               Swagger API Docs (/api/py/docs) ↗
             </a>
@@ -261,7 +261,7 @@ export default function Home() {
               href="/api/py/hello"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sky-400 hover:underline flex items-center gap-1.5 text-xs font-medium"
+              className="text-[#009966] hover:underline flex items-center gap-1.5 text-xs font-medium"
             >
               Raw API Endpoint (/api/py/hello) ↗
             </a>

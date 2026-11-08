@@ -19,7 +19,7 @@ export function MedicalAuthIllustration() {
         <path
           d="M 190 420 L 190 120 L 290 80 L 290 420 Z"
           fill="#FAFBF7"
-          stroke="#1E4D38"
+          stroke="#373435"
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
@@ -27,7 +27,7 @@ export function MedicalAuthIllustration() {
         <path
           d="M 290 80 L 325 105 L 325 420 L 290 420 Z"
           fill="#E8F0EA"
-          stroke="#1E4D38"
+          stroke="#373435"
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
@@ -42,7 +42,7 @@ export function MedicalAuthIllustration() {
               height="20"
               rx="3"
               fill="#D4E4DC"
-              stroke="#1E4D38"
+              stroke="#373435"
               strokeWidth="2"
             />
             <rect
@@ -52,7 +52,7 @@ export function MedicalAuthIllustration() {
               height="20"
               rx="3"
               fill="#D4E4DC"
-              stroke="#1E4D38"
+              stroke="#373435"
               strokeWidth="2"
             />
             <rect
@@ -62,7 +62,7 @@ export function MedicalAuthIllustration() {
               height="20"
               rx="3"
               fill="#D4E4DC"
-              stroke="#1E4D38"
+              stroke="#373435"
               strokeWidth="2"
             />
           </g>
@@ -72,14 +72,14 @@ export function MedicalAuthIllustration() {
         <path
           d="M 330 420 L 330 70 L 415 110 L 415 420 Z"
           fill="#FFFBF5"
-          stroke="#1E4D38"
+          stroke="#373435"
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
         <path
           d="M 415 110 L 450 135 L 450 420 L 415 420 Z"
           fill="#FDEFE7"
-          stroke="#1E4D38"
+          stroke="#373435"
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
@@ -88,7 +88,7 @@ export function MedicalAuthIllustration() {
         <path
           d="M 355 125 L 372 133 L 372 400 L 355 400 Z"
           fill="#FBE4D2"
-          stroke="#1E4D38"
+          stroke="#373435"
           strokeWidth="2"
         />
         {Array.from({ length: 9 }).map((_, i) => (
@@ -100,7 +100,7 @@ export function MedicalAuthIllustration() {
             height="16"
             rx="2"
             fill="#CFE6DE"
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="2"
           />
         ))}
@@ -109,7 +109,7 @@ export function MedicalAuthIllustration() {
         <path
           d="M 90 420 L 90 220 L 180 170 L 180 420 Z"
           fill="#F3F8F5"
-          stroke="#1E4D38"
+          stroke="#373435"
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
@@ -121,7 +121,7 @@ export function MedicalAuthIllustration() {
             y1={240 + i * 22}
             x2="165"
             y2={210 + i * 22}
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="2.5"
             strokeLinecap="round"
           />
@@ -131,7 +131,7 @@ export function MedicalAuthIllustration() {
         <path
           d="M 270 420 L 270 295 L 330 265 L 330 420 Z"
           fill="#FAD4C0"
-          stroke="#1E4D38"
+          stroke="#373435"
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
@@ -143,7 +143,7 @@ export function MedicalAuthIllustration() {
             y1={305 + i * 16}
             x2="318"
             y2={290 + i * 16}
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="2"
             strokeLinecap="round"
           />
@@ -153,7 +153,7 @@ export function MedicalAuthIllustration() {
         <path
           d="M 25 420 L 25 270 L 85 240 L 85 420 Z"
           fill="#E3EFF7"
-          stroke="#1E4D38"
+          stroke="#373435"
           strokeWidth="3"
           strokeLinejoin="round"
         />
@@ -164,7 +164,7 @@ export function MedicalAuthIllustration() {
             y1={290 + i * 22}
             x2="72"
             y2={270 + i * 22}
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="2"
             strokeLinecap="round"
           />
@@ -174,14 +174,14 @@ export function MedicalAuthIllustration() {
         <path
           d="M 455 420 L 455 190 L 515 220 L 515 420 Z"
           fill="#EAF2ED"
-          stroke="#1E4D38"
+          stroke="#373435"
           strokeWidth="3"
           strokeLinejoin="round"
         />
 
         {/* Medical Imaging Cross / Scan Nodes floating gently */}
         <g transform="translate(140, 90)">
-          <circle cx="20" cy="20" r="16" fill="#1E4D38" />
+          <circle cx="20" cy="20" r="16" fill="#ED3237" />
           <path
             d="M 20 12 L 20 28 M 12 20 L 28 20"
             stroke="#FFFFFF"
@@ -195,7 +195,7 @@ export function MedicalAuthIllustration() {
           {/* Left Tree */}
           <path
             d="M 125 420 L 125 365"
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="3.5"
             strokeLinecap="round"
           />
@@ -204,12 +204,12 @@ export function MedicalAuthIllustration() {
             cy="345"
             r="26"
             fill="#FFFFFF"
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="3"
           />
           <path
             d="M 125 330 L 125 360 M 115 340 L 125 348 L 135 340"
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -218,7 +218,7 @@ export function MedicalAuthIllustration() {
           {/* Right Trees */}
           <path
             d="M 460 420 L 460 350"
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="3.5"
             strokeLinecap="round"
           />
@@ -227,12 +227,12 @@ export function MedicalAuthIllustration() {
             cy="330"
             r="30"
             fill="#FFFFFF"
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="3"
           />
           <path
             d="M 460 312 L 460 348 M 450 324 L 460 334 L 470 324"
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -244,12 +244,12 @@ export function MedicalAuthIllustration() {
             cy="365"
             r="22"
             fill="#FFFFFF"
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="3"
           />
           <path
             d="M 505 352 L 505 378 M 497 360 L 505 368 L 513 360"
-            stroke="#1E4D38"
+            stroke="#373435"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -262,7 +262,7 @@ export function MedicalAuthIllustration() {
           y1="418"
           x2="530"
           y2="418"
-          stroke="#1E4D38"
+          stroke="#373435"
           strokeWidth="3.5"
           strokeLinecap="round"
         />

@@ -138,21 +138,21 @@ export default function ForgotPasswordPage() {
           <div
             className={`h-1.5 rounded-full transition-all duration-300 ${
               step >= 1
-                ? "w-8 bg-[#1E4D38] shadow-[0_0_8px_rgba(30,77,56,0.35)]"
+                ? "w-8 bg-[#009966] shadow-[0_0_8px_rgba(0,153,102,0.45)]"
                 : "w-4 bg-slate-300/70"
             }`}
           />
           <div
             className={`h-1.5 rounded-full transition-all duration-300 ${
               step >= 2
-                ? "w-8 bg-[#1E4D38] shadow-[0_0_8px_rgba(30,77,56,0.35)]"
+                ? "w-8 bg-[#009966] shadow-[0_0_8px_rgba(0,153,102,0.45)]"
                 : "w-4 bg-slate-300/70"
             }`}
           />
           <div
             className={`h-1.5 rounded-full transition-all duration-300 ${
               step >= 3
-                ? "w-8 bg-[#1E4D38] shadow-[0_0_8px_rgba(30,77,56,0.35)]"
+                ? "w-8 bg-[#009966] shadow-[0_0_8px_rgba(0,153,102,0.45)]"
                 : "w-4 bg-slate-300/70"
             }`}
           />
@@ -177,7 +177,7 @@ export default function ForgotPasswordPage() {
           />
 
           {errorMessage && (
-            <p className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
+            <p className="text-xs text-[#ED3237] bg-rose-50/80 border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium shadow-2xs">
               {errorMessage}
             </p>
           )}
@@ -191,7 +191,7 @@ export default function ForgotPasswordPage() {
           <div className="text-center pt-2">
             <Link
               href="/auth/login"
-              className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-[#1E4D38] font-medium"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-[#009966] font-medium"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Sign In</span>
@@ -213,7 +213,7 @@ export default function ForgotPasswordPage() {
                 setStep(1);
                 setErrorMessage("");
               }}
-              className="text-[11px] text-[#1E4D38] hover:underline font-semibold"
+              className="text-[11px] text-[#009966] hover:underline font-semibold"
             >
               Edit email address
             </button>
@@ -233,12 +233,12 @@ export default function ForgotPasswordPage() {
 
           {/* Resend Code Section */}
           <div className="flex items-center justify-center text-xs text-slate-500 gap-1.5">
-            <RefreshCw className={`w-3.5 h-3.5 ${!canResend ? "opacity-40" : "text-[#1E4D38]"}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${!canResend ? "opacity-40" : "text-[#009966]"}`} />
             {canResend ? (
               <button
                 type="button"
                 onClick={handleResendCode}
-                className="text-[#1E4D38] font-semibold hover:underline"
+                className="text-[#009966] font-semibold hover:underline"
               >
                 Resend Code
               </button>
@@ -248,7 +248,7 @@ export default function ForgotPasswordPage() {
           </div>
 
           {errorMessage && (
-            <p className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
+            <p className="text-xs text-[#ED3237] bg-rose-50/80 border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium shadow-2xs">
               {errorMessage}
             </p>
           )}
@@ -263,7 +263,7 @@ export default function ForgotPasswordPage() {
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-[#1E4D38] font-medium"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-[#009966] font-medium"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Step 1</span>
@@ -275,8 +275,8 @@ export default function ForgotPasswordPage() {
       {/* STEP 3: ENTER NEW PASSWORD */}
       {step === 3 && (
         <form onSubmit={handlePasswordSubmit} className="space-y-4">
-          <div className="flex items-center gap-2 p-2.5 bg-emerald-50 rounded-xl border border-emerald-200/70 text-emerald-800 text-xs">
-            <KeyRound className="w-4 h-4 shrink-0 text-emerald-700" />
+          <div className="flex items-center gap-2 p-2.5 bg-[#009966]/10 backdrop-blur-md rounded-2xl border border-[#009966]/20 text-[#009966] text-xs font-medium shadow-2xs">
+            <KeyRound className="w-4 h-4 shrink-0 text-[#009966]" />
             <span>Code verified. Please choose your new password.</span>
           </div>
 
@@ -303,7 +303,7 @@ export default function ForgotPasswordPage() {
           />
 
           {errorMessage && (
-            <p className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
+            <p className="text-xs text-[#ED3237] bg-rose-50/80 border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium shadow-2xs">
               {errorMessage}
             </p>
           )}
@@ -317,7 +317,7 @@ export default function ForgotPasswordPage() {
           <div className="text-center pt-2">
             <Link
               href="/auth/login"
-              className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-[#1E4D38] font-medium"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-[#009966] font-medium"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Cancel and return to Sign In</span>
@@ -329,7 +329,7 @@ export default function ForgotPasswordPage() {
       {/* STEP 4: SUCCESS STATE */}
       {step === 4 && (
         <div className="text-center space-y-5 py-4">
-          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center ring-8 ring-emerald-50">
+          <div className="w-16 h-16 rounded-full bg-[#009966]/15 text-[#009966] mx-auto flex items-center justify-center ring-8 ring-[#009966]/10 shadow-[0_0_24px_rgba(0,153,102,0.2)]">
             <CheckCircle2 className="w-9 h-9" />
           </div>
 
