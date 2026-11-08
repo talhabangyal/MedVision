@@ -5,7 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, ArrowUpRight, Sparkles } from "lucide-react";
 
-export function ClinicalPartnerSection() {
+interface ClinicalPartnerSectionProps {
+  onBookDemo?: () => void;
+}
+
+export function ClinicalPartnerSection({ onBookDemo }: ClinicalPartnerSectionProps) {
   const highlights = [
     "Certified HIPAA Safe Harbor & DICOM v3.0 compliant",
     "Over 500+ hospital deployments and multi-center trials",
@@ -98,13 +102,14 @@ export function ClinicalPartnerSection() {
 
             {/* Action Button & Curved Arrow */}
             <div className="pt-4 flex items-center gap-6">
-              <Link
-                href="/auth/signup"
+              <button
+                type="button"
+                onClick={onBookDemo}
                 className="relative group overflow-hidden inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] hover:from-[#00B87A] hover:to-[#008559] shadow-[0_10px_25px_-5px_rgba(0,153,102,0.4)] transition-all active:scale-95 cursor-pointer"
               >
                 <span>Book a Clinical Demo</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </Link>
+              </button>
             </div>
           </div>
         </div>

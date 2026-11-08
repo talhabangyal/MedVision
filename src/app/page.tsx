@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import {
   HomeNavbar,
   HeroSection,
@@ -11,15 +13,12 @@ import {
   CtaBanner,
   ResearchGrid,
   HomeFooter,
+  BookDemoModal,
 } from "@/components/home";
 
-export const metadata = {
-  title: "MedVision AI — Clinical Medical Image Analysis Platform",
-  description:
-    "Cloud-native DICOM medical image analysis, 3D volumetric CT/MRI segmentation, multi-planar reconstruction, and clinical decision support.",
-};
-
 export default function HomePage() {
+  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
+
   return (
     <div className="relative min-h-screen w-full bg-[#FAF8F5] font-sans antialiased text-[#373435] overflow-x-hidden selection:bg-[#009966]/20 selection:text-[#007A52]">
       {/* Light Apple-style Liquid Ambient Mesh Background matching AGENTS.md Design System */}
@@ -42,24 +41,30 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Floating Navbar */}
-      <HomeNavbar />
+      {/* Floating Navbar with Book Demo Trigger */}
+      <HomeNavbar onBookDemo={() => setIsDemoModalOpen(true)} />
 
       {/* Main Sections */}
       <main className="relative z-10">
         <HeroSection />
         <HospitalTicker />
         <DiagnosticChallengeSection />
-        <ClinicalPartnerSection />
+        <ClinicalPartnerSection onBookDemo={() => setIsDemoModalOpen(true)} />
         <SolutionsAccordion />
         <ReviewsSection />
         <PricingSection />
-        <CtaBanner />
+        <CtaBanner onBookDemo={() => setIsDemoModalOpen(true)} />
         <ResearchGrid />
       </main>
 
       {/* High-Contrast Master Footer */}
       <HomeFooter />
+
+      {/* Interactive Clinical Demo Booking Modal */}
+      <BookDemoModal
+        isOpen={isDemoModalOpen}
+        onClose={() => setIsDemoModalOpen(false)}
+      />
     </div>
   );
 }

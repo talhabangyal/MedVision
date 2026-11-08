@@ -110,6 +110,7 @@ Glassmorphism requires a rich, colored backdrop to refract light. The light canv
   - [`PricingSection.tsx`](src/components/home/PricingSection.tsx): Transparent 2-card comparison (Clinical Department vs. Hospital Enterprise in deep charcoal with gold badge).
   - [`CtaBanner.tsx`](src/components/home/CtaBanner.tsx): Expansive curved banner card with constellations and demo launcher.
   - [`ResearchGrid.tsx`](src/components/home/ResearchGrid.tsx): 3 latest publication cards with tags, dates, and study links.
+  - [`BookDemoModal.tsx`](src/components/home/BookDemoModal.tsx): Interactive multi-step clinical consultation & demo booking modal (Step 1: Contact info, doctor selection with specialties/fees, timing slot picker; Step 2: 6-box alphanumeric code verification; Step 3: Transparent pricing breakdown, Bank Transfer / PayPro / QR Code payment selector, and receipt upload; Step 4: Medical invoice generator with print/PDF download and email delivery).
   - [`HomeFooter.tsx`](src/components/home/HomeFooter.tsx): Deep charcoal master footer with newsletter subscribe, links, dynamic copyright, and giant background watermark typography.
 
 ### 4.2. Development Scripts (`package.json`)

@@ -9,3 +9,5 @@ export * from "./PricingSection";
 export * from "./CtaBanner";
 export * from "./ResearchGrid";
 export * from "./HomeFooter";
+export * from "./BookDemoModal";
+

@@ -4,7 +4,11 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 
-export function CtaBanner() {
+interface CtaBannerProps {
+  onBookDemo?: () => void;
+}
+
+export function CtaBanner({ onBookDemo }: CtaBannerProps) {
   return (
     <section className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Expansive Rounded Card matching Reference Video Frame 018s */}
@@ -57,13 +61,14 @@ export function CtaBanner() {
           </p>
 
           <div className="pt-4 flex justify-center">
-            <Link
-              href="/auth/signup"
+            <button
+              type="button"
+              onClick={onBookDemo}
               className="relative group overflow-hidden inline-flex items-center gap-2 px-8 sm:px-10 py-4 rounded-full text-xs sm:text-sm font-bold text-[#373435] bg-amber-400 hover:bg-amber-300 shadow-[0_12px_24px_-6px_rgba(251,191,36,0.45)] transition-all active:scale-95 cursor-pointer"
             >
               <span>Launch Interactive Platform Demo</span>
               <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            </button>
           </div>
         </div>
       </div>
