@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MedicalAuthIllustration } from "./AuthIllustration";
@@ -29,6 +29,12 @@ export function AuthLayout({
       "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=160&h=160",
   },
 }: AuthLayoutProps) {
+  const [year, setYear] = useState<number | string>("");
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <div className="min-h-screen w-full bg-[#E5E9E1] flex items-center justify-center p-0 sm:p-4 md:p-8 font-sans">
       {/* Outer rounded window card matching the reference image presentation */}
@@ -76,10 +82,9 @@ export function AuthLayout({
             {children}
           </div>
 
-          {/* Bottom Security / Compliance Badge */}
-          <div className="mt-8 pt-4 border-t border-slate-300/60 flex items-center justify-between text-[11px] text-slate-400">
-            <span>&copy; 2026 MedVision.ai • HIPAA Compliant</span>
-            <span className="hidden sm:inline">256-Bit TLS Diagnostic Link</span>
+          {/* Bottom Copyright */}
+          <div className="mt-8 pt-4 border-t border-slate-300/60 flex items-center justify-center text-[11px] text-slate-400 text-center">
+            <span suppressHydrationWarning>&copy; {year} copyright Medvision.ai</span>
           </div>
         </div>
 
