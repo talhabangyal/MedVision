@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "fastapi-dev": "python -m uvicorn api.index:app --reload --port 8000",
+    "dev": "next dev",
+    "dev:all": "concurrently -n \"next,fastapi\" -c \"blue,green\" \"npm run next-dev\" \"npm run fastapi-dev\"",
     "next-dev": "next dev",
-    "dev": "concurrently -n \"next,fastapi\" -c \"blue,green\" \"npm run next-dev\" \"npm run fastapi-dev\"",
+    "fastapi-dev": "python -m uvicorn api.index:app --reload --port 8000",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

@@ -55,7 +55,7 @@ npm install
 ### 4. Run Both Frontend and Backend Simultaneously
 
 ```bash
-npm run dev
+npm run dev:all
 ```
 
 This starts:
@@ -63,7 +63,7 @@ This starts:
 - **FastAPI Backend:** [http://127.0.0.1:8000](http://127.0.0.1:8000)
 - **Interactive Swagger Docs:** [http://localhost:3000/api/py/docs](http://localhost:3000/api/py/docs)
 
-*(You can also run them in separate terminals if preferred using `npm run next-dev` and `npm run fastapi-dev`)*.
+*(You can also run them in separate terminals if preferred using `npm run next-dev` and `npm run fastapi-dev`, or run just Next.js with `npm run dev`)*.
 
 ---
 

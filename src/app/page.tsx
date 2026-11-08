@@ -153,7 +153,7 @@ export default function Home() {
               <p className="font-semibold mb-1">Backend not detected on /api/py</p>
               <p className="text-xs opacity-90">{error}</p>
               <p className="text-xs mt-3 text-slate-400">
-                To test locally, run: <code className="text-rose-200 bg-slate-900 px-1.5 py-0.5 rounded">npm run dev</code>
+                To test locally, run: <code className="text-rose-200 bg-slate-900 px-1.5 py-0.5 rounded">npm run dev:all</code>
               </p>
             </div>
           ) : (
