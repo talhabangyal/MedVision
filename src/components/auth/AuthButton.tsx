@@ -17,9 +17,12 @@ export function AuthButton({
   return (
     <button
       disabled={isLoading || disabled}
-      className={`w-full bg-[#1E4D38] hover:bg-[#163B2B] active:scale-[0.99] text-white text-sm font-semibold py-3.5 px-6 rounded-full transition-all duration-150 shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${className}`}
+      className={`relative group w-full bg-gradient-to-b from-[#276449] via-[#1E4D38] to-[#143B2A] hover:from-[#2E7556] hover:to-[#184632] text-white text-sm font-semibold py-3.5 px-6 rounded-full border border-white/20 shadow-[0_12px_24px_-6px_rgba(20,60,42,0.45),_inset_0_1px_1px_rgba(255,255,255,0.4)] hover:shadow-[0_16px_32px_-4px_rgba(20,60,42,0.55),_inset_0_1px_2px_rgba(255,255,255,0.55)] active:scale-[0.985] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed overflow-hidden ${className}`}
       {...props}
     >
+      {/* Glossy top specular reflection band */}
+      <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent pointer-events-none rounded-t-full" />
+
       {isLoading ? (
         <>
           <svg
@@ -41,10 +44,12 @@ export function AuthButton({
               d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
             />
           </svg>
-          <span>Processing...</span>
+          <span className="relative z-10">Processing...</span>
         </>
       ) : (
-        children
+        <span className="relative z-10 flex items-center justify-center gap-2 drop-shadow-xs">
+          {children}
+        </span>
       )}
     </button>
   );

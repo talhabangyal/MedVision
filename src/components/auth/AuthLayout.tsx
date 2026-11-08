@@ -36,30 +36,51 @@ export function AuthLayout({
   }, []);
 
   return (
-    <div className="min-h-screen w-full bg-[#E5E9E1] flex items-center justify-center p-0 sm:p-4 md:p-8 font-sans">
-      {/* Outer rounded window card matching the reference image presentation */}
-      <div className="w-full max-w-[1240px] min-h-[760px] bg-white rounded-none sm:rounded-[36px] shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-slate-200/80">
+    <div className="relative min-h-screen w-full overflow-hidden bg-[#0d261c] flex items-center justify-center p-3 sm:p-6 md:p-10 font-sans select-none">
+      {/* Dynamic Apple-style Liquid Ambient Mesh Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Deep emerald-teal fluid base */}
+        <div className="absolute inset-0 bg-radial from-[#184e38] via-[#0d2a1f] to-[#071711]" />
+
+        {/* Ambient Blurred Liquid Glowing Orbs */}
+        <div className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-emerald-400/25 blur-[120px] mix-blend-screen animate-pulse" />
+        <div className="absolute top-1/4 -right-28 w-[600px] h-[600px] rounded-full bg-teal-300/20 blur-[140px] mix-blend-screen" />
+        <div className="absolute -bottom-40 left-1/3 w-[550px] h-[550px] rounded-full bg-amber-400/15 blur-[130px] mix-blend-screen" />
+        <div className="absolute top-1/2 left-1/4 w-[420px] h-[420px] rounded-full bg-emerald-600/20 blur-[100px] mix-blend-screen" />
+
+        {/* Delicate glass noise texture overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.035] mix-blend-overlay pointer-events-none"
+          style={{
+            backgroundImage: `radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px)`,
+            backgroundSize: "24px 24px",
+          }}
+        />
+      </div>
+
+      {/* Master Apple Liquid Glass Container */}
+      <div className="relative z-10 w-full max-w-[1240px] min-h-[760px] rounded-[36px] sm:rounded-[44px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 backdrop-blur-[50px] bg-white/[0.68] border border-white/70 shadow-[0_30px_90px_-20px_rgba(5,20,13,0.5),_inset_0_1px_2px_rgba(255,255,255,0.9),_inset_0_-1px_1px_rgba(0,0,0,0.05)]">
         
-        {/* Left Column: Form & Navigation */}
-        <div className="lg:col-span-6 bg-[#F4F5ED] p-6 sm:p-10 md:p-14 flex flex-col justify-between relative">
+        {/* Left Column: Glass Form & Navigation */}
+        <div className="lg:col-span-6 bg-white/[0.45] backdrop-blur-[35px] p-6 sm:p-10 md:p-14 flex flex-col justify-between relative border-b lg:border-b-0 lg:border-r border-white/60">
           
           {/* Brand Logo Header */}
           <div className="flex items-center justify-between mb-8">
             <Link
               href="/"
-              className="flex items-center gap-2.5 text-slate-900 group"
+              className="inline-flex items-center p-2 px-3 rounded-2xl bg-white/70 hover:bg-white/90 backdrop-blur-md border border-white/80 shadow-[0_4px_16px_rgba(0,0,0,0.03),_inset_0_1px_1px_rgba(255,255,255,0.9)] transition-all group"
             >
               <Image
                 src="/logo/logo.svg"
                 alt="Medical Image Analysis Logo"
-                width={170}
-                height={45}
+                width={160}
+                height={42}
                 priority
-                className="h-8 sm:h-9 w-auto max-w-[180px] object-contain group-hover:opacity-90 transition-opacity"
+                className="h-8 sm:h-9 w-auto max-w-[170px] object-contain group-hover:scale-[1.02] transition-transform"
               />
             </Link>
 
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 bg-emerald-100/70 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-900 bg-white/60 backdrop-blur-md border border-white/80 shadow-[0_2px_8px_rgba(0,0,0,0.03),_inset_0_1px_1px_rgba(255,255,255,0.8)] px-3 py-1 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
               Clinical DICOM v3.0
             </span>
@@ -68,11 +89,11 @@ export function AuthLayout({
           {/* Centered Form Wrapper */}
           <div className="w-full max-w-[400px] mx-auto my-auto py-2">
             <div className="text-center mb-6">
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 drop-shadow-xs">
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-xs sm:text-sm text-slate-500 mt-1.5 font-normal max-w-sm mx-auto">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1.5 font-normal max-w-sm mx-auto">
                   {subtitle}
                 </p>
               )}
@@ -82,59 +103,61 @@ export function AuthLayout({
             {children}
           </div>
 
-          {/* Bottom Copyright */}
-          <div className="mt-8 pt-4 border-t border-slate-300/60 flex items-center justify-center text-[11px] text-slate-400 text-center">
+          {/* Bottom Copyright - Centered without extra text */}
+          <div className="mt-8 pt-4 border-t border-slate-300/50 flex items-center justify-center text-[11px] text-slate-500 text-center font-medium">
             <span suppressHydrationWarning>&copy; {year} copyright Medvision.ai</span>
           </div>
         </div>
 
-        {/* Right Column: Testimonial & Architectural Illustration */}
-        <div className="hidden lg:flex lg:col-span-6 bg-white p-10 md:p-14 flex-col justify-between relative overflow-hidden">
+        {/* Right Column: Liquid Glass Testimonial & Architectural Illustration */}
+        <div className="hidden lg:flex lg:col-span-6 bg-gradient-to-br from-white/[0.25] via-white/[0.15] to-emerald-500/[0.08] backdrop-blur-[35px] p-10 md:p-14 flex-col justify-between relative overflow-hidden">
           
-          {/* Testimonial Quote Section */}
-          <div className="w-full max-w-md mx-auto pt-6 z-10">
-            {/* Orange Quote Mark */}
-            <div className="text-[#E26D2F] font-serif text-5xl leading-none select-none mb-3">
-              “
-            </div>
+          {/* Floating Liquid Glass Testimonial Card */}
+          <div className="w-full max-w-md mx-auto pt-4 z-10">
+            <div className="p-7 rounded-[32px] bg-white/[0.55] backdrop-blur-2xl border border-white/80 shadow-[0_20px_50px_rgba(0,0,0,0.06),_inset_0_1px_2px_rgba(255,255,255,0.95)] transition-all hover:bg-white/[0.62]">
+              {/* Orange Specular Quote Mark */}
+              <div className="text-[#E26D2F] font-serif text-5xl leading-none select-none mb-2 drop-shadow-xs">
+                “
+              </div>
 
-            {/* Testimonial Body */}
-            <p className="text-slate-800 font-semibold text-lg leading-snug tracking-tight mb-4">
-              {quote.text}
-            </p>
+              {/* Testimonial Body */}
+              <p className="text-slate-800 font-semibold text-[17px] leading-snug tracking-tight mb-4">
+                {quote.text}
+              </p>
 
-            {/* Bottom Closing Quote Mark */}
-            <div className="text-[#E26D2F] font-serif text-5xl leading-none select-none text-right -mt-2 mb-4">
-              ”
-            </div>
+              {/* Bottom Closing Quote Mark */}
+              <div className="text-[#E26D2F] font-serif text-5xl leading-none select-none text-right -mt-4 mb-2 drop-shadow-xs">
+                ”
+              </div>
 
-            {/* Author Profile */}
-            <div className="flex items-center gap-3.5 mt-2">
-              {quote.avatarUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={quote.avatarUrl}
-                  alt={quote.author}
-                  className="w-10 h-10 rounded-full object-cover border-2 border-emerald-900/10 shadow-xs"
-                />
-              ) : (
-                <div className="w-10 h-10 rounded-full bg-[#1E4D38] text-white flex items-center justify-center font-bold text-sm">
-                  {quote.author[0]}
+              {/* Author Profile with Liquid Glass avatar ring */}
+              <div className="flex items-center gap-3.5 pt-3 border-t border-slate-200/60">
+                {quote.avatarUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={quote.avatarUrl}
+                    alt={quote.author}
+                    className="w-11 h-11 rounded-full object-cover border-2 border-white shadow-md"
+                  />
+                ) : (
+                  <div className="w-11 h-11 rounded-full bg-[#1E4D38] text-white flex items-center justify-center font-bold text-sm shadow-md">
+                    {quote.author[0]}
+                  </div>
+                )}
+                <div className="flex flex-col">
+                  <span className="text-xs font-bold text-slate-900 leading-tight">
+                    {quote.author}
+                  </span>
+                  <span className="text-[11px] text-slate-500 font-medium leading-tight">
+                    {quote.role}
+                  </span>
                 </div>
-              )}
-              <div className="flex flex-col">
-                <span className="text-xs font-bold text-slate-900 leading-tight">
-                  {quote.author}
-                </span>
-                <span className="text-[11px] text-slate-500 font-medium leading-tight">
-                  {quote.role}
-                </span>
               </div>
             </div>
           </div>
 
-          {/* Medical & Architectural Line Illustration */}
-          <div className="w-full mt-auto pt-8">
+          {/* Medical & Architectural Line Illustration with soft reflections */}
+          <div className="w-full mt-auto pt-6 opacity-95">
             <MedicalAuthIllustration />
           </div>
         </div>

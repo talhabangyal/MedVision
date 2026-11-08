@@ -35,8 +35,8 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
 
     return (
       <div className="w-full space-y-1.5 text-left">
-        <div className="flex items-center justify-between text-xs font-semibold">
-          <label className="text-slate-800">
+        <div className="flex items-center justify-between text-xs font-semibold px-1">
+          <label className="text-slate-800 drop-shadow-2xs">
             {label} {required && <span className="text-emerald-700">*</span>}
           </label>
           {rightLink && (
@@ -49,21 +49,24 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
           )}
         </div>
 
-        <div className="relative flex items-center">
+        <div className="relative flex items-center group">
           {leftIcon && (
-            <div className="absolute left-4 text-slate-400 pointer-events-none flex items-center justify-center">
+            <div className="absolute left-4 text-slate-500 group-focus-within:text-[#1E4D38] pointer-events-none flex items-center justify-center transition-colors">
               {leftIcon}
             </div>
           )}
 
+          {/* Apple Liquid Glass Input Pill */}
           <input
             ref={ref}
             type={resolvedType}
-            className={`w-full bg-white text-slate-900 text-sm rounded-full py-3.5 border ${
-              error ? "border-rose-400 ring-1 ring-rose-300" : "border-slate-200/90"
+            className={`w-full bg-white/70 hover:bg-white/85 focus:bg-white/95 text-slate-900 text-sm rounded-full py-3.5 border backdrop-blur-md transition-all duration-200 ${
+              error
+                ? "border-rose-400 ring-2 ring-rose-300/50 bg-rose-50/50"
+                : "border-white/80 focus:border-[#1E4D38]/50 focus:ring-4 focus:ring-[#1E4D38]/15"
             } ${leftIcon ? "pl-11" : "pl-5"} ${
               isPassword ? "pr-12" : "pr-5"
-            } placeholder:text-slate-400 focus:outline-none focus:border-[#1E4D38] focus:ring-2 focus:ring-[#1E4D38]/15 transition-all shadow-xs ${className}`}
+            } placeholder:text-slate-400 shadow-[0_2px_10px_rgba(0,0,0,0.03),_inset_0_1px_1px_rgba(255,255,255,0.9)] focus:shadow-[0_4px_16px_rgba(30,77,56,0.08),_inset_0_1px_2px_rgba(255,255,255,1)] outline-none ${className}`}
             {...props}
           />
 
@@ -71,7 +74,7 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-4 text-slate-400 hover:text-slate-600 transition-colors p-1"
+              className="absolute right-4 text-slate-400 hover:text-slate-700 transition-colors p-1 rounded-full hover:bg-white/60"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -79,7 +82,7 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
           )}
         </div>
 
-        {error && <p className="text-xs text-rose-600 pl-3">{error}</p>}
+        {error && <p className="text-xs text-rose-600 pl-3 font-medium">{error}</p>}
       </div>
     );
   }

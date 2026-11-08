@@ -51,7 +51,6 @@ export function VerificationCodeInput({
   const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Backspace") {
       if (!chars[index] && index > 0) {
-        // If current box is empty, move back and clear previous
         const next = [...chars];
         next[index - 1] = "";
         onChange(next.join(""));
@@ -72,7 +71,6 @@ export function VerificationCodeInput({
     const trimmed = pasted.slice(0, length);
     onChange(trimmed);
 
-    // Focus on the next empty index or last
     const nextFocusIndex = Math.min(trimmed.length, length - 1);
     inputRefs.current[nextFocusIndex]?.focus();
   };
@@ -98,18 +96,18 @@ export function VerificationCodeInput({
               onChange={(e) => handleInputChange(index, e)}
               onKeyDown={(e) => handleKeyDown(index, e)}
               onPaste={handlePaste}
-              className={`w-11 h-14 sm:w-12 sm:h-16 text-center font-mono text-xl sm:text-2xl font-bold rounded-2xl bg-white border shadow-2xs transition-all outline-none ${
+              className={`w-11 h-14 sm:w-12 sm:h-16 text-center font-mono text-xl sm:text-2xl font-bold rounded-2xl bg-white/70 hover:bg-white/85 focus:bg-white/95 backdrop-blur-md border shadow-[0_4px_16px_rgba(0,0,0,0.03),_inset_0_1px_1px_rgba(255,255,255,0.95)] transition-all duration-200 outline-none ${
                 error
-                  ? "border-rose-400 ring-2 ring-rose-200 text-rose-700"
+                  ? "border-rose-400 ring-2 ring-rose-200 text-rose-700 bg-rose-50/60"
                   : isFilled
-                  ? "border-[#1E4D38] text-slate-900 bg-white ring-1 ring-[#1E4D38]/20"
-                  : "border-slate-200 text-slate-800 hover:border-slate-300"
-              } focus:border-[#1E4D38] focus:ring-2 focus:ring-[#1E4D38]/20 disabled:opacity-50`}
+                  ? "border-[#1E4D38] text-slate-900 bg-white/95 ring-2 ring-[#1E4D38]/20 shadow-[0_6px_20px_rgba(30,77,56,0.1),_inset_0_1px_2px_rgba(255,255,255,1)]"
+                  : "border-white/80 text-slate-800 hover:border-slate-300"
+              } focus:border-[#1E4D38] focus:ring-4 focus:ring-[#1E4D38]/20 disabled:opacity-50`}
             />
           );
         })}
       </div>
-      {error && <p className="text-xs text-rose-600 text-center">{error}</p>}
+      {error && <p className="text-xs text-rose-600 text-center font-medium">{error}</p>}
     </div>
   );
 }

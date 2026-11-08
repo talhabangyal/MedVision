@@ -137,17 +137,23 @@ export default function ForgotPasswordPage() {
         <div className="flex items-center justify-center gap-2 mb-6">
           <div
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              step >= 1 ? "w-8 bg-[#1E4D38]" : "w-4 bg-slate-300"
+              step >= 1
+                ? "w-8 bg-[#1E4D38] shadow-[0_0_8px_rgba(30,77,56,0.35)]"
+                : "w-4 bg-slate-300/70"
             }`}
           />
           <div
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              step >= 2 ? "w-8 bg-[#1E4D38]" : "w-4 bg-slate-300"
+              step >= 2
+                ? "w-8 bg-[#1E4D38] shadow-[0_0_8px_rgba(30,77,56,0.35)]"
+                : "w-4 bg-slate-300/70"
             }`}
           />
           <div
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              step >= 3 ? "w-8 bg-[#1E4D38]" : "w-4 bg-slate-300"
+              step >= 3
+                ? "w-8 bg-[#1E4D38] shadow-[0_0_8px_rgba(30,77,56,0.35)]"
+                : "w-4 bg-slate-300/70"
             }`}
           />
         </div>
