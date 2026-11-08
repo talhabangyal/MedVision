@@ -67,14 +67,6 @@ export function DashboardHeader({
               className="h-7 sm:h-8 w-auto object-contain"
             />
           </Link>
-
-          {/* Role Badge Indicator */}
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#009966]/10 text-[#009966] border border-[#009966]/20">
-            {currentRole === "patient" && <User className="w-3 h-3" />}
-            {currentRole === "doctor" && <Stethoscope className="w-3 h-3" />}
-            {currentRole === "admin" && <ShieldCheck className="w-3 h-3" />}
-            <span>{currentRole} Portal</span>
-          </span>
         </div>
 
         {/* Center: Navigation Pill Tabs (matching Crextio reference layout) */}
