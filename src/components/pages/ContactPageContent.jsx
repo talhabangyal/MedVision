@@ -10,18 +10,21 @@ const BookDemoModal = dynamic(() => import("@/components/home/BookDemoModal").th
 export function ContactPageContent() {
     const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
     const [formSubmitted, setFormSubmitted] = useState(false);
+    const [contactRole, setContactRole] = useState("patient");
     const [formData, setFormData] = useState({
         firstName: "",
         lastName: "",
         email: "",
         phone: "",
         company: "",
+        specialization: "",
+        scanType: "",
         subject: "",
         message: "",
     });
     const handleSubmit = (e) => {
         e.preventDefault();
-        if (formData.firstName && formData.email && formData.message) {
+        if (formData.firstName && formData.lastName && formData.email && formData.phone && formData.subject && formData.message) {
             setFormSubmitted(true);
         }
     };
@@ -169,6 +172,8 @@ export function ContactPageContent() {
                           email: "",
                           phone: "",
                           company: "",
+                          specialization: "",
+                          scanType: "",
                           subject: "",
                           message: "",
                         });
@@ -180,9 +185,49 @@ export function ContactPageContent() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    {/* Role Radio Selector: Patient / Doctor / Hospital */}
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                        <span>I am contacting as a</span>
+                        <span className="text-[#ED3237]">*</span>
+                      </label>
+                      <div className="grid grid-cols-3 gap-2.5">
+                        {[
+                          { id: "patient", label: "Patient" },
+                          { id: "doctor", label: "Doctor" },
+                          { id: "hospital", label: "Hospital" },
+                        ].map((option) => {
+                          const selected = contactRole === option.id;
+                          return (
+                            <label
+                              key={option.id}
+                              className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl text-xs font-bold cursor-pointer transition-all border ${
+                                selected
+                                  ? "bg-[#009966]/12 text-[#007A52] border-[#009966]/40 shadow-sm"
+                                  : "bg-white/60 text-slate-600 border-white/80 hover:bg-white/85"
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name="contactRole"
+                                value={option.id}
+                                checked={selected}
+                                onChange={() => setContactRole(option.id)}
+                                className="accent-[#009966] w-3.5 h-3.5 cursor-pointer"
+                              />
+                              <span>{option.label}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-[#373435] px-1">First name</label>
+                        <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                          <span>First name</span>
+                          <span className="text-[#ED3237]">*</span>
+                        </label>
                         <div className="relative">
                           <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
                           <input
@@ -196,11 +241,15 @@ export function ContactPageContent() {
                         </div>
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-[#373435] px-1">Last name</label>
+                        <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                          <span>Last name</span>
+                          <span className="text-[#ED3237]">*</span>
+                        </label>
                         <div className="relative">
                           <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
                           <input
                             type="text"
+                            required
                             value={formData.lastName}
                             onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                             placeholder="Enter last name"
@@ -212,7 +261,10 @@ export function ContactPageContent() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-[#373435] px-1">Email</label>
+                        <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                          <span>Email</span>
+                          <span className="text-[#ED3237]">*</span>
+                        </label>
                         <div className="relative">
                           <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
                           <input
@@ -226,11 +278,15 @@ export function ContactPageContent() {
                         </div>
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-[#373435] px-1">Phone</label>
+                        <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                          <span>Phone</span>
+                          <span className="text-[#ED3237]">*</span>
+                        </label>
                         <div className="relative">
                           <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
                           <input
                             type="tel"
+                            required
                             value={formData.phone}
                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                             placeholder="Enter phone"
@@ -240,37 +296,148 @@ export function ContactPageContent() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-[#373435] px-1">Company Name</label>
-                        <div className="relative">
-                          <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
-                          <input
-                            type="text"
-                            value={formData.company}
-                            onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                            placeholder="Enter company name"
-                            className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
-                          />
+                    {/* Role-Specific Required Fields */}
+                    {contactRole === "patient" && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                            <span>X-Ray / Scan Type</span>
+                            <span className="text-[#ED3237]">*</span>
+                          </label>
+                          <div className="relative">
+                            <Stethoscope className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                            <input
+                              type="text"
+                              required
+                              value={formData.scanType}
+                              onChange={(e) => setFormData({ ...formData, scanType: e.target.value })}
+                              placeholder="e.g. Chest X-Ray, Brain MRI"
+                              className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                            />
+                          </div>
+                        </div>
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                            <span>Subject</span>
+                            <span className="text-[#ED3237]">*</span>
+                          </label>
+                          <div className="relative">
+                            <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                            <input
+                              type="text"
+                              required
+                              value={formData.subject}
+                              onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                              placeholder="Enter Subject"
+                              className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                            />
+                          </div>
                         </div>
                       </div>
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-[#373435] px-1">Subject</label>
-                        <div className="relative">
-                          <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
-                          <input
-                            type="text"
-                            value={formData.subject}
-                            onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                            placeholder="Enter Subject"
-                            className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
-                          />
+                    )}
+
+                    {contactRole === "doctor" && (
+                      <>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="space-y-1.5">
+                            <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                              <span>Medical Specialization</span>
+                              <span className="text-[#ED3237]">*</span>
+                            </label>
+                            <div className="relative">
+                              <Stethoscope className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                              <input
+                                type="text"
+                                required
+                                value={formData.specialization}
+                                onChange={(e) => setFormData({ ...formData, specialization: e.target.value })}
+                                placeholder="e.g. Neuroradiology"
+                                className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                              />
+                            </div>
+                          </div>
+                          <div className="space-y-1.5">
+                            <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                              <span>Hospital / Clinic Name</span>
+                              <span className="text-[#ED3237]">*</span>
+                            </label>
+                            <div className="relative">
+                              <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                              <input
+                                type="text"
+                                required
+                                value={formData.company}
+                                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                                placeholder="Enter hospital or clinic"
+                                className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                            <span>Subject</span>
+                            <span className="text-[#ED3237]">*</span>
+                          </label>
+                          <div className="relative">
+                            <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                            <input
+                              type="text"
+                              required
+                              value={formData.subject}
+                              onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                              placeholder="Enter Subject"
+                              className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                            />
+                          </div>
+                        </div>
+                      </>
+                    )}
+
+                    {contactRole === "hospital" && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                            <span>Hospital / Company Name</span>
+                            <span className="text-[#ED3237]">*</span>
+                          </label>
+                          <div className="relative">
+                            <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                            <input
+                              type="text"
+                              required
+                              value={formData.company}
+                              onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                              placeholder="Enter hospital or company name"
+                              className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                            />
+                          </div>
+                        </div>
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                            <span>Subject</span>
+                            <span className="text-[#ED3237]">*</span>
+                          </label>
+                          <div className="relative">
+                            <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                            <input
+                              type="text"
+                              required
+                              value={formData.subject}
+                              onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                              placeholder="e.g. PACS Integration / BAA"
+                              className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                            />
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    )}
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-[#373435] px-1">Message</label>
+                      <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
+                        <span>Message</span>
+                        <span className="text-[#ED3237]">*</span>
+                      </label>
                       <textarea
                         rows={4}
                         required
