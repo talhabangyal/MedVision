@@ -98,6 +98,19 @@ const initialComments = [
   },
 ];
 
+function renderWithMentions(text) {
+  const parts = text.split(/(@[A-Za-z0-9_.]+(?:\s+[A-Za-z0-9_.]+){0,2})/g);
+  return parts.map((part, i) =>
+    part.startsWith("@") ? (
+      <span key={i} className="text-[#009966] font-semibold">
+        {part}
+      </span>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    )
+  );
+}
+
 export function PublicationDetailContent({ slug }) {
   const publication = publicationsData.find((p) => p.slug === slug);
   const [copied, setCopied] = useState(false);
@@ -419,7 +432,7 @@ export function PublicationDetailContent({ slug }) {
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  {comment.text}
+                  {renderWithMentions(comment.text)}
                 </p>
 
                 {/* Like & Reply Actions */}
@@ -481,97 +494,108 @@ export function PublicationDetailContent({ slug }) {
                   </form>
                 )}
 
-                {/* Nested Replies (Max 5 initially, +5 on View all / View more, View less) */}
+                {/* Nested Replies (Twitter/X Thread Connector + 5-Reply Pagination) */}
                 {comment.replies.length > 0 && (() => {
                   const limit = visibleReplies[comment.id] || 5;
                   const shownReplies = comment.replies.slice(0, limit);
                   const remaining = comment.replies.length - limit;
 
                   return (
-                    <div className="space-y-3 pt-2 pl-4 sm:pl-6 border-l-2 border-slate-200/80">
-                      {shownReplies.map((reply) => (
-                        <div
-                          key={reply.id}
-                          className="bg-white/60 rounded-2xl p-3.5 space-y-1.5 border border-white/80"
-                        >
-                          <div className="flex items-center justify-between">
-                            <p className="text-xs font-bold text-[#373435]">
-                              {reply.author}{" "}
-                              <span className="font-normal text-slate-400">
-                                • {reply.time}
-                              </span>
+                    <div className="relative pt-2 pl-4 sm:pl-6">
+                      {/* Continuous Twitter/X-style vertical thread line */}
+                      <div className="absolute left-4 sm:left-6 top-2 bottom-4 w-0.5 bg-[#009966]/25 rounded-full" />
+
+                      <div className="space-y-3 pl-5">
+                        {shownReplies.map((reply) => (
+                          <div
+                            key={reply.id}
+                            className="relative bg-white/65 rounded-2xl p-3.5 space-y-1.5 border border-white/80"
+                          >
+                            {/* Horizontal branch connector to avatar */}
+                            <div className="absolute -left-5 top-5 w-5 h-0.5 bg-[#009966]/25" />
+
+                            <div className="flex items-center gap-2">
+                              <div className="w-6 h-6 rounded-full bg-[#009966]/15 border border-[#009966]/25 flex items-center justify-center text-[10px] font-bold text-[#009966] shrink-0">
+                                {reply.author.charAt(0).toUpperCase()}
+                              </div>
+                              <p className="text-xs font-bold text-[#373435]">
+                                {reply.author}{" "}
+                                <span className="font-normal text-slate-400">
+                                  • {reply.time}
+                                </span>
+                              </p>
+                            </div>
+                            <p className="text-xs text-slate-700 leading-relaxed">
+                              {renderWithMentions(reply.text)}
                             </p>
-                          </div>
-                          <p className="text-xs text-slate-700 leading-relaxed">
-                            {reply.text}
-                          </p>
-                          <div className="flex items-center gap-4 pt-0.5">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleToggleReplyLike(comment.id, reply.id)
-                              }
-                              className={`inline-flex items-center gap-1 text-[11px] font-bold cursor-pointer transition-colors ${
-                                reply.liked
-                                  ? "text-[#ED3237]"
-                                  : "text-slate-500 hover:text-[#ED3237]"
-                              }`}
-                            >
-                              <Heart
-                                className={`w-3 h-3 ${reply.liked ? "fill-current" : ""}`}
-                              />
-                              <span>{reply.likes}</span>
-                            </button>
+                            <div className="flex items-center gap-4 pt-0.5">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleToggleReplyLike(comment.id, reply.id)
+                                }
+                                className={`inline-flex items-center gap-1 text-[11px] font-bold cursor-pointer transition-colors ${
+                                  reply.liked
+                                    ? "text-[#ED3237]"
+                                    : "text-slate-500 hover:text-[#ED3237]"
+                                }`}
+                              >
+                                <Heart
+                                  className={`w-3 h-3 ${reply.liked ? "fill-current" : ""}`}
+                                />
+                                <span>{reply.likes}</span>
+                              </button>
 
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setReplyTargetAuthor(reply.author);
-                                setReplyingToId(comment.id);
-                              }}
-                              className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-[#009966] cursor-pointer transition-colors"
-                            >
-                              <MessageCircle className="w-3 h-3" />
-                              <span>Reply</span>
-                            </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setReplyTargetAuthor(reply.author);
+                                  setReplyingToId(comment.id);
+                                }}
+                                className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-[#009966] cursor-pointer transition-colors"
+                              >
+                                <MessageCircle className="w-3 h-3" />
+                                <span>Reply</span>
+                              </button>
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        ))}
 
-                      {comment.replies.length > 5 && (
-                        <div className="flex items-center gap-4 pt-1">
-                          {remaining > 0 && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setVisibleReplies((prev) => ({
-                                  ...prev,
-                                  [comment.id]: limit + 5,
-                                }))
-                              }
-                              className="text-xs font-bold text-[#009966] hover:text-[#007A52] cursor-pointer"
-                            >
-                              {limit === 5
-                                ? `View all (${comment.replies.length} replies)`
-                                : `View more (${remaining} more)`}
-                            </button>
-                          )}
-                          {limit > 5 && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setVisibleReplies((prev) => ({
-                                  ...prev,
-                                  [comment.id]: 5,
-                                }))
-                              }
-                              className="text-xs font-bold text-slate-500 hover:text-[#373435] cursor-pointer"
-                            >
-                              View less
-                            </button>
-                          )}
-                        </div>
-                      )}
+                        {comment.replies.length > 5 && (
+                          <div className="flex items-center gap-4 pt-1">
+                            {remaining > 0 && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setVisibleReplies((prev) => ({
+                                    ...prev,
+                                    [comment.id]: limit + 5,
+                                  }))
+                                }
+                                className="text-xs font-bold text-[#009966] hover:text-[#007A52] cursor-pointer"
+                              >
+                                {limit === 5
+                                  ? `View all (${comment.replies.length} replies)`
+                                  : `View more (${remaining} more)`}
+                              </button>
+                            )}
+                            {limit > 5 && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setVisibleReplies((prev) => ({
+                                    ...prev,
+                                    [comment.id]: 5,
+                                  }))
+                                }
+                                className="text-xs font-bold text-slate-500 hover:text-[#373435] cursor-pointer"
+                              >
+                                View less
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   );
                 })()}
