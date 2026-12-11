@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Star, ArrowUpRight } from "lucide-react";
 
 const reviews = [
@@ -108,9 +109,12 @@ export function ReviewsSection() {
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="p-0.5 rounded-full bg-white/80 border border-white shadow-sm shrink-0">
-                      <img
+                      <Image
                         src={rev.avatar}
                         alt={rev.name}
+                        width={44}
+                        height={44}
+                        unoptimized
                         className="w-11 h-11 rounded-full object-cover"
                       />
                     </div>

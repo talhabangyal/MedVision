@@ -307,7 +307,7 @@ export default function AboutPage() {
 
                   <div className="space-y-3 font-mono text-xs text-slate-300 leading-relaxed bg-black/30 backdrop-blur-md p-4 rounded-2xl border border-white/10">
                     <p className="text-slate-400 font-semibold uppercase text-[11px]">
-                      // CLINICAL INDICATION: Chronic cephalalgia with visual aura.
+                      {"// CLINICAL INDICATION: Chronic cephalalgia with visual aura."}
                     </p>
                     <p>
                       <strong>TECHNIQUE:</strong> Multi-planar, multi-sequence MRI of the brain without and with IV

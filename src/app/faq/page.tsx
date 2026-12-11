@@ -12,7 +12,6 @@ import {
   Cpu,
   Layers,
   PhoneCall,
-  Stethoscope,
   CheckCircle2,
   Lock,
 } from "lucide-react";

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import {
   X,
   CheckCircle2,
@@ -142,8 +143,11 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
   // Generate unique invoice ID once reaching Step 4
   useEffect(() => {
     if (currentStep === 4 && !invoiceId) {
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      setInvoiceId(`MEDV-DEMO-2026-${rand}`);
+      const timer = setTimeout(() => {
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        setInvoiceId(`MEDV-DEMO-2026-${rand}`);
+      }, 0);
+      return () => clearTimeout(timer);
     }
   }, [currentStep, invoiceId]);
 
@@ -422,9 +426,12 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               {/* Selected Doctor Summary Glass Card */}
               <div className="liquid-glass-card p-3.5 rounded-2xl flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <img
+                  <Image
                     src={selectedDoctor.avatar}
                     alt={selectedDoctor.name}
+                    width={48}
+                    height={48}
+                    unoptimized
                     className="w-12 h-12 rounded-full object-cover border-2 border-[#009966] shadow-sm"
                   />
                   <div>

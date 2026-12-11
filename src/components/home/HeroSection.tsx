@@ -89,17 +89,26 @@ export function HeroSection() {
             {/* Avatars Pile */}
             <div className="flex items-center gap-3">
               <div className="flex -space-x-2.5 overflow-hidden">
-                <img
+                <Image
+                  width={40}
+                  height={40}
+                  unoptimized
                   className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover shadow-sm"
                   src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=120&h=120"
                   alt="Dr. Elena Vance"
                 />
-                <img
+                <Image
+                  width={40}
+                  height={40}
+                  unoptimized
                   className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover shadow-sm"
                   src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=120&h=120"
                   alt="Prof. Marcus Thorne"
                 />
-                <img
+                <Image
+                  width={40}
+                  height={40}
+                  unoptimized
                   className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover shadow-sm"
                   src="https://images.unsplash.com/photo-1594824813501-48358488e0f6?auto=format&fit=crop&q=80&w=120&h=120"
                   alt="Dr. Sarah Mitchell"

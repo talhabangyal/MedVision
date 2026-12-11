@@ -4,7 +4,6 @@ import React from "react";
 import {
   LayoutGrid,
   Brain,
-  FileText,
   MessageSquare,
   Calendar,
   FlaskConical,

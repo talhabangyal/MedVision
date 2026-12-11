@@ -30,9 +30,12 @@ export default function ForgotPasswordPage() {
   useEffect(() => {
     let timer: NodeJS.Timeout;
     if (step === 2 && countdown > 0) {
-      timer = setTimeout(() => setCountdown(countdown - 1), 1000);
-    } else if (countdown === 0) {
-      setCanResend(true);
+      timer = setTimeout(() => {
+        if (countdown === 1) {
+          setCanResend(true);
+        }
+        setCountdown(countdown - 1);
+      }, 1000);
     }
     return () => clearTimeout(timer);
   }, [step, countdown]);
