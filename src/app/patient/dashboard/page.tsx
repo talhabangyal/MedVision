@@ -33,15 +33,9 @@ export default function PatientDashboardPage() {
         "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200",
     },
     searchPlaceholder: "Search scans, plain-English reports, doctors...",
-    defaultActiveSidebarId: "scans",
+    defaultActiveSidebarId: "dashboard",
     sidebarItems: [
       { id: "dashboard", label: "Dashboard", icon: LayoutGrid },
-      { id: "scans", label: "My Scans & Reports", icon: Scan, badge: 6 },
-      { id: "explainer", label: "Plain-English AI", icon: Brain },
-      { id: "chats", label: "Doctor Chats", icon: MessageSquare, badge: 2 },
-      { id: "appointments", label: "Appointments", icon: Calendar },
-      { id: "prep", label: "Imaging Prep & Labs", icon: FlaskConical },
-      { id: "reports", label: "Signed Archives", icon: ClipboardList },
     ],
     stats: [
       {

@@ -33,15 +33,9 @@ export default function AdminDashboardPage() {
         "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=200",
     },
     searchPlaceholder: "Search PACS nodes, WADO-RS relays, BAA audits...",
-    defaultActiveSidebarId: "gateways",
+    defaultActiveSidebarId: "dashboard",
     sidebarItems: [
       { id: "dashboard", label: "Dashboard", icon: LayoutGrid },
-      { id: "gateways", label: "PACS Gateways", icon: Server, badge: 42 },
-      { id: "clusters", label: "Fluid GPU Clusters", icon: Cpu },
-      { id: "clinicians", label: "Clinician Seats", icon: Users, badge: 128 },
-      { id: "hipaa", label: "PHI Safe Harbor", icon: ShieldCheck },
-      { id: "kms", label: "KMS & Encryption", icon: Lock },
-      { id: "telemetry", label: "Audit Telemetry", icon: Activity },
     ],
     stats: [
       {

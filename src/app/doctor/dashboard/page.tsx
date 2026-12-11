@@ -34,15 +34,9 @@ export default function DoctorDashboardPage() {
         "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=200",
     },
     searchPlaceholder: "Search DICOM accession, patient, modality, RECIST...",
-    defaultActiveSidebarId: "worklist",
+    defaultActiveSidebarId: "dashboard",
     sidebarItems: [
       { id: "dashboard", label: "Dashboard", icon: LayoutGrid },
-      { id: "worklist", label: "DICOM Worklist", icon: Scan, badge: 12 },
-      { id: "segmentation", label: "3D Segmentation", icon: Layers },
-      { id: "kinetics", label: "Tumor Kinetics", icon: Activity },
-      { id: "tumor-board", label: "Tumor Board", icon: Users, badge: 3 },
-      { id: "ai-impressions", label: "AI Impressions", icon: Sparkles },
-      { id: "signed", label: "Signed Reports", icon: FileCheck },
     ],
     stats: [
       {
