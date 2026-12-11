@@ -1,35 +1,23 @@
 import React from "react";
 import { PolicyDocument } from "@/components/policies";
-
 export const metadata = {
-  title: "HIPAA Privacy Standards — MedVision AI",
-  description:
-    "Comprehensive HIPAA & HITECH compliance architecture, Business Associate Agreement (BAA) provisions, and PHI protection protocols.",
+    title: "HIPAA Privacy Standards — MedVision AI",
+    description: "Comprehensive HIPAA & HITECH compliance architecture, Business Associate Agreement (BAA) provisions, and PHI protection protocols.",
 };
-
 export default function HipaaStandardsPage() {
-  return (
-    <PolicyDocument
-      title="HIPAA Privacy Standards"
-      category="Privacy and Data Protection"
-      effectiveDate="November 2026"
-      leadParagraph={
-        <p>
+    return (<PolicyDocument title="HIPAA Privacy Standards" category="Privacy and Data Protection" effectiveDate="November 2026" leadParagraph={<p>
           At MedVision AI, the protection of Protected Health Information (PHI) and electronic
           Protected Health Information (ePHI) is embedded into the core of our technical
           architecture. We comply fully with the Health Insurance Portability and Accountability
           Act of 1996 (HIPAA), the Health Information Technology for Economic and Clinical Health
           (HITECH) Act, and the Omnibus Rule. This document details our institutional security
           safeguards, cryptographic protocols, and Business Associate obligations.
-        </p>
-      }
-      sections={[
-        {
-          id: "baa-framework",
-          number: "1.",
-          title: "Business Associate Agreement (BAA) Framework",
-          content: (
-            <div className="space-y-3">
+        </p>} sections={[
+            {
+                id: "baa-framework",
+                number: "1.",
+                title: "Business Associate Agreement (BAA) Framework",
+                content: (<div className="space-y-3">
               <p>
                 MedVision AI operates as a certified Business Associate to covered healthcare
                 providers, hospitals, academic imaging laboratories, and diagnostic centers. Prior
@@ -42,15 +30,13 @@ export default function HipaaStandardsPage() {
                 <li>Notification of any unauthorized security event or suspected breach within 72 hours.</li>
                 <li>Pass-through compliance requirements on all certified sub-processors.</li>
               </ul>
-            </div>
-          ),
-        },
-        {
-          id: "technical-safeguards",
-          number: "2.",
-          title: "Technical Safeguards & Cryptographic Protocols",
-          content: (
-            <div className="space-y-3">
+            </div>),
+            },
+            {
+                id: "technical-safeguards",
+                number: "2.",
+                title: "Technical Safeguards & Cryptographic Protocols",
+                content: (<div className="space-y-3">
               <p>
                 Our platform enforces rigorous cryptographic protections at every tier of the
                 imaging pipeline:
@@ -75,15 +61,13 @@ export default function HipaaStandardsPage() {
                   </p>
                 </div>
               </div>
-            </div>
-          ),
-        },
-        {
-          id: "safe-harbor",
-          number: "3.",
-          title: "DICOM Safe Harbor De-identification",
-          content: (
-            <div className="space-y-3">
+            </div>),
+            },
+            {
+                id: "safe-harbor",
+                number: "3.",
+                title: "DICOM Safe Harbor De-identification",
+                content: (<div className="space-y-3">
               <p>
                 For research studies, multi-center trials, and algorithm validation workflows,
                 MedVision AI provides an automated DICOM sanitization engine operating under the
@@ -95,52 +79,43 @@ export default function HipaaStandardsPage() {
                 (0008,0020), Referring Physician (0008,0090), and burned-in pixel metadata,
                 replacing them with cryptographic pseudo-identifiers.
               </p>
-            </div>
-          ),
-        },
-        {
-          id: "audit-logging",
-          number: "4.",
-          title: "Audit Trails & Access Accounting",
-          content: (
-            <p>
+            </div>),
+            },
+            {
+                id: "audit-logging",
+                number: "4.",
+                title: "Audit Trails & Access Accounting",
+                content: (<p>
               Every interaction with a clinical scan—including study viewing, volumetric slice
               magnification, 3D segmentation inference, report generation, and export—is logged
               into an append-only, tamper-evident audit ledger. Audit trails record the authenticated
               physician ID, timestamp, patient study UID, and IP address, retained for six (6)
               years in compliance with 45 CFR § 164.312(b).
-            </p>
-          ),
-        },
-        {
-          id: "incident-response",
-          number: "5.",
-          title: "Breach Notification Protocols",
-          content: (
-            <p>
+            </p>),
+            },
+            {
+                id: "incident-response",
+                number: "5.",
+                title: "Breach Notification Protocols",
+                content: (<p>
               In the event of a confirmed security incident involving unauthorized access to ePHI,
               MedVision AI will notify affected covered entities without unreasonable delay and in
               no case later than 72 hours following formal discovery, providing root cause analysis,
               affected dataset UIDs, and remediation measures.
-            </p>
-          ),
-        },
-        {
-          id: "contact-compliance",
-          number: "6.",
-          title: "Requesting a Business Associate Agreement",
-          content: (
-            <div className="p-4 rounded-2xl bg-[#009966]/10 border border-[#009966]/20 text-xs text-slate-700 space-y-1">
+            </p>),
+            },
+            {
+                id: "contact-compliance",
+                number: "6.",
+                title: "Requesting a Business Associate Agreement",
+                content: (<div className="p-4 rounded-2xl bg-[#009966]/10 border border-[#009966]/20 text-xs text-slate-700 space-y-1">
               <span className="font-bold text-[#009966]">Institutional Inquiries:</span>
               <p>
                 Healthcare systems and university research centers can request our standard BAA or
                 schedule a security audit review by emailing{" "}
                 <strong>hipaa-compliance@medvision.ai</strong>.
               </p>
-            </div>
-          ),
-        },
-      ]}
-    />
-  );
+            </div>),
+            },
+        ]}/>);
 }

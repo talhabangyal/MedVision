@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import { HomeNavbar } from "@/components/home/HomeNavbar";
@@ -14,17 +13,10 @@ import { CtaBanner } from "@/components/home/CtaBanner";
 import { ResearchGrid } from "@/components/home/ResearchGrid";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import { LiquidMeshBackdrop } from "@/components/ui";
-
-const BookDemoModal = dynamic(
-  () => import("@/components/home/BookDemoModal").then((m) => m.BookDemoModal),
-  { ssr: false }
-);
-
+const BookDemoModal = dynamic(() => import("@/components/home/BookDemoModal").then((m) => m.BookDemoModal), { ssr: false });
 export default function HomePage() {
-  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
-
-  return (
-    <div className="relative min-h-screen w-full bg-[#F2F6F4] font-sans antialiased text-[#373435] overflow-x-clip selection:bg-[#009966]/20 selection:text-[#007A52]">
+    const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
+    return (<div className="relative min-h-screen w-full bg-[#F2F6F4] font-sans antialiased text-[#373435] overflow-x-clip selection:bg-[#009966]/20 selection:text-[#007A52]">
       {/* Apple Liquid Ambient Mesh Background */}
       <LiquidMeshBackdrop />
 
@@ -36,11 +28,11 @@ export default function HomePage() {
         <HeroSection />
         <HospitalTicker />
         <DiagnosticChallengeSection />
-        <ClinicalPartnerSection onBookDemo={() => setIsDemoModalOpen(true)} />
+        <ClinicalPartnerSection onBookDemo={() => setIsDemoModalOpen(true)}/>
         <SolutionsAccordion />
         <ReviewsSection />
         <PricingSection />
-        <CtaBanner onBookDemo={() => setIsDemoModalOpen(true)} />
+        <CtaBanner onBookDemo={() => setIsDemoModalOpen(true)}/>
         <ResearchGrid />
       </main>
 
@@ -48,12 +40,6 @@ export default function HomePage() {
       <HomeFooter />
 
       {/* Lazy-Loaded Interactive Clinical Demo Booking Modal */}
-      {isDemoModalOpen && (
-        <BookDemoModal
-          isOpen={isDemoModalOpen}
-          onClose={() => setIsDemoModalOpen(false)}
-        />
-      )}
-    </div>
-  );
+      {isDemoModalOpen && (<BookDemoModal isOpen={isDemoModalOpen} onClose={() => setIsDemoModalOpen(false)}/>)}
+    </div>);
 }

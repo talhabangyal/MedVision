@@ -1,20 +1,11 @@
 import React from "react";
 import { PolicyDocument } from "@/components/policies";
-
 export const metadata = {
-  title: "Privacy Policy — MedVision AI",
-  description:
-    "Learn how MedVision AI collects, processes, encrypts, and protects clinical diagnostic imaging and personal data under HIPAA and global standards.",
+    title: "Privacy Policy — MedVision AI",
+    description: "Learn how MedVision AI collects, processes, encrypts, and protects clinical diagnostic imaging and personal data under HIPAA and global standards.",
 };
-
 export default function PrivacyPolicyPage() {
-  return (
-    <PolicyDocument
-      title="Privacy Policy"
-      category="Privacy and Data Protection"
-      effectiveDate="November 2026"
-      leadParagraph={
-        <p>
+    return (<PolicyDocument title="Privacy Policy" category="Privacy and Data Protection" effectiveDate="November 2026" leadParagraph={<p>
           At MedVision AI (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;), we value
           your privacy and are committed to protecting your personal information and clinical
           diagnostic data. This Privacy Policy outlines our practices regarding the collection,
@@ -22,15 +13,12 @@ export default function PrivacyPolicyPage() {
           web application, utilize our 3D DICOM image viewing platform, or interact with our
           automated segmentation algorithms. By using our services, you agree to the terms of
           this policy. Please review it carefully to understand how we handle your information.
-        </p>
-      }
-      sections={[
-        {
-          id: "introduction",
-          number: "1.",
-          title: "Introduction",
-          content: (
-            <div className="space-y-3">
+        </p>} sections={[
+            {
+                id: "introduction",
+                number: "1.",
+                title: "Introduction",
+                content: (<div className="space-y-3">
               <p>
                 MedVision AI is dedicated to providing an ultra-secure, clinical-grade computing
                 environment for medical officers, radiologists, clinical researchers, and
@@ -43,15 +31,13 @@ export default function PrivacyPolicyPage() {
                 and patients accessing MedVision AI through web portals, DICOM PACS integration
                 relays, and serverless diagnostic APIs.
               </p>
-            </div>
-          ),
-        },
-        {
-          id: "information-we-collect",
-          number: "2.",
-          title: "Information We Collect",
-          content: (
-            <div className="space-y-4">
+            </div>),
+            },
+            {
+                id: "information-we-collect",
+                number: "2.",
+                title: "Information We Collect",
+                content: (<div className="space-y-4">
               <p>
                 We collect information necessary to deliver high-performance medical image
                 analysis, secure multi-user collaboration, and regulatory compliance.
@@ -92,15 +78,13 @@ export default function PrivacyPolicyPage() {
                   logging standards.
                 </p>
               </div>
-            </div>
-          ),
-        },
-        {
-          id: "how-we-process",
-          number: "3.",
-          title: "How We Process and Safeguard Your Data",
-          content: (
-            <div className="space-y-3">
+            </div>),
+            },
+            {
+                id: "how-we-process",
+                number: "3.",
+                title: "How We Process and Safeguard Your Data",
+                content: (<div className="space-y-3">
               <p>We process collected data strictly for the following purposes:</p>
               <ul className="list-disc pl-5 space-y-1.5 marker:text-[#009966]">
                 <li>
@@ -128,15 +112,13 @@ export default function PrivacyPolicyPage() {
                   and full HIPAA Safe Harbor de-identification.
                 </p>
               </div>
-            </div>
-          ),
-        },
-        {
-          id: "hipaa-compliance",
-          number: "4.",
-          title: "HIPAA Security Rule & BAA Compliance",
-          content: (
-            <div className="space-y-3">
+            </div>),
+            },
+            {
+                id: "hipaa-compliance",
+                number: "4.",
+                title: "HIPAA Security Rule & BAA Compliance",
+                content: (<div className="space-y-3">
               <p>
                 In compliance with the Health Insurance Portability and Accountability Act
                 (HIPAA) and the HITECH Act, MedVision AI functions as a Business Associate for
@@ -148,15 +130,13 @@ export default function PrivacyPolicyPage() {
                 cryptographic keys. Audit logs for patient record queries are immutable and
                 retained for a minimum of 6 years in accordance with clinical record mandates.
               </p>
-            </div>
-          ),
-        },
-        {
-          id: "data-sharing",
-          number: "5.",
-          title: "Data Sharing and Third-Party Integrations",
-          content: (
-            <div className="space-y-3">
+            </div>),
+            },
+            {
+                id: "data-sharing",
+                number: "5.",
+                title: "Data Sharing and Third-Party Integrations",
+                content: (<div className="space-y-3">
               <p>
                 We do not sell, rent, or monetize clinical data under any circumstances. We share
                 information only under strict parameters:
@@ -176,51 +156,42 @@ export default function PrivacyPolicyPage() {
                   executed binding HIPAA Business Associate Agreements.
                 </li>
               </ul>
-            </div>
-          ),
-        },
-        {
-          id: "retention",
-          number: "6.",
-          title: "Retention & Cryptographic Disposal",
-          content: (
-            <p>
+            </div>),
+            },
+            {
+                id: "retention",
+                number: "6.",
+                title: "Retention & Cryptographic Disposal",
+                content: (<p>
               We retain patient diagnostic data only for the duration specified in your
               healthcare institution&rsquo;s service agreement. Upon termination of service or upon
               verified institutional deletion requests, all associated DICOM slices, annotations,
               and derived volumetric meshes are cryptographically erased using DoD 5220.22-M
               standard sanitation routines.
-            </p>
-          ),
-        },
-        {
-          id: "rights",
-          number: "7.",
-          title: "Your Rights and Access Controls",
-          content: (
-            <p>
+            </p>),
+            },
+            {
+                id: "rights",
+                number: "7.",
+                title: "Your Rights and Access Controls",
+                content: (<p>
               Depending on your jurisdiction and patient status, you have the right to request
               access to the diagnostic logs we maintain, request correction of erroneous
               administrative records, and revoke consent for non-essential telemetry. Requests
               must be coordinated through your treating medical facility&rsquo;s compliance
               office.
-            </p>
-          ),
-        },
-        {
-          id: "contact",
-          number: "8.",
-          title: "Contact Our Data Protection Officer",
-          content: (
-            <div className="p-4 rounded-2xl bg-white/70 border border-slate-200/80 text-xs text-slate-600 space-y-1">
+            </p>),
+            },
+            {
+                id: "contact",
+                number: "8.",
+                title: "Contact Our Data Protection Officer",
+                content: (<div className="p-4 rounded-2xl bg-white/70 border border-slate-200/80 text-xs text-slate-600 space-y-1">
               <p className="font-semibold text-slate-800">MedVision AI Data Privacy Office</p>
               <p>Email: privacy@medvision.ai</p>
               <p>Clinical Compliance Line: +1 (800) 555-MEDV-HIPAA</p>
               <p>Address: 400 Technology Square, Cambridge, MA 02139</p>
-            </div>
-          ),
-        },
-      ]}
-    />
-  );
+            </div>),
+            },
+        ]}/>);
 }
