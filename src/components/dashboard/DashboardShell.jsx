@@ -60,7 +60,7 @@ export function DashboardShell({ role = "patient", children }) {
             onOpenMobileMenu={() => setMobileSidebarOpen(true)}
           />
 
-          <main className="flex-1 px-4 sm:px-6 lg:px-8 pb-10 space-y-6">
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
             {children}
           </main>
         </div>
