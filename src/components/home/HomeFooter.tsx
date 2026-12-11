@@ -70,12 +70,12 @@ export function HomeFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#00A870] transition-colors">
+                <Link href="/pages/about" className="hover:text-[#00A870] transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#00A870] transition-colors">
+                <Link href="/pages/contact" className="hover:text-[#00A870] transition-colors">
                   Contact Us
                 </Link>
               </li>
@@ -107,7 +107,7 @@ export function HomeFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-[#00A870] transition-colors">
+                <Link href="/pages/faq" className="hover:text-[#00A870] transition-colors">
                   FAQ
                 </Link>
               </li>

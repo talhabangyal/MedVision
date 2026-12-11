@@ -243,7 +243,7 @@ export default function FaqPage() {
               </div>
 
               <div className="md:col-span-4 flex flex-col sm:flex-row md:flex-col gap-3 justify-end">
-                <Link href="/contact" className="liquid-btn-emerald px-6 py-3.5 rounded-full text-xs font-bold text-center cursor-pointer">
+                <Link href="/pages/contact" className="liquid-btn-emerald px-6 py-3.5 rounded-full text-xs font-bold text-center cursor-pointer">
                   <span className="relative z-10">Contact Clinical Desk</span>
                 </Link>
                 <button type="button" onClick={() => setIsDemoModalOpen(true)} className="liquid-btn-glass px-6 py-3.5 rounded-full text-xs font-bold text-slate-700 text-center cursor-pointer">

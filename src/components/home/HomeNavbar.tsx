@@ -13,10 +13,10 @@ export interface NavLinkItem {
 
 export const secondaryNavLinks: NavLinkItem[] = [
   { title: "Home", href: "/" },
-  { title: "About", href: "/about" },
+  { title: "About", href: "/pages/about" },
   { title: "Policies", href: "/policies" },
-  { title: "FAQ", href: "/faq" },
-  { title: "Contact", href: "/contact" },
+  { title: "FAQ", href: "/pages/faq" },
+  { title: "Contact", href: "/pages/contact" },
 ];
 
 export const defaultHomeNavLinks: NavLinkItem[] = [
@@ -25,8 +25,8 @@ export const defaultHomeNavLinks: NavLinkItem[] = [
   { title: "Reviews", href: "/#reviews" },
   { title: "Pricing", href: "/#pricing" },
   { title: "Research", href: "/#research" },
-  { title: "About Us", href: "/about" },
-  { title: "Contact", href: "/contact" },
+  { title: "About Us", href: "/pages/about" },
+  { title: "Contact", href: "/pages/contact" },
 ];
 
 interface HomeNavbarProps {

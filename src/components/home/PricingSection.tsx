@@ -197,7 +197,7 @@ export function PricingSection() {
 
           <div className="space-y-2.5 pt-4 relative z-10">
             <Link
-              href="/contact"
+              href="/pages/contact"
               className="liquid-btn-emerald group w-full py-3.5 px-6 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span className="relative z-10 flex items-center gap-1.5">

@@ -30,7 +30,7 @@ export function DashboardSidebar({
   const bottomLinks = [
     { id: "settings", label: "Settings", icon: Settings, href: "#" },
     { id: "policies", label: "Policies & HIPAA", icon: Link2, href: "/policies" },
-    { id: "support", label: "Support", icon: LifeBuoy, href: "/contact" },
+    { id: "support", label: "Support", icon: LifeBuoy, href: "/pages/contact" },
     { id: "logout", label: "Log out", icon: LogOut, href: "/auth/login" },
   ];
 
