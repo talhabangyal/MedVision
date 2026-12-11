@@ -13,24 +13,24 @@ export function ClinicalPartnerSection({ onBookDemo }) {
       {/* Master Apple Liquid Glass Shell */}
       <div data-aos="fade-up" className="liquid-glass-shell relative rounded-[36px] sm:rounded-[48px] p-6 sm:p-12 lg:p-16 overflow-hidden">
         {/* Top Specular Edge Reflection */}
-        <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+        <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center relative z-10">
           {/* Left Column: Specialist with Translucent Emerald Glass Badge */}
           <div data-aos="zoom-in" data-aos-delay="100" className="lg:col-span-5 relative flex justify-center">
             {/* Outline Decorative Frame */}
-            <div className="absolute inset-0 m-auto -translate-x-3 -translate-y-3 w-full max-w-[348px] aspect-[4/5] rounded-[40px] border-2 border-[#009966]/30 pointer-events-none hidden sm:block"/>
+            <div className="absolute inset-0 m-auto -translate-x-3 -translate-y-3 w-full max-w-87 aspect-4/5 rounded-[40px] border-2 border-[#009966]/30 pointer-events-none hidden sm:block"/>
 
             {/* Sparkle Accent */}
             <Sparkles className="absolute -top-4 -left-4 w-8 h-8 text-[#00A870] z-20 hidden sm:block"/>
 
             {/* Specialist Portrait with Liquid Glass Bezel */}
-            <div className="liquid-glass-card group relative w-full max-w-[350px] p-2 rounded-[40px] z-10">
-              <div className="relative w-full aspect-[4/5] rounded-[32px] overflow-hidden bg-slate-900">
+            <div className="liquid-glass-card group relative w-full max-w-87.5 p-2 rounded-[40px] z-10">
+              <div className="relative w-full aspect-4/5 rounded-4xl overflow-hidden bg-slate-900">
                 <Image src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=700&h=900" alt="Chief Radiologist & Medical Officer" fill sizes="(max-width: 640px) 90vw, 350px" className="object-cover object-top transition-transform duration-500 group-hover:scale-105"/>
 
                 {/* Translucent Emerald Liquid Glass Nameplate */}
-                <div className="absolute bottom-5 inset-x-5 backdrop-blur-xl bg-[#009966]/80 border border-white/35 text-white p-4 rounded-2xl shadow-[0_12px_30px_rgba(0,153,102,0.35),_inset_0_1px_1px_rgba(255,255,255,0.45)] text-center transform transition-transform duration-300 group-hover:scale-[1.02]">
+                <div className="absolute bottom-5 inset-x-5 backdrop-blur-xl bg-[#009966]/80 border border-white/35 text-white p-4 rounded-2xl shadow-[0_12px_30px_rgba(0,153,102,0.35),inset_0_1px_1px_rgba(255,255,255,0.45)] text-center transform transition-transform duration-300 group-hover:scale-[1.02]">
                   <p className="text-sm font-black tracking-wide uppercase drop-shadow-2xs">
                     Dr. Elena Vance, MD
                   </p>

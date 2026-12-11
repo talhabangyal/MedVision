@@ -10,9 +10,9 @@ const iconToneStyles = {
     slate: "bg-slate-500/12 text-[#373435] border-slate-400/25",
 };
 const progressFillStyles = {
-    emerald: "bg-gradient-to-r from-[#00A870] to-[#009966]",
-    amber: "bg-gradient-to-r from-amber-300 to-amber-400",
-    crimson: "bg-gradient-to-r from-[#ED3237]/85 to-[#ED3237]",
+    emerald: "bg-linear-to-r from-[#00A870] to-[#009966]",
+    amber: "bg-linear-to-r from-amber-300 to-amber-400",
+    crimson: "bg-linear-to-r from-[#ED3237]/85 to-[#ED3237]",
 };
 export function DashboardItemCard({ item, index, onInspect }) {
     const Icon = item.icon;
@@ -21,7 +21,7 @@ export function DashboardItemCard({ item, index, onInspect }) {
         : item.status === "paused"
             ? { label: "Paused", dotClass: "bg-amber-400" }
             : { label: "Completed", dotClass: "bg-slate-400" };
-    return (<article data-aos="fade-up" data-aos-delay={Math.min(index * 50, 250)} onClick={() => onInspect(item)} className="group rounded-[24px] bg-[#F5F7F6]/90 hover:bg-white/95 border border-white/95 shadow-[0_6px_20px_-8px_rgba(0,40,25,0.06),_inset_0_1px_1.5px_rgba(255,255,255,1)] hover:shadow-[0_14px_32px_-10px_rgba(0,60,38,0.10),_inset_0_1.5px_2px_rgba(255,255,255,1)] p-5 flex flex-col justify-between space-y-5 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+    return (<article data-aos="fade-up" data-aos-delay={Math.min(index * 50, 250)} onClick={() => onInspect(item)} className="group rounded-3xl bg-[#F5F7F6]/90 hover:bg-white/95 border border-white/95 shadow-[0_6px_20px_-8px_rgba(0,40,25,0.06),inset_0_1px_1.5px_rgba(255,255,255,1)] hover:shadow-[0_14px_32px_-10px_rgba(0,60,38,0.10),inset_0_1.5px_2px_rgba(255,255,255,1)] p-5 flex flex-col justify-between space-y-5 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
       {/* Top Row: Thumbnail Emblem + Title/Subtitle + Status Pill & Optional Alert */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3.5 min-w-0">

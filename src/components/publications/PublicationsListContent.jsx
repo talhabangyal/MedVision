@@ -43,11 +43,11 @@ export function PublicationsListContent() {
                 key={item.slug}
                 data-aos="fade-up"
                 data-aos-delay={idx * 80}
-                className="liquid-glass-card group rounded-[32px] overflow-hidden flex flex-col justify-between hover:-translate-y-1.5"
+                className="liquid-glass-card group rounded-4xl overflow-hidden flex flex-col justify-between hover:-translate-y-1.5"
               >
                 <div>
                   <div className="p-2.5 pb-0">
-                    <div className="relative aspect-[16/10] w-full rounded-[24px] overflow-hidden bg-slate-100">
+                    <div className="relative aspect-16/10 w-full rounded-3xl overflow-hidden bg-slate-100">
                       <Image
                         src={item.imageUrl}
                         alt={item.title}

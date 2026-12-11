@@ -40,20 +40,20 @@ export function AuthLayout({ children, title, subtitle = "Welcome back! Please e
         }}/>
 
         {/* Master Apple iOS 26 Liquid Glass Shell */}
-        <div data-aos="zoom-in" className="apple-liquid-panel relative z-10 w-full min-h-[760px] rounded-[36px] sm:rounded-[44px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div data-aos="zoom-in" className="apple-liquid-panel relative z-10 w-full min-h-190 rounded-[36px] sm:rounded-[44px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Diagonal 135° Specular Glass Glare Overlay */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-white/10 z-0"/>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/40 via-transparent to-white/10 z-0"/>
 
           {/* Top & Bottom Fresnel Rim Hairlines */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent z-20"/>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-16 bottom-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent z-20"/>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-linear-to-r from-transparent via-white to-transparent z-20"/>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-16 bottom-0 h-px bg-linear-to-r from-transparent via-white/80 to-transparent z-20"/>
 
           {/* Left Column: Translucent Liquid Glass Form Chamber */}
-          <div className="lg:col-span-6 relative z-10 bg-white/[0.26] p-6 sm:p-10 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/65 shadow-[inset_-1px_0_1px_rgba(255,255,255,0.65)]">
+          <div className="lg:col-span-6 relative z-10 bg-white/26 p-6 sm:p-10 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/65 shadow-[inset_-1px_0_1px_rgba(255,255,255,0.65)]">
             {/* Brand Logo Header - STRICT RULE: NO BACKGROUND ON LOGO */}
             <div className="flex items-center justify-between mb-6">
               <Link href="/" className="inline-flex items-center transition-transform hover:opacity-90 active:scale-[0.99] group">
-                <Image src="/logo/logo.svg" alt="Medical Image Analysis Logo" width={175} height={46} priority className="h-8 sm:h-9 w-auto max-w-[190px] object-contain group-hover:scale-[1.02] transition-transform"/>
+                <Image src="/logo/logo.svg" alt="Medical Image Analysis Logo" width={175} height={46} priority className="h-8 sm:h-9 w-auto max-w-47.5 object-contain group-hover:scale-[1.02] transition-transform"/>
               </Link>
 
               <span className="apple-liquid-card inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#007A52] px-3.5 py-1.5 rounded-full">
@@ -66,9 +66,9 @@ export function AuthLayout({ children, title, subtitle = "Welcome back! Please e
             </div>
 
             {/* Inner Convex Liquid Glass Form Pedestal */}
-            <div className="apple-liquid-card apple-liquid-card-lens w-full max-w-[430px] mx-auto my-auto rounded-[32px] p-6 sm:p-8">
+            <div className="apple-liquid-card apple-liquid-card-lens w-full max-w-107.5 mx-auto my-auto rounded-4xl p-6 sm:p-8">
               {/* Top Specular Meniscus on Form Card */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
 
               <div className="text-center mb-6">
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#373435]">
@@ -90,12 +90,12 @@ export function AuthLayout({ children, title, subtitle = "Welcome back! Please e
           </div>
 
           {/* Right Column: Refracting Liquid Glass Testimonial & Architectural Illustration */}
-          <div className="hidden lg:flex lg:col-span-6 relative z-10 bg-gradient-to-br from-[#009966]/[0.08] via-white/[0.12] to-[#ED3237]/[0.06] p-10 md:p-14 flex-col justify-between overflow-hidden">
+          <div className="hidden lg:flex lg:col-span-6 relative z-10 bg-linear-to-br from-[#009966]/8 via-white/12 to-[#ED3237]/6 p-10 md:p-14 flex-col justify-between overflow-hidden">
             {/* Floating Convex Lens Testimonial Card */}
             <div data-aos="fade-up" data-aos-delay="120" className="w-full max-w-md mx-auto pt-2 z-10">
-              <div className="apple-liquid-card apple-liquid-card-lens p-7 rounded-[32px] hover:-translate-y-1">
+              <div className="apple-liquid-card apple-liquid-card-lens p-7 rounded-4xl hover:-translate-y-1">
                 {/* Diagonal Specular Sheen */}
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[32px] bg-gradient-to-br from-white/45 via-transparent to-transparent"/>
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-4xl bg-linear-to-br from-white/45 via-transparent to-transparent"/>
 
                 <div className="relative z-10">
                   {/* Crimson Accent Quote Mark matching logo's #ED3237 */}

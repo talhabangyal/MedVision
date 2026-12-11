@@ -41,15 +41,15 @@ export function ContactPageContent() {
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
           <div data-aos="fade-up" className="liquid-glass-dark relative rounded-[40px] sm:rounded-[56px] text-white p-8 sm:p-14 lg:p-18 overflow-hidden">
             {/* Top Specular Edge Reflection */}
-            <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"/>
+            <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-linear-to-r from-transparent via-white/40 to-transparent"/>
 
             {/* Ambient Interior Glows */}
-            <div className="absolute -top-40 -left-40 w-[440px] h-[440px] rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,153,102,0.28) 0%, transparent 70%)" }}/>
-            <div className="absolute -bottom-40 -right-40 w-[440px] h-[440px] rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(237,50,55,0.16) 0%, transparent 70%)" }}/>
+            <div className="absolute -top-40 -left-40 w-110 h-110 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,153,102,0.28) 0%, transparent 70%)" }}/>
+            <div className="absolute -bottom-40 -right-40 w-110 h-110 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(237,50,55,0.16) 0%, transparent 70%)" }}/>
 
             <div className="relative z-10 max-w-4xl space-y-6">
               {/* Category Pill Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.1] border border-white/20 backdrop-blur-xl text-emerald-300 text-xs sm:text-sm font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xl text-emerald-300 text-xs sm:text-sm font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
                 <Mail className="w-4 h-4 text-[#00A870]"/>
                 <span>Clinical &amp; Enterprise Communication Desk</span>
               </div>
@@ -57,7 +57,7 @@ export function ContactPageContent() {
               {/* Master Headline */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white">
                 Connect with Our Medical Imaging{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-[#00A870] to-emerald-400">
+                <span className="text-transparent bg-clip-text bg-linear-to-r from-emerald-300 via-[#00A870] to-emerald-400">
                   AI Specialists
                 </span>
               </h1>
@@ -95,7 +95,7 @@ export function ContactPageContent() {
         {/* ================= CONTACT INFORMATION & SEND US A MESSAGE ================= */}
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
           <div className="liquid-glass-shell relative rounded-[36px] sm:rounded-[44px] p-8 sm:p-12 overflow-hidden">
-            <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+            <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               {/* Left Column: Contact Information + Map */}
               <div data-aos="fade-right" className="lg:col-span-5 space-y-6">
@@ -463,7 +463,7 @@ export function ContactPageContent() {
 
         {/* ================= BOTTOM CTA BANNER ================= */}
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-aos="zoom-in" className="relative rounded-[40px] sm:rounded-[48px] bg-gradient-to-br from-[#00B276] via-[#009966] to-[#007A52] text-white p-8 sm:p-14 lg:p-16 overflow-hidden border border-white/30 shadow-[0_28px_75px_-15px_rgba(0,153,102,0.45),_inset_0_1.5px_2px_rgba(255,255,255,0.45)]">
+          <div data-aos="zoom-in" className="relative rounded-[40px] sm:rounded-[48px] bg-linear-to-br from-[#00B276] via-[#009966] to-[#007A52] text-white p-8 sm:p-14 lg:p-16 overflow-hidden border border-white/30 shadow-[0_28px_75px_-15px_rgba(0,153,102,0.45),inset_0_1.5px_2px_rgba(255,255,255,0.45)]">
             <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/15 blur-3xl"/>
 
             <div className="relative z-10 max-w-3xl space-y-6">

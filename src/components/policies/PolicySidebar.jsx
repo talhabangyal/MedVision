@@ -16,7 +16,7 @@ export function PolicySidebar({ onItemClick, className = "" }) {
             {category.items.map((item) => {
                 const isActive = pathname === item.href;
                 return (<Link key={item.id} href={item.href} onClick={onItemClick} className={`group relative flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm transition-all duration-200 ${isActive
-                        ? "bg-[#009966]/12 text-[#007A52] font-semibold border border-[#009966]/25 shadow-[0_4px_14px_rgba(0,153,102,0.12),_inset_0_1px_1px_rgba(255,255,255,0.95)]"
+                        ? "bg-[#009966]/12 text-[#007A52] font-semibold border border-[#009966]/25 shadow-[0_4px_14px_rgba(0,153,102,0.12),inset_0_1px_1px_rgba(255,255,255,0.95)]"
                         : "text-slate-600 hover:text-[#373435] hover:bg-white/70 border border-transparent"}`}>
                   <div className="flex items-center gap-2.5 min-w-0">
                     <FileText className={`w-4 h-4 shrink-0 transition-colors ${isActive

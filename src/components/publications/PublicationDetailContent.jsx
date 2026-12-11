@@ -387,7 +387,7 @@ export function PublicationDetailContent({ slug }) {
             </div>
           </div>
 
-          <div className="relative aspect-[16/9] w-full rounded-[28px] overflow-hidden bg-slate-100 border border-white/80">
+          <div className="relative aspect-video w-full rounded-[28px] overflow-hidden bg-slate-100 border border-white/80">
             <Image
               src={publication.imageUrl}
               alt={publication.title}

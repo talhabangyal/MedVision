@@ -22,11 +22,11 @@ export const AuthInput = forwardRef(({ label, required = false, leftIcon, rightL
 
           {/* Apple Liquid Glass Convex Capsule Input */}
           <input ref={ref} type={resolvedType} className={`apple-liquid-input w-full text-[#373435] text-sm rounded-full py-3.5 ${error
-            ? "!border-[#ED3237] !ring-2 !ring-[#ED3237]/20 !bg-rose-50/65"
+            ? "border-[#ED3237]! ring-2! ring-[#ED3237]/20! bg-rose-50/65!"
             : ""} ${leftIcon ? "pl-11" : "pl-5"} ${isPassword ? "pr-12" : "pr-5"} placeholder:text-slate-500/80 ${className}`} {...props}/>
 
           {isPassword && (<button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-2.5 my-auto h-8 w-8 flex items-center justify-center text-slate-500 hover:text-[#009966] transition-all rounded-full hover:bg-white/65 border border-transparent hover:border-white/80 cursor-pointer z-10" aria-label={showPassword ? "Hide password" : "Show password"}>
-              {showPassword ? (<EyeOff className="w-[18px] h-[18px]" strokeWidth={1.8}/>) : (<Eye className="w-[18px] h-[18px]" strokeWidth={1.8}/>)}
+              {showPassword ? (<EyeOff className="w-4.5 h-4.5" strokeWidth={1.8}/>) : (<Eye className="w-4.5 h-4.5" strokeWidth={1.8}/>)}
             </button>)}
         </div>
 

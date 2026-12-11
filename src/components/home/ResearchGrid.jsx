@@ -38,11 +38,11 @@ export function ResearchGrid() {
 
       {/* Grid of 3 Apple Liquid Glass Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-        {publicationsData.map((item, idx) => (<article key={item.slug} data-aos="fade-up" data-aos-delay={idx * 100} className="liquid-glass-card group rounded-[32px] overflow-hidden flex flex-col justify-between hover:-translate-y-1.5">
+        {publicationsData.map((item, idx) => (<article key={item.slug} data-aos="fade-up" data-aos-delay={idx * 100} className="liquid-glass-card group rounded-4xl overflow-hidden flex flex-col justify-between hover:-translate-y-1.5">
             <div>
               {/* Image Frame */}
               <div className="p-2.5 pb-0">
-                <div className="relative aspect-[16/10] w-full rounded-[24px] overflow-hidden bg-slate-100">
+                <div className="relative aspect-16/10 w-full rounded-3xl overflow-hidden bg-slate-100">
                   <Image src={item.imageUrl} alt={item.title} fill sizes="(max-width: 768px) 92vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105"/>
                 </div>
               </div>

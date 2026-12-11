@@ -15,8 +15,8 @@ export function HospitalTicker() {
     const tickerItems = [...hospitals, ...hospitals];
     return (<section data-aos="fade-up" className="relative py-12 border-y border-white/80 bg-white/55 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] overflow-hidden select-none">
       {/* Seamless Pearl-Jade Edge Fade Masks */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-36 bg-gradient-to-r from-[#F2F6F4] via-[#F2F6F4]/85 to-transparent z-10"/>
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-36 bg-gradient-to-l from-[#F2F6F4] via-[#F2F6F4]/85 to-transparent z-10"/>
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-36 bg-linear-to-r from-[#F2F6F4] via-[#F2F6F4]/85 to-transparent z-10"/>
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-36 bg-linear-to-l from-[#F2F6F4] via-[#F2F6F4]/85 to-transparent z-10"/>
 
       <div className="mx-auto px-4 sm:px-6 lg:px-8 text-center mb-6">
         <p className="text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-400">
@@ -29,7 +29,7 @@ export function HospitalTicker() {
         <div className="animate-marquee flex items-center gap-6 sm:gap-10 lg:gap-14 pr-6 sm:pr-10 lg:pr-14">
           {tickerItems.map((hospital, idx) => {
             const Icon = hospital.icon;
-            return (<div key={`${hospital.name}-${idx}`} className="group bg-white/85 border border-white/95 shadow-[0_8px_20px_-8px_rgba(0,40,25,0.08),_inset_0_1px_1px_rgba(255,255,255,1)] px-4 py-2.5 rounded-full flex items-center gap-3 shrink-0 cursor-default opacity-90 hover:opacity-100 transition-opacity duration-150">
+            return (<div key={`${hospital.name}-${idx}`} className="group bg-white/85 border border-white/95 shadow-[0_8px_20px_-8px_rgba(0,40,25,0.08),inset_0_1px_1px_rgba(255,255,255,1)] px-4 py-2.5 rounded-full flex items-center gap-3 shrink-0 cursor-default opacity-90 hover:opacity-100 transition-opacity duration-150">
                 <div className="w-8 h-8 rounded-full bg-slate-100/90 border border-white group-hover:bg-[#009966]/15 group-hover:border-[#009966]/30 group-hover:text-[#009966] text-slate-600 flex items-center justify-center shrink-0 transition-colors">
                   <Icon className="w-4 h-4"/>
                 </div>

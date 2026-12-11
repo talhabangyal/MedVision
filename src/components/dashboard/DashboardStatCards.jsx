@@ -7,7 +7,7 @@ export function DashboardStatCards({ stats }) {
       {stats.map((stat, idx) => {
             const Icon = stat.icon;
             const menuOpen = openMenuId === stat.id;
-            return (<div key={stat.id} data-aos="fade-up" data-aos-delay={idx * 60} className="relative rounded-[24px] bg-white/84 backdrop-blur-xl border border-white/95 shadow-[0_10px_28px_-10px_rgba(0,40,25,0.06),_inset_0_1.5px_2px_rgba(255,255,255,1)] p-5 flex flex-col justify-between min-h-[132px] transition-transform duration-200 hover:-translate-y-0.5">
+            return (<div key={stat.id} data-aos="fade-up" data-aos-delay={idx * 60} className="relative rounded-3xl bg-white/84 backdrop-blur-xl border border-white/95 shadow-[0_10px_28px_-10px_rgba(0,40,25,0.06),inset_0_1.5px_2px_rgba(255,255,255,1)] p-5 flex flex-col justify-between min-h-33 transition-transform duration-200 hover:-translate-y-0.5">
             {/* Top Row: Icon + Title & More Menu */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 min-w-0">

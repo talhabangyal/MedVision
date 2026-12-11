@@ -35,7 +35,7 @@ export function DashboardSidebar({ role, items, activeId, onSelect, mobileOpen, 
                     onSelect(item.id);
                     onCloseMobile();
                 }} className={`w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-full text-[13px] transition-all duration-200 cursor-pointer ${isActive
-                    ? "bg-white text-[#373435] font-semibold shadow-[0_6px_18px_-6px_rgba(0,40,25,0.10),_inset_0_1.5px_1.5px_rgba(255,255,255,1)] border border-white"
+                    ? "bg-white text-[#373435] font-semibold shadow-[0_6px_18px_-6px_rgba(0,40,25,0.10),inset_0_1.5px_1.5px_rgba(255,255,255,1)] border border-white"
                     : "text-slate-500 hover:text-[#373435] hover:bg-white/55 font-medium border border-transparent"}`}>
                 <span className="flex items-center gap-3 min-w-0">
                   <span className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-colors ${isActive
@@ -80,8 +80,8 @@ export function DashboardSidebar({ role, items, activeId, onSelect, mobileOpen, 
     </div>);
     return (<>
       {/* Desktop Sticky Floating Glass Sidebar */}
-      <aside className="hidden lg:block w-[244px] shrink-0">
-        <div className="sticky top-5 h-[calc(100vh-2.5rem)] min-h-[680px] rounded-[28px] bg-white/78 backdrop-blur-xl border border-white/95 shadow-[0_12px_36px_-12px_rgba(0,40,25,0.06),_inset_0_1.5px_2px_rgba(255,255,255,1)]">
+      <aside className="hidden lg:block w-61 shrink-0">
+        <div className="sticky top-5 h-[calc(100vh-2.5rem)] min-h-170 rounded-[28px] bg-white/78 backdrop-blur-xl border border-white/95 shadow-[0_12px_36px_-12px_rgba(0,40,25,0.06),inset_0_1.5px_2px_rgba(255,255,255,1)]">
           {renderSidebarContent()}
         </div>
       </aside>
@@ -89,7 +89,7 @@ export function DashboardSidebar({ role, items, activeId, onSelect, mobileOpen, 
       {/* Mobile / Tablet Slide-Over Sidebar Drawer */}
       {mobileOpen && (<div className="lg:hidden fixed inset-0 z-50 flex">
           <div className="fixed inset-0 bg-[#101815]/35 backdrop-blur-sm transition-opacity" onClick={onCloseMobile}/>
-          <div className="relative z-10 w-[268px] max-w-[82vw] h-full bg-white/92 backdrop-blur-2xl border-r border-white shadow-2xl animate-glass-fade-up">
+          <div className="relative z-10 w-67 max-w-[82vw] h-full bg-white/92 backdrop-blur-2xl border-r border-white shadow-2xl animate-glass-fade-up">
             {renderSidebarContent()}
           </div>
         </div>)}

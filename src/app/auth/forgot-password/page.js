@@ -108,7 +108,7 @@ export default function ForgotPasswordPage() {
       {step < 4 && (<div className="flex justify-center mb-6">
           <div className="apple-liquid-recessed inline-flex items-center gap-2 px-3 py-1.5 rounded-full">
             {[1, 2, 3].map((s) => (<div key={s} className={`h-2 rounded-full transition-all duration-300 ${step >= s
-                    ? "w-8 bg-gradient-to-r from-[#00A870] to-[#009966] shadow-[0_0_10px_rgba(0,153,102,0.45),_inset_0_1px_1px_rgba(255,255,255,0.6)]"
+                    ? "w-8 bg-linear-to-r from-[#00A870] to-[#009966] shadow-[0_0_10px_rgba(0,153,102,0.45),inset_0_1px_1px_rgba(255,255,255,0.6)]"
                     : "w-4 bg-slate-400/35"}`}/>))}
           </div>
         </div>)}
@@ -119,7 +119,7 @@ export default function ForgotPasswordPage() {
             We will send a 6-character alphanumeric authentication code to verify your identity.
           </p>
 
-          <AuthInput label="Registered Clinical Email" required type="email" placeholder="doctor@hospital.org" value={email} onChange={(e) => setEmail(e.target.value)} leftIcon={<Mail className="w-[18px] h-[18px]" strokeWidth={1.8}/>}/>
+          <AuthInput label="Registered Clinical Email" required type="email" placeholder="doctor@hospital.org" value={email} onChange={(e) => setEmail(e.target.value)} leftIcon={<Mail className="w-4.5 h-4.5" strokeWidth={1.8}/>}/>
 
           {errorMessage && (<p className="text-xs text-[#ED3237] bg-rose-500/12 backdrop-blur-md border border-[#ED3237]/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)] rounded-2xl p-2.5 text-center font-semibold">
               {errorMessage}
@@ -201,10 +201,10 @@ export default function ForgotPasswordPage() {
           </div>
 
           {/* New Password */}
-          <AuthInput label="New Password" required type="password" placeholder="Enter new password (min. 8 chars)" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} leftIcon={<Lock className="w-[18px] h-[18px]" strokeWidth={1.8}/>}/>
+          <AuthInput label="New Password" required type="password" placeholder="Enter new password (min. 8 chars)" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} leftIcon={<Lock className="w-4.5 h-4.5" strokeWidth={1.8}/>}/>
 
           {/* Confirm Password */}
-          <AuthInput label="Confirm New Password" required type="password" placeholder="Confirm new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} leftIcon={<Lock className="w-[18px] h-[18px]" strokeWidth={1.8}/>}/>
+          <AuthInput label="Confirm New Password" required type="password" placeholder="Confirm new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} leftIcon={<Lock className="w-4.5 h-4.5" strokeWidth={1.8}/>}/>
 
           {errorMessage && (<p className="text-xs text-[#ED3237] bg-rose-500/12 backdrop-blur-md border border-[#ED3237]/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)] rounded-2xl p-2.5 text-center font-semibold">
               {errorMessage}

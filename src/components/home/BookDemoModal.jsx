@@ -206,12 +206,12 @@ export function BookDemoModal({ isOpen, onClose }) {
       <div className="fixed inset-0 bg-[#101815]/45 backdrop-blur-xl transition-opacity" onClick={onClose}/>
 
       {/* Main Apple Liquid Glass Modal Shell */}
-      <div className="liquid-glass-shell relative w-full max-w-2xl rounded-[32px] sm:rounded-[40px] overflow-hidden z-10 my-auto text-[#373435] animate-glass-fade-up">
+      <div className="liquid-glass-shell relative w-full max-w-2xl rounded-4xl sm:rounded-[40px] overflow-hidden z-10 my-auto text-[#373435] animate-glass-fade-up">
         {/* Top Specular Edge Reflection */}
-        <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+        <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
 
         {/* Ambient Top Glow */}
-        <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-[#009966]/12 to-transparent pointer-events-none"/>
+        <div className="absolute top-0 inset-x-0 h-32 bg-linear-to-b from-[#009966]/12 to-transparent pointer-events-none"/>
 
         {/* Modal Top Header Bar */}
         <div className="relative flex items-center justify-between px-6 sm:px-8 py-5 border-b border-white/80">
@@ -240,7 +240,7 @@ export function BookDemoModal({ isOpen, onClose }) {
         {/* Segmented Step Indicator Pills */}
         <div className="px-6 sm:px-8 pt-3.5 pb-1 flex items-center gap-2">
           {[1, 2, 3, 4].map((stepNum) => (<div key={stepNum} className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${currentStep >= stepNum
-                ? "bg-gradient-to-r from-[#00A870] to-[#009966] shadow-[0_0_10px_rgba(0,153,102,0.35)]"
+                ? "bg-linear-to-r from-[#00A870] to-[#009966] shadow-[0_0_10px_rgba(0,153,102,0.35)]"
                 : "bg-slate-900/10"}`}/>))}
         </div>
 
@@ -470,7 +470,7 @@ export function BookDemoModal({ isOpen, onClose }) {
                 <div className="grid grid-cols-3 gap-2">
                   {/* Bank Transfer */}
                   <button type="button" onClick={() => setPaymentMethod("bank")} className={`p-3 rounded-2xl text-center transition-all flex flex-col items-center gap-1.5 cursor-pointer ${paymentMethod === "bank"
-                ? "bg-[#009966]/12 border border-[#009966] text-[#009966] shadow-[0_4px_14px_rgba(0,153,102,0.14),_inset_0_1px_1px_rgba(255,255,255,0.9)] font-bold"
+                ? "bg-[#009966]/12 border border-[#009966] text-[#009966] shadow-[0_4px_14px_rgba(0,153,102,0.14),inset_0_1px_1px_rgba(255,255,255,0.9)] font-bold"
                 : "liquid-btn-glass text-slate-700"}`}>
                     <Building className="w-5 h-5"/>
                     <span className="text-xs">Bank Transfer</span>
@@ -478,7 +478,7 @@ export function BookDemoModal({ isOpen, onClose }) {
 
                   {/* PayPro Payment */}
                   <button type="button" onClick={() => setPaymentMethod("paypro")} className={`p-3 rounded-2xl text-center transition-all flex flex-col items-center gap-1.5 cursor-pointer ${paymentMethod === "paypro"
-                ? "bg-[#009966]/12 border border-[#009966] text-[#009966] shadow-[0_4px_14px_rgba(0,153,102,0.14),_inset_0_1px_1px_rgba(255,255,255,0.9)] font-bold"
+                ? "bg-[#009966]/12 border border-[#009966] text-[#009966] shadow-[0_4px_14px_rgba(0,153,102,0.14),inset_0_1px_1px_rgba(255,255,255,0.9)] font-bold"
                 : "liquid-btn-glass text-slate-700"}`}>
                     <CreditCard className="w-5 h-5"/>
                     <span className="text-xs">PayPro Gateway</span>
@@ -486,7 +486,7 @@ export function BookDemoModal({ isOpen, onClose }) {
 
                   {/* QR Transfer */}
                   <button type="button" onClick={() => setPaymentMethod("qr")} className={`p-3 rounded-2xl text-center transition-all flex flex-col items-center gap-1.5 cursor-pointer ${paymentMethod === "qr"
-                ? "bg-[#009966]/12 border border-[#009966] text-[#009966] shadow-[0_4px_14px_rgba(0,153,102,0.14),_inset_0_1px_1px_rgba(255,255,255,0.9)] font-bold"
+                ? "bg-[#009966]/12 border border-[#009966] text-[#009966] shadow-[0_4px_14px_rgba(0,153,102,0.14),inset_0_1px_1px_rgba(255,255,255,0.9)] font-bold"
                 : "liquid-btn-glass text-slate-700"}`}>
                     <QrCode className="w-5 h-5"/>
                     <span className="text-xs">QR Transfer</span>

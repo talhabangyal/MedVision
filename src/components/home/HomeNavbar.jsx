@@ -103,10 +103,10 @@ function HomeNavbarInner({ links } = {}) {
     return (<nav className="fixed top-4 sm:top-5 inset-x-0 z-50 mx-auto px-4 sm:px-6 lg:px-8">
       {/* Floating Apple Liquid Glass Pill Navbar */}
       <div className={`liquid-glass-pill relative rounded-full px-5 sm:px-6 flex items-center justify-between transition-[padding,box-shadow] duration-200 ${scrolled
-            ? "py-2 shadow-[0_16px_38px_-12px_rgba(0,40,25,0.13),_inset_0_1.5px_2px_rgba(255,255,255,1)]"
+            ? "py-2 shadow-[0_16px_38px_-12px_rgba(0,40,25,0.13),inset_0_1.5px_2px_rgba(255,255,255,1)]"
             : "py-2.5"}`}>
         {/* Top Hairline Specular Reflection */}
-        <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+        <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
 
         {/* Transparent Floating Logo (Never wrapped in background box) */}
         <Link href="/" className="inline-flex items-center transition-opacity hover:opacity-90 shrink-0">

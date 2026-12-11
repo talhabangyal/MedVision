@@ -57,9 +57,9 @@ export function VerificationCodeInput({ length = 6, value, onChange, error, disa
             return (<input key={index} ref={(el) => {
                     inputRefs.current[index] = el;
                 }} type="text" inputMode="text" autoCapitalize="characters" autoComplete="one-time-code" maxLength={2} value={chars[index]} disabled={disabled} onChange={(e) => handleInputChange(index, e)} onKeyDown={(e) => handleKeyDown(index, e)} onPaste={handlePaste} className={`apple-liquid-input w-11 h-14 sm:w-12 sm:h-16 text-center font-mono text-xl sm:text-2xl font-bold rounded-2xl transition-all duration-200 outline-none ${error
-                    ? "!border-[#ED3237] !ring-2 !ring-[#ED3237]/20 text-[#ED3237] !bg-rose-50/65"
+                    ? "border-[#ED3237]! ring-2! ring-[#ED3237]/20! text-[#ED3237] bg-rose-50/65!"
                     : isFilled
-                        ? "!border-[#009966]/70 text-[#373435] !bg-white/85 ring-2 ring-[#009966]/20 shadow-[0_8px_22px_-4px_rgba(0,153,102,0.22),_inset_0_1.5px_2px_rgba(255,255,255,1),_inset_0_-2px_5px_rgba(0,153,102,0.14)] -translate-y-0.5"
+                        ? "border-[#009966]/70! text-[#373435] bg-white/85! ring-2 ring-[#009966]/20 shadow-[0_8px_22px_-4px_rgba(0,153,102,0.22),inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_-2px_5px_rgba(0,153,102,0.14)] -translate-y-0.5"
                         : "text-slate-800"} disabled:opacity-50`}/>);
         })}
       </div>

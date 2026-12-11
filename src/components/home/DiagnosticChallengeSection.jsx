@@ -56,14 +56,14 @@ export function DiagnosticChallengeSection() {
         <div data-aos="fade-left" data-aos-delay="120" className="lg:col-span-6 relative flex justify-center py-6">
           {/* Card 1: Senior Clinician */}
           <div className="liquid-glass-card group relative w-64 sm:w-80 p-2 rounded-[40px] z-10 hover:-translate-y-1">
-            <div className="relative w-full aspect-[4/5] rounded-[32px] overflow-hidden bg-slate-100">
+            <div className="relative w-full aspect-4/5 rounded-4xl overflow-hidden bg-slate-100">
               <Image src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600&h=800" alt="Department Radiologist" fill sizes="(max-width: 640px) 260px, 320px" className="object-cover transition-transform duration-500 group-hover:scale-105"/>
             </div>
           </div>
 
           {/* Card 2: Overlapping Attending Physician */}
           <div className="liquid-glass-card group absolute top-16 right-4 sm:right-8 w-56 sm:w-72 p-2 rounded-[40px] z-20 hover:-translate-y-1">
-            <div className="relative w-full aspect-[4/5] rounded-[32px] overflow-hidden bg-slate-900">
+            <div className="relative w-full aspect-4/5 rounded-4xl overflow-hidden bg-slate-900">
               <Image src="https://images.unsplash.com/photo-1594824813501-48358488e0f6?auto=format&fit=crop&q=80&w=600&h=800" alt="Diagnostic Imaging Specialist" fill sizes="(max-width: 640px) 230px, 290px" className="object-cover transition-transform duration-500 group-hover:scale-105"/>
             </div>
           </div>

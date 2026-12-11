@@ -6,7 +6,7 @@ export function CtaBanner({ onBookDemo }) {
       {/* Expansive Dark Apple Liquid Glass Banner */}
       <div data-aos="zoom-in" className="liquid-glass-dark relative overflow-hidden rounded-[36px] sm:rounded-[52px] text-white p-8 sm:p-16 lg:p-20 text-center space-y-6">
         {/* Top Specular Reflection */}
-        <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"/>
+        <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-linear-to-r from-transparent via-white/40 to-transparent"/>
 
         {/* Luminous Glow Accents */}
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,153,102,0.28) 0%, transparent 70%)" }}/>
@@ -28,7 +28,7 @@ export function CtaBanner({ onBookDemo }) {
         <div className="relative z-10 max-w-3xl mx-auto space-y-5">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
             Elevate Your Diagnostic Precision &amp;{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-[#00A870] to-emerald-400">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-emerald-300 via-[#00A870] to-emerald-400">
               Imaging Workflow
             </span>
           </h2>
@@ -46,8 +46,8 @@ export function CtaBanner({ onBookDemo }) {
           </p>
 
           <div className="pt-4 flex justify-center">
-            <button type="button" onClick={onBookDemo} className="relative group overflow-hidden inline-flex items-center gap-2 px-8 sm:px-10 py-4 rounded-full text-xs sm:text-sm font-bold text-[#373435] bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 border border-amber-200/70 shadow-[0_14px_30px_-6px_rgba(251,191,36,0.45),_inset_0_1.5px_1.5px_rgba(255,255,255,0.65)] transition-all active:scale-95 cursor-pointer">
-              <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent rounded-t-full"/>
+            <button type="button" onClick={onBookDemo} className="relative group overflow-hidden inline-flex items-center gap-2 px-8 sm:px-10 py-4 rounded-full text-xs sm:text-sm font-bold text-[#373435] bg-linear-to-b from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 border border-amber-200/70 shadow-[0_14px_30px_-6px_rgba(251,191,36,0.45),inset_0_1.5px_1.5px_rgba(255,255,255,0.65)] transition-all active:scale-95 cursor-pointer">
+              <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-white/35 to-transparent rounded-t-full"/>
               <span className="relative z-10 flex items-center gap-2">
                 <span>Launch Interactive Platform Demo</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/>

@@ -44,10 +44,10 @@ export default function LoginPage() {
         <SocialAuthButtons rolePrefix="Sign in" onGoogleClick={() => alert("Initiating Google Workspace authentication...")} onAppleClick={() => alert("Initiating Hospital Institutional SSO...")}/>
 
         {/* Email Input */}
-        <AuthInput label="Email" required type="email" placeholder="user@domain.com" value={email} onChange={(e) => setEmail(e.target.value)} leftIcon={<Mail className="w-[18px] h-[18px]" strokeWidth={1.8}/>}/>
+        <AuthInput label="Email" required type="email" placeholder="user@domain.com" value={email} onChange={(e) => setEmail(e.target.value)} leftIcon={<Mail className="w-4.5 h-4.5" strokeWidth={1.8}/>}/>
 
         {/* Password Input with Forgot Password link */}
-        <AuthInput label="Password" required type="password" placeholder="Enter password" value={password} onChange={(e) => setPassword(e.target.value)} leftIcon={<Lock className="w-[18px] h-[18px]" strokeWidth={1.8}/>} rightLink={{
+        <AuthInput label="Password" required type="password" placeholder="Enter password" value={password} onChange={(e) => setPassword(e.target.value)} leftIcon={<Lock className="w-4.5 h-4.5" strokeWidth={1.8}/>} rightLink={{
             text: "Forgot password?",
             href: "/auth/forgot-password",
         }}/>

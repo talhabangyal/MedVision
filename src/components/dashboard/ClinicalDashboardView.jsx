@@ -64,7 +64,7 @@ export function ClinicalDashboardView(props) {
           <DashboardStatCards stats={props.stats}/>
 
           {/* Main Tabbed Workspace Container + 3x2 Card Grid */}
-          <main className="rounded-[28px] bg-white/84 backdrop-blur-xl border border-white/95 shadow-[0_14px_40px_-14px_rgba(0,40,25,0.06),_inset_0_1.5px_2px_rgba(255,255,255,1)] p-5 sm:p-6 space-y-6">
+          <main className="rounded-[28px] bg-white/84 backdrop-blur-xl border border-white/95 shadow-[0_14px_40px_-14px_rgba(0,40,25,0.06),inset_0_1.5px_2px_rgba(255,255,255,1)] p-5 sm:p-6 space-y-6">
             {/* Filter Tabs Pill + Primary Dark "+ Add ..." CTA Button */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               {/* Segmented Filter Tabs Track */}
@@ -72,7 +72,7 @@ export function ClinicalDashboardView(props) {
                 {filterTabs.map((tab) => {
             const selected = activeTab === tab.id;
             return (<button key={tab.id} type="button" role="tab" aria-selected={selected} onClick={() => setActiveTab(tab.id)} className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${selected
-                    ? "bg-white text-[#373435] shadow-[0_2px_10px_rgba(0,0,0,0.06),_inset_0_1px_1px_rgba(255,255,255,1)]"
+                    ? "bg-white text-[#373435] shadow-[0_2px_10px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,1)]"
                     : "text-slate-500 hover:text-[#373435]"}`}>
                       {tab.label}
                     </button>);

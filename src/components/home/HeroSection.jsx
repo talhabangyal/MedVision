@@ -10,7 +10,7 @@ export function HeroSection() {
         <div className="lg:col-span-7 space-y-6 sm:space-y-7">
           <div data-aos="fade-up" className="liquid-glass-dark relative overflow-hidden rounded-[36px] sm:rounded-[44px] text-white p-7 sm:p-12 transition-transform duration-500">
             {/* Top Specular Edge Reflection */}
-            <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"/>
+            <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-white/40 to-transparent"/>
 
             {/* Luminous Brand Ambient Glow Orbs inside card (zero-filter radial gradients) */}
             <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,153,102,0.32) 0%, transparent 70%)" }}/>
@@ -32,7 +32,7 @@ export function HeroSection() {
             {/* Main Headline */}
             <h1 className="relative z-10 text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.08] mb-5">
               Scale Diagnostic Speed{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-[#00A870] to-emerald-400">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-emerald-300 via-[#00A870] to-emerald-400">
                 Without Losing Precision
               </span>
             </h1>
@@ -53,7 +53,7 @@ export function HeroSection() {
                 </span>
               </Link>
 
-              <Link href="#solutions" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white/95 hover:text-white bg-white/[0.1] hover:bg-white/[0.18] border border-white/25 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all active:scale-95">
+              <Link href="#solutions" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white/95 hover:text-white bg-white/10 hover:bg-white/18 border border-white/25 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all active:scale-95">
                 <span>View Modalities</span>
               </Link>
             </div>
@@ -91,15 +91,15 @@ export function HeroSection() {
         {/* Right Column: Hero Specialist with Multi-Layer Glass Frame */}
         <div data-aos="zoom-in" data-aos-delay="150" className="lg:col-span-5 relative flex justify-center">
           {/* Ambient Refraction Halo */}
-          <div className="absolute inset-0 m-auto w-[360px] sm:w-[440px] h-[360px] sm:h-[440px] rounded-full -z-10 pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,153,102,0.22) 0%, rgba(0,168,112,0.08) 45%, transparent 70%)" }}/>
+          <div className="absolute inset-0 m-auto w-90 sm:w-110 h-90 sm:h-110 rounded-full -z-10 pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,153,102,0.22) 0%, rgba(0,168,112,0.08) 45%, transparent 70%)" }}/>
 
           {/* Outer Glass Bezel Frame */}
-          <div className="liquid-glass-card group relative w-full max-w-[430px] p-2.5 rounded-[40px] sm:rounded-[48px]">
-            <div className="relative w-full aspect-[4/5] rounded-[32px] sm:rounded-[40px] overflow-hidden bg-slate-900/5">
+          <div className="liquid-glass-card group relative w-full max-w-107.5 p-2.5 rounded-[40px] sm:rounded-[48px]">
+            <div className="relative w-full aspect-4/5 rounded-4xl sm:rounded-[40px] overflow-hidden bg-slate-900/5">
               <Image src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=800&h=1000" alt="Lead Clinical Radiologist" fill priority sizes="(max-width: 1024px) 90vw, 430px" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"/>
 
               {/* Subtle Top Specular Gloss on Portrait */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-black/25"/>
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/15 via-transparent to-black/25"/>
 
               {/* Floating visionOS Telemetry Glass HUD Pill */}
               <div className="liquid-glass-pill absolute bottom-4 inset-x-4 p-3.5 sm:p-4 rounded-2xl flex items-center justify-between transition-transform duration-300 group-hover:-translate-y-0.5">

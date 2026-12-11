@@ -27,7 +27,7 @@ export function SocialAuthButtons({ onGoogleClick, onAppleClick, rolePrefix = "S
 
       {/* Refracting Liquid Glass OR Divider */}
       <div className="relative py-2 flex items-center justify-center">
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-white/80 to-transparent"/>
+        <div className="w-full h-px bg-linear-to-r from-transparent via-white/80 to-transparent"/>
         <span className="apple-liquid-card relative px-3.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest text-slate-600">
           OR
         </span>

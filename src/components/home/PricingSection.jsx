@@ -47,7 +47,7 @@ export function PricingSection() {
         {/* Card 1: Clinical Department Plan */}
         <div data-aos="fade-right" data-aos-delay="80" className="liquid-glass-shell relative rounded-[36px] p-8 sm:p-10 flex flex-col justify-between space-y-8 transition-transform duration-300 hover:-translate-y-1">
           {/* Top Specular Edge */}
-          <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+          <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
 
           <div className="space-y-4">
             <div>
@@ -100,7 +100,7 @@ export function PricingSection() {
         {/* Card 2: Hospital Enterprise (Smoked Dark Liquid Glass) */}
         <div data-aos="fade-left" data-aos-delay="160" className="liquid-glass-dark relative rounded-[36px] text-white p-8 sm:p-10 flex flex-col justify-between space-y-8 overflow-hidden transition-transform duration-300 hover:-translate-y-1">
           {/* Top Specular Edge */}
-          <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"/>
+          <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-white/35 to-transparent"/>
 
           {/* Luminous Ambient Glow Orbs inside card */}
           <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,153,102,0.34) 0%, transparent 70%)" }}/>
@@ -116,7 +116,7 @@ export function PricingSection() {
               </div>
 
               {/* Frosted Gold Glass MOST POPULAR Badge */}
-              <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/90 backdrop-blur-md border border-amber-200/70 text-[#373435] shadow-[0_6px_16px_rgba(251,191,36,0.3),_inset_0_1px_1px_rgba(255,255,255,0.65)] shrink-0">
+              <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/90 backdrop-blur-md border border-amber-200/70 text-[#373435] shadow-[0_6px_16px_rgba(251,191,36,0.3),inset_0_1px_1px_rgba(255,255,255,0.65)] shrink-0">
                 Most Popular
               </span>
             </div>

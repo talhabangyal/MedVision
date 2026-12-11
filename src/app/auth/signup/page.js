@@ -71,19 +71,19 @@ export default function SignUpPage() {
         <SocialAuthButtons rolePrefix="Sign up" onGoogleClick={() => alert("Signing up via Google Workspace...")} onAppleClick={() => alert("Signing up via Hospital Institutional SSO...")}/>
 
         {/* Name Input */}
-        <AuthInput label="Full Name" required type="text" placeholder={role === "medical_officer" ? "Dr. Alexander Reed" : "Alexander Reed"} value={name} onChange={(e) => setName(e.target.value)} leftIcon={<User className="w-[18px] h-[18px]" strokeWidth={1.8}/>}/>
+        <AuthInput label="Full Name" required type="text" placeholder={role === "medical_officer" ? "Dr. Alexander Reed" : "Alexander Reed"} value={name} onChange={(e) => setName(e.target.value)} leftIcon={<User className="w-4.5 h-4.5" strokeWidth={1.8}/>}/>
 
         {/* Dynamic Medical Officer Fields: Specialization & Hospital Name */}
         {role === "medical_officer" && (<>
-            <AuthInput label="Specialization" required type="text" placeholder="e.g. Diagnostic Radiology, Oncology" value={specialization} onChange={(e) => setSpecialization(e.target.value)} leftIcon={<Stethoscope className="w-[18px] h-[18px]" strokeWidth={1.8}/>}/>
-            <AuthInput label="Hospital Name" required type="text" placeholder="e.g. Johns Hopkins Hospital" value={hospitalName} onChange={(e) => setHospitalName(e.target.value)} leftIcon={<Hospital className="w-[18px] h-[18px]" strokeWidth={1.8}/>}/>
+            <AuthInput label="Specialization" required type="text" placeholder="e.g. Diagnostic Radiology, Oncology" value={specialization} onChange={(e) => setSpecialization(e.target.value)} leftIcon={<Stethoscope className="w-4.5 h-4.5" strokeWidth={1.8}/>}/>
+            <AuthInput label="Hospital Name" required type="text" placeholder="e.g. Johns Hopkins Hospital" value={hospitalName} onChange={(e) => setHospitalName(e.target.value)} leftIcon={<Hospital className="w-4.5 h-4.5" strokeWidth={1.8}/>}/>
           </>)}
 
         {/* Email Input */}
-        <AuthInput label={role === "medical_officer" ? "Institutional Email" : "Email Address"} required type="email" placeholder={role === "medical_officer" ? "alex.reed@medical.org" : "alex@example.com"} value={email} onChange={(e) => setEmail(e.target.value)} leftIcon={<Mail className="w-[18px] h-[18px]" strokeWidth={1.8}/>}/>
+        <AuthInput label={role === "medical_officer" ? "Institutional Email" : "Email Address"} required type="email" placeholder={role === "medical_officer" ? "alex.reed@medical.org" : "alex@example.com"} value={email} onChange={(e) => setEmail(e.target.value)} leftIcon={<Mail className="w-4.5 h-4.5" strokeWidth={1.8}/>}/>
 
         {/* Password Input */}
-        <AuthInput label="Password" required type="password" placeholder="At least 8 characters" value={password} onChange={(e) => setPassword(e.target.value)} leftIcon={<Lock className="w-[18px] h-[18px]" strokeWidth={1.8}/>}/>
+        <AuthInput label="Password" required type="password" placeholder="At least 8 characters" value={password} onChange={(e) => setPassword(e.target.value)} leftIcon={<Lock className="w-4.5 h-4.5" strokeWidth={1.8}/>}/>
 
         {/* Medical & HIPAA Agreement Checkbox inside Recessed Glass Capsule */}
         <label className="apple-liquid-recessed flex items-start gap-2.5 p-3 rounded-2xl cursor-pointer select-none">

@@ -38,7 +38,7 @@ export function ReviewsSection() {
       {/* Master Apple Liquid Glass Shell */}
       <div data-aos="fade-up" className="liquid-glass-shell relative rounded-[36px] sm:rounded-[48px] p-6 sm:p-12 lg:p-16">
         {/* Top Specular Edge Reflection */}
-        <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+        <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left Column: Heading & Value Proposition */}

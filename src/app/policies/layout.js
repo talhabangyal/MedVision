@@ -20,8 +20,8 @@ export default function PoliciesLayout({ children, }) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
           {/* Desktop Left Sidebar */}
           <aside data-aos="fade-right" className="hidden md:block md:col-span-4 lg:col-span-3">
-            <div className="sticky top-28 liquid-glass-shell rounded-[28px] p-4.5 relative overflow-hidden">
-              <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+            <div className="sticky top-28 liquid-glass-shell rounded-[28px] p-4.5 overflow-hidden">
+              <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
               <PolicySidebar />
             </div>
           </aside>
@@ -32,7 +32,7 @@ export default function PoliciesLayout({ children, }) {
             <PolicyMobileDropdown />
 
             <div data-aos="fade-up" data-aos-delay="80" className="liquid-glass-shell relative rounded-[28px] sm:rounded-[36px] p-6 sm:p-10 lg:p-12 overflow-hidden">
-              <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+              <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
               {children}
             </div>
           </div>

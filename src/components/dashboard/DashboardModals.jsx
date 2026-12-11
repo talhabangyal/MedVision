@@ -45,7 +45,7 @@ export function DashboardAddModal({ isOpen, onClose, meta, onAdd }) {
     return (<div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="fixed inset-0 bg-[#101815]/40 backdrop-blur-md" onClick={onClose}/>
 
-      <div className="liquid-glass-shell relative z-10 w-full max-w-lg rounded-[32px] p-6 sm:p-8 space-y-5 animate-glass-fade-up">
+      <div className="liquid-glass-shell relative z-10 w-full max-w-lg rounded-4xl p-6 sm:p-8 space-y-5 animate-glass-fade-up">
         <div className="flex items-center justify-between border-b border-slate-200/70 pb-4">
           <div className="flex items-center gap-2.5">
             <span className="w-9 h-9 rounded-2xl bg-[#009966]/12 border border-[#009966]/20 text-[#009966] flex items-center justify-center">
@@ -123,7 +123,7 @@ export function DashboardDetailModal({ item, onClose, onUpdateStatus, }) {
     return (<div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="fixed inset-0 bg-[#101815]/40 backdrop-blur-md" onClick={onClose}/>
 
-      <div className="liquid-glass-shell relative z-10 w-full max-w-md rounded-[32px] p-6 sm:p-7 space-y-5 animate-glass-fade-up">
+      <div className="liquid-glass-shell relative z-10 w-full max-w-md rounded-4xl p-6 sm:p-7 space-y-5 animate-glass-fade-up">
         <div className="flex items-start justify-between gap-3 border-b border-slate-200/70 pb-4">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-[#009966]/12 border border-[#009966]/20 text-[#009966] flex items-center justify-center shrink-0">

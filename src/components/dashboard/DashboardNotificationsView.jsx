@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Bell, CheckCheck, Clock } from "lucide-react";
+import { Bell, CheckCheck, Clock } from "lucide-react";
 import { DashboardShell } from "./DashboardShell";
 
 const initialNotificationsByRole = {
@@ -92,7 +91,7 @@ export function DashboardNotificationsView({ role = "patient" }) {
   return (
     <DashboardShell role={role}>
       <div className="max-w-6xl mx-auto space-y-6">
-        <div className="liquid-glass-shell rounded-[32px] sm:rounded-[40px] p-6 sm:p-10 space-y-6">
+        <div className="liquid-glass-shell rounded-4xl sm:rounded-[40px] p-6 sm:p-10 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 pb-5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-[#009966]/10 border border-[#009966]/20 flex items-center justify-center text-[#009966]">

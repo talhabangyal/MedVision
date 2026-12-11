@@ -99,15 +99,15 @@ export function FaqPageContent() {
         {/* ================= HERO SECTION (Dark Apple Liquid Glass Container) ================= */}
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
           <div data-aos="fade-up" className="liquid-glass-dark relative rounded-[40px] sm:rounded-[56px] text-white p-8 sm:p-14 lg:p-18 overflow-hidden">
-            <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"/>
+            <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-linear-to-r from-transparent via-white/40 to-transparent"/>
 
             {/* Ambient Interior Glows */}
-            <div className="absolute -top-40 -left-40 w-[440px] h-[440px] rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,153,102,0.28) 0%, transparent 70%)" }}/>
-            <div className="absolute -bottom-40 -right-40 w-[440px] h-[440px] rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(237,50,55,0.16) 0%, transparent 70%)" }}/>
+            <div className="absolute -top-40 -left-40 w-110 h-110 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,153,102,0.28) 0%, transparent 70%)" }}/>
+            <div className="absolute -bottom-40 -right-40 w-110 h-110 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(237,50,55,0.16) 0%, transparent 70%)" }}/>
 
             <div className="relative z-10 max-w-4xl space-y-6">
               {/* Category Pill Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.1] border border-white/20 backdrop-blur-xl text-emerald-300 text-xs sm:text-sm font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xl text-emerald-300 text-xs sm:text-sm font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
                 <Sparkles className="w-4 h-4 text-[#00A870]"/>
                 <span>Knowledge Base &amp; Clinical Documentation</span>
               </div>
@@ -115,7 +115,7 @@ export function FaqPageContent() {
               {/* Master Headline */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white">
                 Frequently Asked{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-[#00A870] to-emerald-400">
+                <span className="text-transparent bg-clip-text bg-linear-to-r from-emerald-300 via-[#00A870] to-emerald-400">
                   Questions
                 </span>
               </h1>
@@ -130,7 +130,7 @@ export function FaqPageContent() {
               <div className="pt-2 max-w-xl">
                 <div className="relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 z-10"/>
-                  <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search by keyword, modality, or compliance standard..." className="w-full pl-12 pr-16 py-3.5 rounded-full bg-white/[0.1] hover:bg-white/[0.15] focus:bg-white/[0.18] border border-white/25 text-white placeholder-slate-400 text-xs sm:text-sm backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] focus:outline-none focus:ring-4 focus:ring-[#009966]/25 focus:border-[#00A870] transition-all"/>
+                  <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search by keyword, modality, or compliance standard..." className="w-full pl-12 pr-16 py-3.5 rounded-full bg-white/10 hover:bg-white/15 focus:bg-white/18 border border-white/25 text-white placeholder-slate-400 text-xs sm:text-sm backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] focus:outline-none focus:ring-4 focus:ring-[#009966]/25 focus:border-[#00A870] transition-all"/>
                   {searchQuery && (<button type="button" onClick={() => setSearchQuery("")} className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-300 hover:text-white cursor-pointer">
                       Clear
                     </button>)}
@@ -168,7 +168,7 @@ export function FaqPageContent() {
             const IconComp = cat.icon;
             const isSelected = selectedCategory === cat.id;
             return (<button key={cat.id} type="button" onClick={() => setSelectedCategory(cat.id)} className={`inline-flex items-center gap-2 px-4.5 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer ${isSelected
-                    ? "bg-white/95 text-[#009966] shadow-[0_8px_22px_rgba(0,153,102,0.16),_inset_0_1.5px_1.5px_rgba(255,255,255,1)] border border-[#009966]/25 scale-105"
+                    ? "bg-white/95 text-[#009966] shadow-[0_8px_22px_rgba(0,153,102,0.16),inset_0_1.5px_1.5px_rgba(255,255,255,1)] border border-[#009966]/25 scale-105"
                     : "liquid-btn-glass text-slate-600 hover:text-[#009966]"}`}>
                   <IconComp className={`w-3.5 h-3.5 ${isSelected ? "text-[#009966]" : "text-slate-500"}`}/>
                   <span>{cat.label}</span>
@@ -178,7 +178,7 @@ export function FaqPageContent() {
 
           {/* FAQ Accordion List */}
           <div className="max-w-4xl mx-auto space-y-4">
-            {filteredFaqs.length === 0 ? (<div className="liquid-glass-shell p-12 text-center rounded-[32px] space-y-3">
+            {filteredFaqs.length === 0 ? (<div className="liquid-glass-shell p-12 text-center rounded-4xl space-y-3">
                 <HelpCircle className="w-8 h-8 text-slate-400 mx-auto"/>
                 <h3 className="text-base font-bold text-[#373435]">No matching questions found</h3>
                 <p className="text-xs text-slate-500">
@@ -193,7 +193,7 @@ export function FaqPageContent() {
               </div>) : (filteredFaqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (<div key={faq.q} data-aos="fade-up" data-aos-delay={Math.min(index * 50, 300)} className={`liquid-glass-card rounded-[28px] overflow-hidden ${isOpen
-                    ? "ring-2 ring-[#009966]/25 border-[#009966]/35 bg-white/92 shadow-[0_16px_38px_-8px_rgba(0,153,102,0.14),_inset_0_1.5px_2px_rgba(255,255,255,1)]"
+                    ? "ring-2 ring-[#009966]/25 border-[#009966]/35 bg-white/92 shadow-[0_16px_38px_-8px_rgba(0,153,102,0.14),inset_0_1.5px_2px_rgba(255,255,255,1)]"
                     : "hover:-translate-y-0.5"}`}>
                     <button type="button" onClick={() => setOpenIndex(isOpen ? null : index)} className="w-full flex items-center justify-between p-6 sm:p-7 text-left gap-4 cursor-pointer">
                       <div className="space-y-1.5 pr-4">
@@ -231,7 +231,7 @@ export function FaqPageContent() {
         {/* ================= DIRECT CLINICAL SUPPORT BOX ================= */}
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
           <div data-aos="fade-up" className="liquid-glass-shell relative rounded-[36px] sm:rounded-[48px] p-8 sm:p-12 overflow-hidden">
-            <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+            <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-8 space-y-3">
@@ -262,7 +262,7 @@ export function FaqPageContent() {
 
         {/* ================= BOTTOM CTA BANNER ================= */}
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-aos="zoom-in" className="relative rounded-[40px] sm:rounded-[48px] bg-gradient-to-br from-[#00B276] via-[#009966] to-[#007A52] text-white p-8 sm:p-14 lg:p-16 overflow-hidden border border-white/30 shadow-[0_28px_75px_-15px_rgba(0,153,102,0.45),_inset_0_1.5px_2px_rgba(255,255,255,0.45)]">
+          <div data-aos="zoom-in" className="relative rounded-[40px] sm:rounded-[48px] bg-linear-to-br from-[#00B276] via-[#009966] to-[#007A52] text-white p-8 sm:p-14 lg:p-16 overflow-hidden border border-white/30 shadow-[0_28px_75px_-15px_rgba(0,153,102,0.45),inset_0_1.5px_2px_rgba(255,255,255,0.45)]">
             <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/15 blur-3xl"/>
 
             <div className="relative z-10 max-w-3xl space-y-6">

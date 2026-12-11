@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, CheckCircle2, Mail, ShieldCheck, User, Building2 } from "lucide-react";
+import { CheckCircle2, Mail, ShieldCheck, User, Building2 } from "lucide-react";
 import { DashboardShell } from "./DashboardShell";
 
 const roleDefaults = {
@@ -52,7 +51,7 @@ export function DashboardProfileView({ role = "patient" }) {
   return (
     <DashboardShell role={role}>
       <div className="max-w-6xl mx-auto space-y-6">
-        <div className="liquid-glass-shell rounded-[32px] sm:rounded-[40px] p-6 sm:p-10 space-y-8">
+        <div className="liquid-glass-shell rounded-4xl sm:rounded-[40px] p-6 sm:p-10 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center gap-5 border-b border-slate-200/70 pb-6">
             <Image
               src={defaults.avatarUrl}

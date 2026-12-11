@@ -65,7 +65,7 @@ export function SolutionsAccordion() {
             const Icon = item.icon;
             const isExpanded = activeIdx === idx;
             return (<div key={item.id} data-aos="fade-up" data-aos-delay={idx * 80} onClick={() => setActiveIdx(isExpanded ? null : idx)} className={`liquid-glass-card group rounded-3xl p-5 sm:p-7 cursor-pointer ${isExpanded
-                    ? "ring-2 ring-[#009966]/25 border-[#009966]/35 bg-white/90 shadow-[0_18px_40px_-8px_rgba(0,153,102,0.14),_inset_0_1.5px_2px_rgba(255,255,255,1)]"
+                    ? "ring-2 ring-[#009966]/25 border-[#009966]/35 bg-white/90 shadow-[0_18px_40px_-8px_rgba(0,153,102,0.14),inset_0_1.5px_2px_rgba(255,255,255,1)]"
                     : "hover:-translate-y-0.5"}`}>
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-4 sm:gap-6 min-w-0">

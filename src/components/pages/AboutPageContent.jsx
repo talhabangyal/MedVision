@@ -23,15 +23,15 @@ export function AboutPageContent() {
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
           <div data-aos="fade-up" className="liquid-glass-dark relative rounded-[40px] sm:rounded-[56px] text-white p-8 sm:p-14 lg:p-20 overflow-hidden">
             {/* Top Specular Edge Reflection */}
-            <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"/>
+            <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-linear-to-r from-transparent via-white/40 to-transparent"/>
 
             {/* Ambient Interior Glows (zero-filter radial gradients) */}
-            <div className="absolute -top-40 -left-40 w-[440px] h-[440px] rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,153,102,0.28) 0%, transparent 70%)" }}/>
-            <div className="absolute -bottom-40 -right-40 w-[440px] h-[440px] rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(237,50,55,0.16) 0%, transparent 70%)" }}/>
+            <div className="absolute -top-40 -left-40 w-110 h-110 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(0,153,102,0.28) 0%, transparent 70%)" }}/>
+            <div className="absolute -bottom-40 -right-40 w-110 h-110 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(237,50,55,0.16) 0%, transparent 70%)" }}/>
 
             <div className="relative z-10 max-w-4xl space-y-8">
               {/* Category Pill Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.1] border border-white/20 backdrop-blur-xl text-emerald-300 text-xs sm:text-sm font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xl text-emerald-300 text-xs sm:text-sm font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
                 <Sparkles className="w-4 h-4 text-[#00A870]"/>
                 <span>Next-Gen Medical Report Intelligence &amp; 3D Imaging</span>
               </div>
@@ -39,7 +39,7 @@ export function AboutPageContent() {
               {/* Master Headline */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
                 Demystifying Radiology Reports with{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-[#00A870] to-emerald-400">
+                <span className="text-transparent bg-clip-text bg-linear-to-r from-emerald-300 via-[#00A870] to-emerald-400">
                   Empathetic Clinical Intelligence
                 </span>
               </h1>
@@ -62,7 +62,7 @@ export function AboutPageContent() {
                   </span>
                 </Link>
 
-                <button type="button" onClick={() => setIsDemoModalOpen(true)} className="inline-flex items-center gap-2 px-6 sm:px-8 py-3.5 rounded-full text-sm font-bold text-white bg-white/[0.1] hover:bg-white/[0.18] border border-white/25 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all cursor-pointer active:scale-95">
+                <button type="button" onClick={() => setIsDemoModalOpen(true)} className="inline-flex items-center gap-2 px-6 sm:px-8 py-3.5 rounded-full text-sm font-bold text-white bg-white/10 hover:bg-white/18 border border-white/25 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all cursor-pointer active:scale-95">
                   <Stethoscope className="w-4 h-4 text-[#00A870]"/>
                   <span>Book Clinical Demo</span>
                 </button>
@@ -70,19 +70,19 @@ export function AboutPageContent() {
 
               {/* Quick Stat Telemetry Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-white/10">
-                <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-md space-y-1">
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10 backdrop-blur-md space-y-1">
                   <div className="text-2xl sm:text-3xl font-extrabold text-white">99.4%</div>
                   <p className="text-xs text-slate-400">Terminology Accuracy</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-md space-y-1">
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10 backdrop-blur-md space-y-1">
                   <div className="text-2xl sm:text-3xl font-extrabold text-[#00A870]">&lt; 3.2s</div>
                   <p className="text-xs text-slate-400">Report Translation Speed</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-md space-y-1">
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10 backdrop-blur-md space-y-1">
                   <div className="text-2xl sm:text-3xl font-extrabold text-white">2.4M+</div>
                   <p className="text-xs text-slate-400">Reports Grounded</p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-md space-y-1">
+                <div className="p-3.5 rounded-2xl bg-white/6 border border-white/10 backdrop-blur-md space-y-1">
                   <div className="text-2xl sm:text-3xl font-extrabold text-rose-400">100%</div>
                   <p className="text-xs text-slate-400">HIPAA Safe Harbor</p>
                 </div>
@@ -111,7 +111,7 @@ export function AboutPageContent() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Card 1: Our Mission */}
             <div data-aos="fade-right" className="liquid-glass-shell relative group rounded-[36px] sm:rounded-[44px] p-8 sm:p-12 space-y-6 overflow-hidden transition-transform duration-300 hover:-translate-y-1">
-              <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+              <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#009966]/10 rounded-full blur-[80px] pointer-events-none group-hover:bg-[#009966]/16 transition-all"/>
 
               <div className="w-14 h-14 rounded-2xl bg-[#009966]/12 backdrop-blur-md flex items-center justify-center text-[#009966] border border-[#009966]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -158,7 +158,7 @@ export function AboutPageContent() {
 
             {/* Card 2: Our Vision */}
             <div data-aos="fade-left" data-aos-delay="100" className="liquid-glass-shell relative group rounded-[36px] sm:rounded-[44px] p-8 sm:p-12 space-y-6 overflow-hidden transition-transform duration-300 hover:-translate-y-1">
-              <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+              <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#ED3237]/8 rounded-full blur-[80px] pointer-events-none group-hover:bg-[#ED3237]/14 transition-all"/>
 
               <div className="w-14 h-14 rounded-2xl bg-[#ED3237]/12 backdrop-blur-md flex items-center justify-center text-[#ED3237] border border-[#ED3237]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -208,7 +208,7 @@ export function AboutPageContent() {
         {/* ================= RADIOLOGY REPORT EXPLAINER SPOTLIGHT (Interactive Showcase) ================= */}
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
           <div data-aos="fade-up" className="liquid-glass-shell relative rounded-[40px] sm:rounded-[52px] p-6 sm:p-12 lg:p-16 space-y-12 overflow-hidden">
-            <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+            <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
 
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-slate-200/70">
@@ -227,14 +227,14 @@ export function AboutPageContent() {
               </div>
 
               {/* Apple Segmented Liquid Glass View Toggle */}
-              <div className="inline-flex p-1.5 rounded-full bg-slate-900/[0.06] border border-white/80 backdrop-blur-xl shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)]">
+              <div className="inline-flex p-1.5 rounded-full bg-slate-900/6 border border-white/80 backdrop-blur-xl shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)]">
                 <button type="button" onClick={() => setActiveTab("patient")} className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${activeTab === "patient"
-            ? "bg-white/95 text-[#009966] shadow-[0_6px_16px_rgba(0,153,102,0.14),_inset_0_1.5px_1.5px_rgba(255,255,255,1)] border border-white"
+            ? "bg-white/95 text-[#009966] shadow-[0_6px_16px_rgba(0,153,102,0.14),inset_0_1.5px_1.5px_rgba(255,255,255,1)] border border-white"
             : "text-slate-600 hover:text-slate-900"}`}>
                   Patient View (Plain English)
                 </button>
                 <button type="button" onClick={() => setActiveTab("clinician")} className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${activeTab === "clinician"
-            ? "bg-white/95 text-[#009966] shadow-[0_6px_16px_rgba(0,153,102,0.14),_inset_0_1.5px_1.5px_rgba(255,255,255,1)] border border-white"
+            ? "bg-white/95 text-[#009966] shadow-[0_6px_16px_rgba(0,153,102,0.14),inset_0_1.5px_1.5px_rgba(255,255,255,1)] border border-white"
             : "text-slate-600 hover:text-slate-900"}`}>
                   Radiologist Workstation View
                 </button>
@@ -244,7 +244,7 @@ export function AboutPageContent() {
             {/* Interactive Before / After Split Screen */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               {/* Left Column: Raw Clinical Report */}
-              <div className="liquid-glass-dark lg:col-span-6 flex flex-col justify-between rounded-[32px] text-slate-200 p-6 sm:p-8 space-y-6">
+              <div className="liquid-glass-dark lg:col-span-6 flex flex-col justify-between rounded-4xl text-slate-200 p-6 sm:p-8 space-y-6">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-white/10 pb-4">
                     <div className="flex items-center gap-2">
@@ -291,7 +291,7 @@ export function AboutPageContent() {
               </div>
 
               {/* Right Column: MedVision AI Explanation Output */}
-              <div className="liquid-glass-card lg:col-span-6 flex flex-col justify-between rounded-[32px] p-6 sm:p-8 ring-2 ring-[#009966]/25 border-[#009966]/35 space-y-6 relative overflow-hidden">
+              <div className="liquid-glass-card lg:col-span-6 flex flex-col justify-between rounded-4xl p-6 sm:p-8 ring-2 ring-[#009966]/25 border-[#009966]/35 space-y-6 relative overflow-hidden">
                 <div className="space-y-5">
                   <div className="flex items-center justify-between border-b border-slate-200/70 pb-4">
                     <div className="flex items-center gap-2">
@@ -353,11 +353,11 @@ export function AboutPageContent() {
                           <span className="font-mono text-slate-400">1.44 cm³ volume</span>
                         </div>
                         <div className="grid grid-cols-2 gap-3 text-xs">
-                          <div className="p-2.5 rounded-xl bg-white/[0.08] border border-white/10">
+                          <div className="p-2.5 rounded-xl bg-white/8 border border-white/10">
                             <span className="text-slate-400 block text-[10px]">Classification</span>
                             <span className="font-bold text-white">WHO Grade I (98.8%)</span>
                           </div>
-                          <div className="p-2.5 rounded-xl bg-white/[0.08] border border-white/10">
+                          <div className="p-2.5 rounded-xl bg-white/8 border border-white/10">
                             <span className="text-slate-400 block text-[10px]">Peritumoral Edema</span>
                             <span className="font-bold text-emerald-400">None detected</span>
                           </div>
@@ -407,7 +407,7 @@ export function AboutPageContent() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Step 1 */}
-            <div data-aos="fade-up" data-aos-delay="0" className="liquid-glass-card p-7 rounded-[32px] space-y-4 hover:-translate-y-1">
+            <div data-aos="fade-up" data-aos-delay="0" className="liquid-glass-card p-7 rounded-4xl space-y-4 hover:-translate-y-1">
               <div className="w-12 h-12 rounded-2xl bg-[#009966]/12 text-[#009966] flex items-center justify-center font-extrabold text-lg border border-[#009966]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 01
               </div>
@@ -419,7 +419,7 @@ export function AboutPageContent() {
             </div>
 
             {/* Step 2 */}
-            <div data-aos="fade-up" data-aos-delay="80" className="liquid-glass-card p-7 rounded-[32px] space-y-4 hover:-translate-y-1">
+            <div data-aos="fade-up" data-aos-delay="80" className="liquid-glass-card p-7 rounded-4xl space-y-4 hover:-translate-y-1">
               <div className="w-12 h-12 rounded-2xl bg-[#009966]/12 text-[#009966] flex items-center justify-center font-extrabold text-lg border border-[#009966]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 02
               </div>
@@ -431,7 +431,7 @@ export function AboutPageContent() {
             </div>
 
             {/* Step 3 */}
-            <div data-aos="fade-up" data-aos-delay="160" className="liquid-glass-card p-7 rounded-[32px] space-y-4 hover:-translate-y-1">
+            <div data-aos="fade-up" data-aos-delay="160" className="liquid-glass-card p-7 rounded-4xl space-y-4 hover:-translate-y-1">
               <div className="w-12 h-12 rounded-2xl bg-[#009966]/12 text-[#009966] flex items-center justify-center font-extrabold text-lg border border-[#009966]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 03
               </div>
@@ -443,7 +443,7 @@ export function AboutPageContent() {
             </div>
 
             {/* Step 4 */}
-            <div data-aos="fade-up" data-aos-delay="240" className="liquid-glass-card p-7 rounded-[32px] space-y-4 hover:-translate-y-1">
+            <div data-aos="fade-up" data-aos-delay="240" className="liquid-glass-card p-7 rounded-4xl space-y-4 hover:-translate-y-1">
               <div className="w-12 h-12 rounded-2xl bg-[#009966]/12 text-[#009966] flex items-center justify-center font-extrabold text-lg border border-[#009966]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 04
               </div>
@@ -459,7 +459,7 @@ export function AboutPageContent() {
         {/* ================= SUPPORTED IMAGING MODALITIES ================= */}
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
           <div data-aos="fade-up" className="liquid-glass-shell relative rounded-[36px] sm:rounded-[48px] p-8 sm:p-14 space-y-10 overflow-hidden">
-            <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+            <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"/>
 
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <span className="liquid-glass-pill inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[#009966] text-xs font-bold uppercase tracking-wider">
@@ -496,7 +496,7 @@ export function AboutPageContent() {
         {/* ================= COMPLIANCE & PRIVACY BARRIER ================= */}
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div data-aos="fade-up" data-aos-delay="0" className="liquid-glass-card p-8 rounded-[32px] space-y-3 hover:-translate-y-1">
+            <div data-aos="fade-up" data-aos-delay="0" className="liquid-glass-card p-8 rounded-4xl space-y-3 hover:-translate-y-1">
               <div className="w-11 h-11 rounded-2xl bg-[#009966]/12 border border-[#009966]/20 flex items-center justify-center text-[#009966]">
                 <Lock className="w-6 h-6"/>
               </div>
@@ -506,7 +506,7 @@ export function AboutPageContent() {
               </p>
             </div>
 
-            <div data-aos="fade-up" data-aos-delay="100" className="liquid-glass-card p-8 rounded-[32px] space-y-3 hover:-translate-y-1">
+            <div data-aos="fade-up" data-aos-delay="100" className="liquid-glass-card p-8 rounded-4xl space-y-3 hover:-translate-y-1">
               <div className="w-11 h-11 rounded-2xl bg-[#009966]/12 border border-[#009966]/20 flex items-center justify-center text-[#009966]">
                 <ShieldCheck className="w-6 h-6"/>
               </div>
@@ -516,7 +516,7 @@ export function AboutPageContent() {
               </p>
             </div>
 
-            <div data-aos="fade-up" data-aos-delay="200" className="liquid-glass-card p-8 rounded-[32px] space-y-3 hover:-translate-y-1">
+            <div data-aos="fade-up" data-aos-delay="200" className="liquid-glass-card p-8 rounded-4xl space-y-3 hover:-translate-y-1">
               <div className="w-11 h-11 rounded-2xl bg-[#ED3237]/12 border border-[#ED3237]/20 flex items-center justify-center text-[#ED3237]">
                 <Zap className="w-6 h-6"/>
               </div>
@@ -530,7 +530,7 @@ export function AboutPageContent() {
 
         {/* ================= BOTTOM CTA BANNER ================= */}
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-aos="zoom-in" className="relative rounded-[40px] sm:rounded-[48px] bg-gradient-to-br from-[#00B276] via-[#009966] to-[#007A52] text-white p-8 sm:p-14 lg:p-16 overflow-hidden border border-white/30 shadow-[0_28px_75px_-15px_rgba(0,153,102,0.45),_inset_0_1.5px_2px_rgba(255,255,255,0.45)]">
+          <div data-aos="zoom-in" className="relative rounded-[40px] sm:rounded-[48px] bg-linear-to-br from-[#00B276] via-[#009966] to-[#007A52] text-white p-8 sm:p-14 lg:p-16 overflow-hidden border border-white/30 shadow-[0_28px_75px_-15px_rgba(0,153,102,0.45),inset_0_1.5px_2px_rgba(255,255,255,0.45)]">
             <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/15 blur-3xl"/>
 
             <div className="relative z-10 max-w-3xl space-y-6">
