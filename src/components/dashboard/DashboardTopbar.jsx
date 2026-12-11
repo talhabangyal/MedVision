@@ -197,7 +197,7 @@ export function DashboardTopbar({ role, user, searchQuery, onSearchChange, searc
             </button>
 
             {profileOpen && (
-              <div className="liquid-glass-shell absolute right-0 mt-3 w-60 rounded-2xl p-2.5 space-y-2 z-50 animate-glass-fade-up">
+              <div className="absolute right-0 mt-3 w-60 rounded-2xl border border-slate-200 bg-white p-2.5 space-y-2 shadow-xl z-50 animate-glass-fade-up">
                 <div className="px-3 py-2 border-b border-slate-200/70">
                   <p className="text-xs font-bold text-[#373435]">
                     {user.name}
