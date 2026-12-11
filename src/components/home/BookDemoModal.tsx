@@ -39,7 +39,7 @@ export const medicalDoctors: DoctorOption[] = [
     name: "Dr. Elena Vance, MD, PhD",
     specialty: "Neuroradiology & MRI Diagnostics",
     hospital: "Cambridge Clinical Imaging",
-    fee: 150,
+    fee: 42000,
     avatar:
       "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=140&h=140",
     slots: [
@@ -55,7 +55,7 @@ export const medicalDoctors: DoctorOption[] = [
     name: "Prof. Marcus Thorne",
     specialty: "Computational Pathology & 3D Imaging",
     hospital: "Oxford Medical Science",
-    fee: 180,
+    fee: 50000,
     avatar:
       "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=140&h=140",
     slots: [
@@ -70,7 +70,7 @@ export const medicalDoctors: DoctorOption[] = [
     name: "Dr. Sarah Mitchell, MD",
     specialty: "Chief of Diagnostic Radiology",
     hospital: "Johns Hopkins Hospital",
-    fee: 200,
+    fee: 56000,
     avatar:
       "https://images.unsplash.com/photo-1594824813501-48358488e0f6?auto=format&fit=crop&q=80&w=140&h=140",
     slots: [
@@ -85,7 +85,7 @@ export const medicalDoctors: DoctorOption[] = [
     name: "Dr. Jonathan Hayes, MD, CISSP",
     specialty: "Chief Medical Information Officer",
     hospital: "Boston Health",
-    fee: 160,
+    fee: 45000,
     avatar:
       "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=140&h=140",
     slots: [
@@ -416,7 +416,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   >
                     {medicalDoctors.map((doc) => (
                       <option key={doc.id} value={doc.id}>
-                        {doc.name} — {doc.specialty} (${doc.fee})
+                        {doc.name} — {doc.specialty} (PKR {doc.fee.toLocaleString()})
                       </option>
                     ))}
                   </select>
@@ -448,7 +448,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                     Session Fee
                   </span>
                   <p className="text-base sm:text-lg font-black text-[#009966]">
-                    ${selectedDoctor.fee}
+                    PKR {selectedDoctor.fee.toLocaleString()}
                   </p>
                 </div>
               </div>
@@ -490,7 +490,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   <ShieldCheck className="w-4 h-4 text-[#009966]" />
                   <span>
                     Consultation &amp; 3D PACS Demo Fee:{" "}
-                    <strong className="text-slate-900">${selectedDoctor.fee}.00</strong>
+                    <strong className="text-slate-900">PKR {selectedDoctor.fee.toLocaleString()}</strong>
                   </span>
                 </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#009966] bg-white/80 px-2.5 py-0.5 rounded-full border border-[#009966]/25">
@@ -565,7 +565,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               {/* Pricing Pill in Step 2 */}
               <div className="liquid-glass-card p-3.5 rounded-2xl text-xs text-slate-600 flex items-center justify-between">
                 <span>Selected: {selectedDoctor.name.split(",")[0]}</span>
-                <span className="font-extrabold text-[#009966]">${selectedDoctor.fee}.00</span>
+                <span className="font-extrabold text-[#009966]">PKR {selectedDoctor.fee.toLocaleString()}</span>
               </div>
 
               {errorMessage && (
@@ -605,11 +605,11 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               <div className="liquid-glass-card p-4 rounded-2xl space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>Specialist Consultation ({selectedDoctor.name.split(",")[0]})</span>
-                  <span className="font-semibold text-slate-800">${selectedDoctor.fee}.00</span>
+                  <span className="font-semibold text-slate-800">PKR {selectedDoctor.fee.toLocaleString()}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>Volumetric PACS 3D Sandbox Setup</span>
-                  <span className="font-semibold text-[#009966]">FREE ($0.00)</span>
+                  <span className="font-semibold text-[#009966]">FREE (PKR 0)</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>Scheduled Time</span>
@@ -618,7 +618,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 <div className="pt-2 border-t border-slate-200/70 flex items-center justify-between text-sm">
                   <span className="font-black text-[#373435]">Total Payable Amount</span>
                   <span className="text-xl font-black text-[#009966]">
-                    ${selectedDoctor.fee}.00
+                    PKR {selectedDoctor.fee.toLocaleString()}.00
                   </span>
                 </div>
               </div>
@@ -716,7 +716,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                     <p className="font-extrabold text-[#373435]">Scan with any Banking App</p>
                     <p className="text-[11px] text-slate-500">
                       Scan the clinical QR code to complete transfer of{" "}
-                      <strong className="text-[#009966]">${selectedDoctor.fee}.00</strong> directly.
+                      <strong className="text-[#009966]">PKR {selectedDoctor.fee.toLocaleString()}</strong> directly.
                     </p>
                   </div>
                 </div>
@@ -851,11 +851,11 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 <div className="border-t border-slate-200/70 pt-3 space-y-1 text-xs">
                   <div className="flex justify-between text-slate-600">
                     <span>Clinical 3D Demo &amp; Volumetric Consultation</span>
-                    <span>${selectedDoctor.fee}.00</span>
+                    <span>PKR {selectedDoctor.fee.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between text-slate-600">
                     <span>DICOM Cloud Sandbox Workspace</span>
-                    <span className="text-[#009966] font-semibold">$0.00</span>
+                    <span className="text-[#009966] font-semibold">PKR 0</span>
                   </div>
                   <div className="flex justify-between text-slate-400 text-[11px]">
                     <span>Payment Mode:</span>
@@ -869,7 +869,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   </div>
                   <div className="flex justify-between text-sm font-black text-[#373435] pt-2 border-t border-slate-200/70">
                     <span>Total Paid</span>
-                    <span className="text-base text-[#009966]">${selectedDoctor.fee}.00</span>
+                    <span className="text-base text-[#009966]">PKR {selectedDoctor.fee.toLocaleString()}</span>
                   </div>
                 </div>
               </div>

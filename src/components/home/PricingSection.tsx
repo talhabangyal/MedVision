@@ -90,7 +90,7 @@ export function PricingSection() {
             {/* Price */}
             <div className="pt-2">
               <span className="text-4xl sm:text-5xl font-black text-[#373435] tracking-tight">
-                $499
+                PKR 139,500
               </span>
               <span className="text-xs sm:text-sm text-slate-400 font-semibold ml-1.5">
                 / month
@@ -175,7 +175,7 @@ export function PricingSection() {
             {/* Price */}
             <div className="pt-2">
               <span className="text-4xl sm:text-5xl font-black text-white tracking-tight">
-                $1,499
+                PKR 419,500
               </span>
               <span className="text-xs sm:text-sm text-slate-300 font-semibold ml-1.5">
                 / month
