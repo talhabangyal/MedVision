@@ -1,16 +1,13 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 import {
   X,
   CheckCircle2,
-  Calendar,
   Clock,
   User,
   Mail,
   Phone,
-  DollarSign,
   CreditCard,
   Building,
   QrCode,
@@ -22,7 +19,6 @@ import {
   FileText,
   ShieldCheck,
   Stethoscope,
-  Sparkles,
 } from "lucide-react";
 import { VerificationCodeInput } from "@/components/auth/VerificationCodeInput";
 
@@ -206,7 +202,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
       setCountdown(30);
       setVerificationCode("");
       setCurrentStep(2);
-    }, 600);
+    }, 300);
   };
 
   // Validation: Step 2 -> Step 3
@@ -223,7 +219,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
     setTimeout(() => {
       setIsLoading(false);
       setCurrentStep(3);
-    }, 600);
+    }, 300);
   };
 
   // Handle Receipt Upload in Step 3
@@ -248,7 +244,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
     setTimeout(() => {
       setIsLoading(false);
       setCurrentStep(4);
-    }, 800);
+    }, 300);
   };
 
   // Invoice Actions
@@ -265,21 +261,24 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-      {/* Blurred Backdrop */}
+      {/* Deep Apple Liquid Glass Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-[#101815]/45 backdrop-blur-xl transition-opacity"
         onClick={onClose}
       />
 
-      {/* Main Liquid Glass Modal Shell */}
-      <div className="relative w-full max-w-2xl bg-white/[0.92] backdrop-blur-[50px] border border-white/95 rounded-[32px] sm:rounded-[40px] shadow-[0_25px_80px_-15px_rgba(0,40,25,0.25),_0_10px_30px_-5px_rgba(0,0,0,0.1),_inset_0_1px_2px_rgba(255,255,255,1)] overflow-hidden z-10 my-auto text-[#373435] transition-all">
+      {/* Main Apple Liquid Glass Modal Shell */}
+      <div className="liquid-glass-shell relative w-full max-w-2xl rounded-[32px] sm:rounded-[40px] overflow-hidden z-10 my-auto text-[#373435] animate-glass-fade-up">
+        {/* Top Specular Edge Reflection */}
+        <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
+
         {/* Ambient Top Glow */}
-        <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-[#009966]/10 to-transparent pointer-events-none" />
+        <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-[#009966]/12 to-transparent pointer-events-none" />
 
         {/* Modal Top Header Bar */}
-        <div className="relative flex items-center justify-between px-6 sm:px-8 py-5 border-b border-slate-200/70">
+        <div className="relative flex items-center justify-between px-6 sm:px-8 py-5 border-b border-white/80">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#009966]/10 text-[#009966] flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-2xl bg-[#009966]/12 border border-[#009966]/20 text-[#009966] flex items-center justify-center font-bold shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
               <Stethoscope className="w-5 h-5" />
             </div>
             <div>
@@ -298,19 +297,25 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-slate-100/80 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+            className="liquid-btn-glass w-9 h-9 rounded-full text-slate-600 hover:text-[#373435] flex items-center justify-center cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Step Indicator Progress Bar */}
-        <div className="w-full bg-slate-100 h-1.5 flex">
-          <div
-            className="bg-[#009966] h-full transition-all duration-300"
-            style={{ width: `${(currentStep / 4) * 100}%` }}
-          />
+        {/* Segmented Step Indicator Pills */}
+        <div className="px-6 sm:px-8 pt-3.5 pb-1 flex items-center gap-2">
+          {[1, 2, 3, 4].map((stepNum) => (
+            <div
+              key={stepNum}
+              className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+                currentStep >= stepNum
+                  ? "bg-gradient-to-r from-[#00A870] to-[#009966] shadow-[0_0_10px_rgba(0,153,102,0.35)]"
+                  : "bg-slate-900/10"
+              }`}
+            />
+          ))}
         </div>
 
         {/* Step Content Bodies */}
@@ -321,36 +326,36 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {/* First Name */}
                 <div className="space-y-1 text-left">
-                  <label className="text-xs font-bold text-[#373435]">
+                  <label className="text-xs font-bold text-[#373435] px-1">
                     First Name <span className="text-[#ED3237]">*</span>
                   </label>
                   <div className="relative flex items-center">
-                    <User className="absolute left-3.5 w-4 h-4 text-slate-400 pointer-events-none" />
+                    <User className="absolute left-3.5 w-4 h-4 text-slate-500 pointer-events-none z-10" />
                     <input
                       type="text"
                       required
                       placeholder="e.g. Alexander"
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      className="w-full bg-white/80 hover:bg-white focus:bg-white text-xs sm:text-sm rounded-full py-3 pl-10 pr-4 border border-white/90 shadow-2xs focus:border-[#009966] focus:ring-2 focus:ring-[#009966]/15 outline-none transition-all"
+                      className="liquid-glass-input w-full text-xs sm:text-sm rounded-full py-3 pl-10 pr-4 text-[#373435] placeholder:text-slate-400"
                     />
                   </div>
                 </div>
 
                 {/* Last Name */}
                 <div className="space-y-1 text-left">
-                  <label className="text-xs font-bold text-[#373435]">
+                  <label className="text-xs font-bold text-[#373435] px-1">
                     Last Name <span className="text-[#ED3237]">*</span>
                   </label>
                   <div className="relative flex items-center">
-                    <User className="absolute left-3.5 w-4 h-4 text-slate-400 pointer-events-none" />
+                    <User className="absolute left-3.5 w-4 h-4 text-slate-500 pointer-events-none z-10" />
                     <input
                       type="text"
                       required
                       placeholder="e.g. Reed"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      className="w-full bg-white/80 hover:bg-white focus:bg-white text-xs sm:text-sm rounded-full py-3 pl-10 pr-4 border border-white/90 shadow-2xs focus:border-[#009966] focus:ring-2 focus:ring-[#009966]/15 outline-none transition-all"
+                      className="liquid-glass-input w-full text-xs sm:text-sm rounded-full py-3 pl-10 pr-4 text-[#373435] placeholder:text-slate-400"
                     />
                   </div>
                 </div>
@@ -359,35 +364,35 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               {/* Email & Mobile Number */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="space-y-1 text-left">
-                  <label className="text-xs font-bold text-[#373435]">
+                  <label className="text-xs font-bold text-[#373435] px-1">
                     Institutional Email <span className="text-[#ED3237]">*</span>
                   </label>
                   <div className="relative flex items-center">
-                    <Mail className="absolute left-3.5 w-4 h-4 text-slate-400 pointer-events-none" />
+                    <Mail className="absolute left-3.5 w-4 h-4 text-slate-500 pointer-events-none z-10" />
                     <input
                       type="email"
                       required
                       placeholder="doctor@hospital.org"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-white/80 hover:bg-white focus:bg-white text-xs sm:text-sm rounded-full py-3 pl-10 pr-4 border border-white/90 shadow-2xs focus:border-[#009966] focus:ring-2 focus:ring-[#009966]/15 outline-none transition-all"
+                      className="liquid-glass-input w-full text-xs sm:text-sm rounded-full py-3 pl-10 pr-4 text-[#373435] placeholder:text-slate-400"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1 text-left">
-                  <label className="text-xs font-bold text-[#373435]">
+                  <label className="text-xs font-bold text-[#373435] px-1">
                     Mobile Number <span className="text-[#ED3237]">*</span>
                   </label>
                   <div className="relative flex items-center">
-                    <Phone className="absolute left-3.5 w-4 h-4 text-slate-400 pointer-events-none" />
+                    <Phone className="absolute left-3.5 w-4 h-4 text-slate-500 pointer-events-none z-10" />
                     <input
                       type="tel"
                       required
                       placeholder="+1 (555) 019-2834"
                       value={mobile}
                       onChange={(e) => setMobile(e.target.value)}
-                      className="w-full bg-white/80 hover:bg-white focus:bg-white text-xs sm:text-sm rounded-full py-3 pl-10 pr-4 border border-white/90 shadow-2xs focus:border-[#009966] focus:ring-2 focus:ring-[#009966]/15 outline-none transition-all"
+                      className="liquid-glass-input w-full text-xs sm:text-sm rounded-full py-3 pl-10 pr-4 text-[#373435] placeholder:text-slate-400"
                     />
                   </div>
                 </div>
@@ -395,7 +400,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
 
               {/* Dropdown List of Medical Doctors */}
               <div className="space-y-1.5 text-left pt-1">
-                <label className="text-xs font-bold text-[#373435]">
+                <label className="text-xs font-bold text-[#373435] px-1">
                   Select Attending Medical Doctor / Specialist{" "}
                   <span className="text-[#ED3237]">*</span>
                 </label>
@@ -403,7 +408,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   <select
                     value={selectedDoctorId}
                     onChange={(e) => handleDoctorChange(e.target.value)}
-                    className="w-full bg-white/90 text-xs sm:text-sm rounded-2xl py-3.5 pl-4 pr-10 border border-slate-200/90 shadow-2xs focus:border-[#009966] focus:ring-2 focus:ring-[#009966]/15 font-semibold text-[#373435] outline-none cursor-pointer"
+                    className="liquid-glass-input w-full text-xs sm:text-sm rounded-2xl py-3.5 pl-4 pr-10 font-semibold text-[#373435] cursor-pointer"
                   >
                     {medicalDoctors.map((doc) => (
                       <option key={doc.id} value={doc.id}>
@@ -414,8 +419,8 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 </div>
               </div>
 
-              {/* Selected Doctor Summary Card */}
-              <div className="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 flex items-center justify-between gap-3 shadow-2xs">
+              {/* Selected Doctor Summary Glass Card */}
+              <div className="liquid-glass-card p-3.5 rounded-2xl flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <img
                     src={selectedDoctor.avatar}
@@ -443,7 +448,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
 
               {/* Select Available Timing for Selected Doctor */}
               <div className="space-y-1.5 text-left pt-1">
-                <label className="text-xs font-bold text-[#373435] flex items-center justify-between">
+                <label className="text-xs font-bold text-[#373435] flex items-center justify-between px-1">
                   <span>Available Consultation Slots for {selectedDoctor.name.split(",")[0]}</span>
                   <span className="text-[11px] text-[#009966] font-semibold flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
@@ -458,14 +463,14 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                         key={slot}
                         type="button"
                         onClick={() => setSelectedTiming(slot)}
-                        className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-left flex items-center justify-between border cursor-pointer ${
+                        className={`py-2.5 px-3.5 rounded-xl text-xs font-bold transition-all text-left flex items-center justify-between cursor-pointer ${
                           isSelected
-                            ? "bg-[#009966] text-white border-[#009966] shadow-sm"
-                            : "bg-white/70 hover:bg-white text-slate-700 border-slate-200/80"
+                            ? "liquid-btn-emerald"
+                            : "liquid-btn-glass text-slate-700 hover:text-[#009966]"
                         }`}
                       >
-                        <span className="truncate">{slot}</span>
-                        {isSelected && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+                        <span className="truncate relative z-10">{slot}</span>
+                        {isSelected && <CheckCircle2 className="w-3.5 h-3.5 shrink-0 relative z-10" />}
                       </button>
                     );
                   })}
@@ -473,7 +478,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               </div>
 
               {/* Pricing Display Summary Box */}
-              <div className="p-3.5 rounded-2xl bg-[#009966]/10 border border-[#009966]/20 flex items-center justify-between text-xs">
+              <div className="p-3.5 rounded-2xl bg-[#009966]/10 backdrop-blur-md border border-[#009966]/20 flex items-center justify-between text-xs shadow-[inset_0_1px_1px_rgba(255,255,255,0.7)]">
                 <div className="flex items-center gap-2 text-slate-700">
                   <ShieldCheck className="w-4 h-4 text-[#009966]" />
                   <span>
@@ -481,13 +486,13 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                     <strong className="text-slate-900">${selectedDoctor.fee}.00</strong>
                   </span>
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#009966] bg-white/70 px-2.5 py-0.5 rounded-full border border-[#009966]/30">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#009966] bg-white/80 px-2.5 py-0.5 rounded-full border border-[#009966]/25">
                   Guaranteed Slot
                 </span>
               </div>
 
               {errorMessage && (
-                <p className="text-xs text-[#ED3237] bg-rose-50 border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium">
+                <p className="text-xs text-[#ED3237] bg-rose-50/85 backdrop-blur-md border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium">
                   {errorMessage}
                 </p>
               )}
@@ -497,10 +502,12 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-3.5 px-6 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] hover:from-[#00B87A] hover:to-[#008559] shadow-[0_10px_25px_-5px_rgba(0,153,102,0.45)] flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer"
+                  className="liquid-btn-emerald w-full py-3.5 px-6 rounded-full text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>{isLoading ? "Verifying..." : "Next: Verify Email Code"}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span className="relative z-10 flex items-center gap-2">
+                    <span>{isLoading ? "Verifying..." : "Next: Verify Email Code"}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
                 </button>
               </div>
             </form>
@@ -510,7 +517,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
           {currentStep === 2 && (
             <form onSubmit={handleStep2Submit} className="space-y-6 text-center py-2">
               <div className="space-y-1.5">
-                <div className="w-12 h-12 rounded-full bg-[#009966]/15 text-[#009966] mx-auto flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-[#009966]/15 border border-[#009966]/25 text-[#009966] mx-auto flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                   <Mail className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-black text-[#373435]">Enter 6-Character Code</h3>
@@ -549,13 +556,13 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               </div>
 
               {/* Pricing Pill in Step 2 */}
-              <div className="p-3 rounded-2xl bg-slate-100/80 text-xs text-slate-600 flex items-center justify-between">
+              <div className="liquid-glass-card p-3.5 rounded-2xl text-xs text-slate-600 flex items-center justify-between">
                 <span>Selected: {selectedDoctor.name.split(",")[0]}</span>
                 <span className="font-extrabold text-[#009966]">${selectedDoctor.fee}.00</span>
               </div>
 
               {errorMessage && (
-                <p className="text-xs text-[#ED3237] bg-rose-50 border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium">
+                <p className="text-xs text-[#ED3237] bg-rose-50/85 backdrop-blur-md border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium">
                   {errorMessage}
                 </p>
               )}
@@ -565,7 +572,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(1)}
-                  className="w-1/3 py-3 px-4 rounded-full text-xs font-semibold text-slate-600 bg-white/70 hover:bg-white border border-slate-200/80 transition-all cursor-pointer"
+                  className="liquid-btn-glass w-1/3 py-3 px-4 rounded-full text-xs font-semibold text-slate-600 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 inline mr-1" />
                   <span>Back</span>
@@ -573,10 +580,12 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 <button
                   type="submit"
                   disabled={isLoading || verificationCode.length < 6}
-                  className="w-2/3 py-3.5 px-6 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] hover:from-[#00B87A] hover:to-[#008559] shadow-[0_10px_25px_-5px_rgba(0,153,102,0.45)] flex items-center justify-center gap-2 active:scale-98 transition-all disabled:opacity-50 cursor-pointer"
+                  className="liquid-btn-emerald w-2/3 py-3.5 px-6 rounded-full text-xs font-bold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
-                  <span>{isLoading ? "Validating..." : "Verify & Continue"}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span className="relative z-10 flex items-center gap-2">
+                    <span>{isLoading ? "Validating..." : "Verify & Continue"}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
                 </button>
               </div>
             </form>
@@ -585,8 +594,8 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
           {/* STEP 3: PRICING & PAYMENT SELECTION + PROOF UPLOAD */}
           {currentStep === 3 && (
             <form onSubmit={handleStep3Submit} className="space-y-5">
-              {/* Pricing Breakdown Box */}
-              <div className="p-4 rounded-2xl bg-white/90 border border-slate-200/90 shadow-2xs space-y-2">
+              {/* Pricing Breakdown Glass Card */}
+              <div className="liquid-glass-card p-4 rounded-2xl space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>Specialist Consultation ({selectedDoctor.name.split(",")[0]})</span>
                   <span className="font-semibold text-slate-800">${selectedDoctor.fee}.00</span>
@@ -599,7 +608,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   <span>Scheduled Time</span>
                   <span className="font-semibold text-slate-800">{selectedTiming}</span>
                 </div>
-                <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-sm">
+                <div className="pt-2 border-t border-slate-200/70 flex items-center justify-between text-sm">
                   <span className="font-black text-[#373435]">Total Payable Amount</span>
                   <span className="text-xl font-black text-[#009966]">
                     ${selectedDoctor.fee}.00
@@ -609,7 +618,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
 
               {/* Payment Method Selection: Bank Transfer, PayPro, QR Transfer */}
               <div className="space-y-2 text-left">
-                <label className="text-xs font-bold text-[#373435]">
+                <label className="text-xs font-bold text-[#373435] px-1">
                   Select Payment Method <span className="text-[#ED3237]">*</span>
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -617,10 +626,10 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   <button
                     type="button"
                     onClick={() => setPaymentMethod("bank")}
-                    className={`p-3 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 cursor-pointer ${
+                    className={`p-3 rounded-2xl text-center transition-all flex flex-col items-center gap-1.5 cursor-pointer ${
                       paymentMethod === "bank"
-                        ? "bg-[#009966]/10 border-[#009966] text-[#009966] shadow-xs font-bold"
-                        : "bg-white/70 hover:bg-white border-slate-200/80 text-slate-700"
+                        ? "bg-[#009966]/12 border border-[#009966] text-[#009966] shadow-[0_4px_14px_rgba(0,153,102,0.14),_inset_0_1px_1px_rgba(255,255,255,0.9)] font-bold"
+                        : "liquid-btn-glass text-slate-700"
                     }`}
                   >
                     <Building className="w-5 h-5" />
@@ -631,10 +640,10 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   <button
                     type="button"
                     onClick={() => setPaymentMethod("paypro")}
-                    className={`p-3 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 cursor-pointer ${
+                    className={`p-3 rounded-2xl text-center transition-all flex flex-col items-center gap-1.5 cursor-pointer ${
                       paymentMethod === "paypro"
-                        ? "bg-[#009966]/10 border-[#009966] text-[#009966] shadow-xs font-bold"
-                        : "bg-white/70 hover:bg-white border-slate-200/80 text-slate-700"
+                        ? "bg-[#009966]/12 border border-[#009966] text-[#009966] shadow-[0_4px_14px_rgba(0,153,102,0.14),_inset_0_1px_1px_rgba(255,255,255,0.9)] font-bold"
+                        : "liquid-btn-glass text-slate-700"
                     }`}
                   >
                     <CreditCard className="w-5 h-5" />
@@ -645,10 +654,10 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   <button
                     type="button"
                     onClick={() => setPaymentMethod("qr")}
-                    className={`p-3 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 cursor-pointer ${
+                    className={`p-3 rounded-2xl text-center transition-all flex flex-col items-center gap-1.5 cursor-pointer ${
                       paymentMethod === "qr"
-                        ? "bg-[#009966]/10 border-[#009966] text-[#009966] shadow-xs font-bold"
-                        : "bg-white/70 hover:bg-white border-slate-200/80 text-slate-700"
+                        ? "bg-[#009966]/12 border border-[#009966] text-[#009966] shadow-[0_4px_14px_rgba(0,153,102,0.14),_inset_0_1px_1px_rgba(255,255,255,0.9)] font-bold"
+                        : "liquid-btn-glass text-slate-700"
                     }`}
                   >
                     <QrCode className="w-5 h-5" />
@@ -659,7 +668,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
 
               {/* Dynamic Payment Details display */}
               {paymentMethod === "bank" && (
-                <div className="p-4 rounded-2xl bg-white/80 border border-slate-200/80 text-xs space-y-1.5 text-left">
+                <div className="liquid-glass-card p-4 rounded-2xl text-xs space-y-1.5 text-left">
                   <div className="flex justify-between">
                     <span className="text-slate-400">Bank Name:</span>
                     <strong className="text-slate-800">Standard Chartered / Healthcare Bank</strong>
@@ -680,7 +689,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               )}
 
               {paymentMethod === "paypro" && (
-                <div className="p-4 rounded-2xl bg-white/80 border border-slate-200/80 text-xs space-y-2 text-left">
+                <div className="liquid-glass-card p-4 rounded-2xl text-xs space-y-2 text-left">
                   <div className="flex justify-between items-center">
                     <span className="text-slate-400">PayPro Invoice ID:</span>
                     <strong className="text-[#009966]">PPRO-MEDV-88219</strong>
@@ -692,9 +701,8 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               )}
 
               {paymentMethod === "qr" && (
-                <div className="p-4 rounded-2xl bg-white/80 border border-slate-200/80 flex items-center gap-4 text-left">
-                  {/* Clean Vector QR Code Representation */}
-                  <div className="w-24 h-24 rounded-xl bg-slate-900 p-2 text-white flex items-center justify-center shrink-0">
+                <div className="liquid-glass-card p-4 rounded-2xl flex items-center gap-4 text-left">
+                  <div className="w-24 h-24 rounded-xl bg-[#252324] p-2 text-white flex items-center justify-center shrink-0">
                     <QrCode className="w-20 h-20 text-white" />
                   </div>
                   <div className="space-y-1 text-xs">
@@ -709,7 +717,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
 
               {/* Upload Proof / Receipt Option */}
               <div className="space-y-1.5 text-left">
-                <label className="text-xs font-bold text-[#373435] flex items-center justify-between">
+                <label className="text-xs font-bold text-[#373435] flex items-center justify-between px-1">
                   <span>Upload Payment Receipt / Screenshot</span>
                   {paymentMethod === "bank" && (
                     <span className="text-[#ED3237] text-[10px]">* Required for Bank Transfer</span>
@@ -726,7 +734,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
 
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-slate-300 hover:border-[#009966] bg-white/60 hover:bg-white/90 p-4 rounded-2xl text-center cursor-pointer transition-colors"
+                  className="liquid-glass-card border-2 border-dashed border-slate-300/90 hover:border-[#009966] p-4 rounded-2xl text-center cursor-pointer transition-colors"
                 >
                   {uploadedProofName ? (
                     <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#009966]">
@@ -756,7 +764,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               </div>
 
               {errorMessage && (
-                <p className="text-xs text-[#ED3237] bg-rose-50 border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium">
+                <p className="text-xs text-[#ED3237] bg-rose-50/85 backdrop-blur-md border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium">
                   {errorMessage}
                 </p>
               )}
@@ -766,7 +774,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(2)}
-                  className="w-1/3 py-3.5 px-4 rounded-full text-xs font-semibold text-slate-600 bg-white/70 hover:bg-white border border-slate-200/80 transition-all cursor-pointer"
+                  className="liquid-btn-glass w-1/3 py-3.5 px-4 rounded-full text-xs font-semibold text-slate-600 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 inline mr-1" />
                   <span>Back</span>
@@ -774,10 +782,12 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-2/3 py-3.5 px-6 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] hover:from-[#00B87A] hover:to-[#008559] shadow-[0_10px_25px_-5px_rgba(0,153,102,0.45)] flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer"
+                  className="liquid-btn-emerald w-2/3 py-3.5 px-6 rounded-full text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>{isLoading ? "Generating Invoice..." : "Confirm & Get Invoice"}</span>
-                  <CheckCircle2 className="w-4 h-4" />
+                  <span className="relative z-10 flex items-center gap-2">
+                    <span>{isLoading ? "Generating Invoice..." : "Confirm & Get Invoice"}</span>
+                    <CheckCircle2 className="w-4 h-4" />
+                  </span>
                 </button>
               </div>
             </form>
@@ -786,7 +796,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
           {/* STEP 4: INVOICE GENERATION & DOWNLOAD / EMAIL */}
           {currentStep === 4 && (
             <div className="space-y-6 text-center py-2">
-              <div className="w-14 h-14 rounded-full bg-[#009966]/15 text-[#009966] mx-auto flex items-center justify-center ring-8 ring-[#009966]/10">
+              <div className="w-14 h-14 rounded-full bg-[#009966]/15 border border-[#009966]/25 text-[#009966] mx-auto flex items-center justify-center ring-8 ring-[#009966]/10">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
 
@@ -798,16 +808,16 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               </div>
 
               {/* Formatted Invoice Preview Card */}
-              <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-md text-left space-y-4 print:p-0">
+              <div className="liquid-glass-card p-5 rounded-3xl text-left space-y-4 print:p-0">
                 {/* Invoice Top Bar */}
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-center justify-between border-b border-slate-200/70 pb-3">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       Official Invoice
                     </span>
                     <h4 className="text-xs sm:text-sm font-black text-[#373435]">{invoiceId}</h4>
                   </div>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#009966]/10 text-[#009966] border border-[#009966]/20">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#009966]/12 text-[#009966] border border-[#009966]/25">
                     PAID / CONFIRMED
                   </span>
                 </div>
@@ -831,7 +841,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 </div>
 
                 {/* Line Items */}
-                <div className="border-t border-slate-100 pt-3 space-y-1 text-xs">
+                <div className="border-t border-slate-200/70 pt-3 space-y-1 text-xs">
                   <div className="flex justify-between text-slate-600">
                     <span>Clinical 3D Demo &amp; Volumetric Consultation</span>
                     <span>${selectedDoctor.fee}.00</span>
@@ -850,7 +860,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                         : "Instant QR Transfer"}
                     </span>
                   </div>
-                  <div className="flex justify-between text-sm font-black text-[#373435] pt-2 border-t border-slate-100">
+                  <div className="flex justify-between text-sm font-black text-[#373435] pt-2 border-t border-slate-200/70">
                     <span>Total Paid</span>
                     <span className="text-base text-[#009966]">${selectedDoctor.fee}.00</span>
                   </div>
@@ -858,7 +868,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               </div>
 
               {emailSentNotice && (
-                <div className="p-2.5 rounded-2xl bg-[#009966]/10 border border-[#009966]/30 text-xs font-bold text-[#009966] animate-in fade-in-50 duration-200">
+                <div className="p-2.5 rounded-2xl bg-[#009966]/10 backdrop-blur-md border border-[#009966]/30 text-xs font-bold text-[#009966] animate-glass-fade-up">
                   ✓ Invoice successfully sent to {email}!
                 </div>
               )}
@@ -868,7 +878,7 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 <button
                   type="button"
                   onClick={handleDownloadInvoice}
-                  className="py-3 px-5 rounded-full text-xs font-bold text-[#373435] bg-white hover:bg-slate-100 border border-slate-300 shadow-2xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="liquid-btn-glass py-3 px-5 rounded-full text-xs font-bold text-[#373435] flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Download className="w-4 h-4 text-[#009966]" />
                   <span>Download Invoice (PDF)</span>
@@ -877,10 +887,12 @@ export function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 <button
                   type="button"
                   onClick={handleSendInvoiceEmail}
-                  className="py-3 px-5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] hover:from-[#00B87A] hover:to-[#008559] shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="liquid-btn-emerald py-3 px-5 rounded-full text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>Send Invoice to Email</span>
+                  <span className="relative z-10 flex items-center gap-2">
+                    <Send className="w-4 h-4" />
+                    <span>Send Invoice to Email</span>
+                  </span>
                 </button>
               </div>
 

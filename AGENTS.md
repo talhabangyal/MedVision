@@ -125,7 +125,6 @@ npm run build      # Production Next.js build (Turbopack + TypeScript checks)
 ### 4.2. Authentication System (`src/app/auth/`)
 1. **Login Page (`/auth/login`):**
    - Multi-role support: **Admin**, **Patient**, **Medical Officer** (defaults to `Admin`).
-   - Dynamic Medical Officer inputs: Selecting **Medical Officer** conditionally requests **Specialization** (`Stethoscope` icon) and **Hospital Name** (`Hospital` icon).
    - Social & Institutional SSO: Google Workspace & Hospital/Apple SSO buttons.
    - Email and Password with visibility toggle and "Forgot password?" right link.
 2. **Sign Up Page (`/auth/signup`):**
@@ -142,12 +141,14 @@ npm run build      # Production Next.js build (Turbopack + TypeScript checks)
    - Redirects cleanly to `/auth/login`.
 
 ### 4.4. Role-Based Dashboards (`src/app/patient/`, `src/app/doctor/`, `src/app/admin/` & `src/components/dashboard/`)
-- Bento-grid medical dashboard inspired by modern visual productivity design adhering to the Apple Liquid Glass aesthetic:
-  - **Shared Dashboard Header (`DashboardHeader.tsx`):** Floating liquid glass pill navbar with transparent floating logo, role indicator badge, active role tab, settings, interactive notifications dropdown with unread alert badge, and multi-role switcher menu.
-  - **Modular Bento View (`BentoDashboardView.tsx`):** Universal dashboard layout with horizontal segmented progress pill, 3 prominent telemetry counters, left profile card with expandable accordion, center-left weekly bar chart with highlighted active day & tooltip, center circular stopwatch dial with live play/pause timer, center calendar schedule with overlapping attendee avatars, right task progress bar, and floating high-contrast dark checklist card (`bg-[#252324]`).
-  - **Patient Dashboard (`/patient/dashboard`):** Tailored for patients (Sarah Jenkins) tracking scans on file, plain-language brain MRI explanations, fasting timer, telehealth consultations with Dr. Elena Vance, and pre-scan checklist.
-  - **Doctor Dashboard (`/doctor/dashboard`):** Tailored for radiologists (Dr. Elena Vance) with emergency/pre-read ratio bars, studies read (78), pre-segmented scans (56), verified reports (203), Barco 12MP reading station, tumor board schedule, study review timer, and priority diagnostic queue.
-  - **Admin Dashboard (`/admin/dashboard`):** Tailored for hospital systems administrators (Marcus Thorne) tracking hospital PACS nodes (42), clinicians (128), daily studies (1.8K), Epic Radiant WADO-RS relays, 99.98% fluid compute uptime, and HIPAA security audit tasks.
+- Modular clinical workspace dashboard adhering to the Apple Liquid Glass aesthetic:
+  - **Floating Vertical Sidebar (`DashboardSidebar.tsx`):** Sticky desktop & responsive mobile drawer with transparent floating MedVision logo, active pill navigation, role-specific sections, and bottom utility links (`Settings`, `Policies & HIPAA`, `Support`, `Log out`).
+  - **Search & Profile Topbar (`DashboardTopbar.tsx`):** Live search bar with `⌘ K` / `Ctrl+K` shortcut, clinical desk messages popover, notifications dropdown with crimson unread count badge, and profile menu with instant role-portal switcher.
+  - **KPI Telemetry Row (`DashboardStatCards.tsx`):** 4 metric cards displaying headline telemetry values, week-over-week trends, and status/alert indicators.
+  - **Tabbed Workspace & Hatched Progress Cards (`ClinicalDashboardView.tsx`, `DashboardItemCard.tsx`, `DashboardModals.tsx`, `types.ts`):** Segmented filter tabs (`All`, `Active`, `Paused`, `Completed`), primary `+` creation modal, detail/status switcher modal, and a 3×2 clinical card grid with diagonal-hatched progress tracks (`emerald`, `amber`, `crimson`), status pills, crimson warning icons, and circular `↗` actions.
+  - **Patient Dashboard (`/patient/dashboard`):** Tailored for patients (Sarah Jenkins) tracking plain-language report clarity (96%), active scans on file, follow-up windows, pre-scan contrast fasting alerts, and imaging records.
+  - **Doctor Dashboard (`/doctor/dashboard`):** Tailored for radiologists (Dr. Elena Vance) tracking Dice concordance (98.4%), DICOM reading queue (12), STAT emergency perfusion/CTA alerts, RECIST tumor kinetics, and report sign-offs.
+  - **Admin Dashboard (`/admin/dashboard`):** Tailored for hospital systems administrators (Marcus Thorne) tracking Fluid Compute SLA (99.98%), active PACS WADO-RS gateways (42), KMS key rotations, and HIPAA Safe Harbor de-identification pipelines.
   - **Root Redirects:** `/patient` -> `/patient/dashboard`, `/doctor` -> `/doctor/dashboard`, `/admin` -> `/admin/dashboard`.
 
 ### 4.5. Policies & Legal System (`src/app/policies/` & `src/components/policies/`)

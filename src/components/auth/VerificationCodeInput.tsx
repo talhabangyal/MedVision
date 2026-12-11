@@ -75,7 +75,7 @@ export function VerificationCodeInput({
 
   return (
     <div className="w-full space-y-2">
-      <div className="flex items-center justify-between gap-2 sm:gap-3">
+      <div className="flex items-center justify-between gap-2 sm:gap-2.5">
         {Array.from({ length }).map((_, index) => {
           const isFilled = Boolean(chars[index]);
           return (
@@ -94,13 +94,13 @@ export function VerificationCodeInput({
               onChange={(e) => handleInputChange(index, e)}
               onKeyDown={(e) => handleKeyDown(index, e)}
               onPaste={handlePaste}
-              className={`w-11 h-14 sm:w-12 sm:h-16 text-center font-mono text-xl sm:text-2xl font-bold rounded-2xl bg-white/70 hover:bg-white/85 focus:bg-white/95 backdrop-blur-md border shadow-[0_4px_16px_rgba(0,0,0,0.03),_inset_0_1px_1px_rgba(255,255,255,0.95)] transition-all duration-200 outline-none ${
+              className={`apple-liquid-input w-11 h-14 sm:w-12 sm:h-16 text-center font-mono text-xl sm:text-2xl font-bold rounded-2xl transition-all duration-200 outline-none ${
                 error
-                  ? "border-[#ED3237] ring-2 ring-[#ED3237]/20 text-[#ED3237] bg-rose-50/60"
+                  ? "!border-[#ED3237] !ring-2 !ring-[#ED3237]/20 text-[#ED3237] !bg-rose-50/65"
                   : isFilled
-                  ? "border-[#009966] text-[#373435] bg-white/95 ring-2 ring-[#009966]/25 shadow-[0_6px_20px_rgba(0,153,102,0.15),_inset_0_1px_2px_rgba(255,255,255,1)]"
-                  : "border-white/80 text-slate-800 hover:border-slate-300"
-              } focus:border-[#009966] focus:ring-4 focus:ring-[#009966]/20 disabled:opacity-50`}
+                  ? "!border-[#009966]/70 text-[#373435] !bg-white/85 ring-2 ring-[#009966]/20 shadow-[0_8px_22px_-4px_rgba(0,153,102,0.22),_inset_0_1.5px_2px_rgba(255,255,255,1),_inset_0_-2px_5px_rgba(0,153,102,0.14)] -translate-y-0.5"
+                  : "text-slate-800"
+              } disabled:opacity-50`}
             />
           );
         })}

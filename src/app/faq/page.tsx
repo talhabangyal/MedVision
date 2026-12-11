@@ -12,12 +12,19 @@ import {
   Cpu,
   Layers,
   PhoneCall,
-  ArrowRight,
   Stethoscope,
   CheckCircle2,
   Lock,
 } from "lucide-react";
-import { HomeNavbar, HomeFooter, BookDemoModal, secondaryNavLinks } from "@/components/home";
+import dynamic from "next/dynamic";
+import { HomeNavbar, secondaryNavLinks } from "@/components/home/HomeNavbar";
+import { HomeFooter } from "@/components/home/HomeFooter";
+import { LiquidMeshBackdrop } from "@/components/ui";
+
+const BookDemoModal = dynamic(
+  () => import("@/components/home/BookDemoModal").then((m) => m.BookDemoModal),
+  { ssr: false }
+);
 
 interface FAQItem {
   q: string;
@@ -109,38 +116,33 @@ export default function FaqPage() {
   });
 
   return (
-    <div className="relative min-h-screen w-full bg-[#F2F6F3] font-sans antialiased text-[#373435] flex flex-col justify-between selection:bg-[#009966]/20 selection:text-[#009966]">
-      {/* Light Apple Liquid Ambient Mesh Background */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute inset-0 bg-radial from-[#FFFFFF] via-[#F1F6F3] to-[#DFEBE4]" />
-        <div className="absolute -top-32 -left-32 w-[650px] h-[650px] rounded-full bg-[#009966]/12 blur-[140px] mix-blend-multiply" />
-        <div className="absolute top-1/4 -right-28 w-[600px] h-[600px] rounded-full bg-[#009966]/10 blur-[150px] mix-blend-multiply" />
-        <div className="absolute top-2/3 left-1/4 w-[540px] h-[540px] rounded-full bg-[#ED3237]/7 blur-[140px] mix-blend-multiply" />
-        <div className="absolute -bottom-40 right-1/3 w-[620px] h-[620px] rounded-full bg-[#00A870]/9 blur-[130px] mix-blend-multiply" />
-        <div
-          className="absolute inset-0 opacity-[0.02] mix-blend-overlay pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(rgba(0,0,0,0.8) 1px, transparent 1px)`,
-            backgroundSize: "24px 24px",
-          }}
-        />
-      </div>
+    <div className="relative min-h-screen w-full bg-[#F2F6F4] font-sans antialiased text-[#373435] flex flex-col justify-between selection:bg-[#009966]/20 selection:text-[#009966]">
+      {/* Apple Liquid Ambient Mesh Background */}
+      <LiquidMeshBackdrop />
 
       {/* Floating Navbar matching Main Index Header */}
       <HomeNavbar links={secondaryNavLinks} />
 
       {/* Main Content Stream */}
       <main className="relative z-10 w-full pt-28 sm:pt-36 pb-20 space-y-16 sm:space-y-20">
-        {/* ================= HERO SECTION (Curved Charcoal Container) ================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-[40px] sm:rounded-[56px] bg-[#252324] text-white p-8 sm:p-14 lg:p-18 overflow-hidden shadow-[0_30px_90px_-20px_rgba(0,0,0,0.35)] border border-white/10">
+        {/* ================= HERO SECTION (Dark Apple Liquid Glass Container) ================= */}
+        <section className="mx-auto px-4 sm:px-6 lg:px-8">
+          <div data-aos="fade-up" className="liquid-glass-dark relative rounded-[40px] sm:rounded-[56px] text-white p-8 sm:p-14 lg:p-18 overflow-hidden">
+            <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+
             {/* Ambient Interior Glows */}
-            <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#009966]/25 blur-[120px] pointer-events-none" />
-            <div className="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-[#ED3237]/15 blur-[120px] pointer-events-none" />
+            <div
+              className="absolute -top-40 -left-40 w-[440px] h-[440px] rounded-full pointer-events-none"
+              style={{ background: "radial-gradient(circle, rgba(0,153,102,0.28) 0%, transparent 70%)" }}
+            />
+            <div
+              className="absolute -bottom-40 -right-40 w-[440px] h-[440px] rounded-full pointer-events-none"
+              style={{ background: "radial-gradient(circle, rgba(237,50,55,0.16) 0%, transparent 70%)" }}
+            />
 
             <div className="relative z-10 max-w-4xl space-y-6">
               {/* Category Pill Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-emerald-400 text-xs sm:text-sm font-semibold">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.1] border border-white/20 backdrop-blur-xl text-emerald-300 text-xs sm:text-sm font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
                 <Sparkles className="w-4 h-4 text-[#00A870]" />
                 <span>Knowledge Base &amp; Clinical Documentation</span>
               </div>
@@ -148,7 +150,7 @@ export default function FaqPage() {
               {/* Master Headline */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white">
                 Frequently Asked{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B87A] via-[#009966] to-[#00A870]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-[#00A870] to-emerald-400">
                   Questions
                 </span>
               </h1>
@@ -162,19 +164,19 @@ export default function FaqPage() {
               {/* Search Bar */}
               <div className="pt-2 max-w-xl">
                 <div className="relative">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 z-10" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by keyword, modality, or compliance standard..."
-                    className="w-full pl-12 pr-4 py-3.5 rounded-full bg-white/10 hover:bg-white/15 focus:bg-white/20 border border-white/20 text-white placeholder-slate-400 text-xs sm:text-sm backdrop-blur-md focus:outline-none focus:ring-2 focus:ring-[#009966] transition-all"
+                    className="w-full pl-12 pr-16 py-3.5 rounded-full bg-white/[0.1] hover:bg-white/[0.15] focus:bg-white/[0.18] border border-white/25 text-white placeholder-slate-400 text-xs sm:text-sm backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] focus:outline-none focus:ring-4 focus:ring-[#009966]/25 focus:border-[#00A870] transition-all"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-300 hover:text-white cursor-pointer"
                     >
                       Clear
                     </button>
@@ -206,9 +208,9 @@ export default function FaqPage() {
         </section>
 
         {/* ================= CATEGORY SELECTOR & FAQ ACCORDION ================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <section className="mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {/* Category Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div data-aos="fade-up" data-aos-delay="80" className="flex flex-wrap items-center justify-center gap-2.5">
             {categories.map((cat) => {
               const IconComp = cat.icon;
               const isSelected = selectedCategory === cat.id;
@@ -219,8 +221,8 @@ export default function FaqPage() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`inline-flex items-center gap-2 px-4.5 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-white text-[#009966] shadow-[0_4px_16px_rgba(0,153,102,0.18),_inset_0_1px_1px_rgba(255,255,255,1)] border border-white/90 scale-105"
-                      : "bg-white/60 hover:bg-white/85 text-slate-600 border border-white/70"
+                      ? "bg-white/95 text-[#009966] shadow-[0_8px_22px_rgba(0,153,102,0.16),_inset_0_1.5px_1.5px_rgba(255,255,255,1)] border border-[#009966]/25 scale-105"
+                      : "liquid-btn-glass text-slate-600 hover:text-[#009966]"
                   }`}
                 >
                   <IconComp className={`w-3.5 h-3.5 ${isSelected ? "text-[#009966]" : "text-slate-500"}`} />
@@ -233,7 +235,7 @@ export default function FaqPage() {
           {/* FAQ Accordion List */}
           <div className="max-w-4xl mx-auto space-y-4">
             {filteredFaqs.length === 0 ? (
-              <div className="p-12 text-center rounded-[32px] bg-white/70 border border-white/90 backdrop-blur-md space-y-3">
+              <div className="liquid-glass-shell p-12 text-center rounded-[32px] space-y-3">
                 <HelpCircle className="w-8 h-8 text-slate-400 mx-auto" />
                 <h3 className="text-base font-bold text-[#373435]">No matching questions found</h3>
                 <p className="text-xs text-slate-500">
@@ -245,7 +247,7 @@ export default function FaqPage() {
                     setSearchQuery("");
                     setSelectedCategory("all");
                   }}
-                  className="px-4 py-2 rounded-full text-xs font-bold text-[#009966] bg-[#009966]/10 hover:bg-[#009966]/20 transition-colors"
+                  className="liquid-btn-glass px-4 py-2 rounded-full text-xs font-bold text-[#009966] cursor-pointer"
                 >
                   Reset Filters
                 </button>
@@ -256,10 +258,12 @@ export default function FaqPage() {
                 return (
                   <div
                     key={faq.q}
-                    className={`rounded-[28px] border transition-all duration-200 overflow-hidden ${
+                    data-aos="fade-up"
+                    data-aos-delay={Math.min(index * 50, 300)}
+                    className={`liquid-glass-card rounded-[28px] overflow-hidden ${
                       isOpen
-                        ? "bg-white/95 border-[#009966]/40 shadow-[0_12px_32px_rgba(0,153,102,0.08),_inset_0_1px_1px_rgba(255,255,255,1)]"
-                        : "bg-white/70 hover:bg-white/85 border-white/90 shadow-2xs"
+                        ? "ring-2 ring-[#009966]/25 border-[#009966]/35 bg-white/92 shadow-[0_16px_38px_-8px_rgba(0,153,102,0.14),_inset_0_1.5px_2px_rgba(255,255,255,1)]"
+                        : "hover:-translate-y-0.5"
                     }`}
                   >
                     <button
@@ -279,21 +283,21 @@ export default function FaqPage() {
                         </h3>
                       </div>
                       <div
-                        className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                        className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
                           isOpen
-                            ? "bg-[#009966] text-white rotate-180"
-                            : "bg-slate-100 text-slate-600"
+                            ? "liquid-btn-emerald text-white rotate-180"
+                            : "liquid-btn-glass text-slate-600"
                         }`}
                       >
-                        <ChevronDown className="w-4 h-4" />
+                        <ChevronDown className="w-4 h-4 relative z-10" />
                       </div>
                     </button>
 
                     {isOpen && (
-                      <div className="px-6 sm:px-7 pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100/80 space-y-3">
+                      <div className="px-6 sm:px-7 pb-6 pt-3 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 space-y-3 animate-glass-fade-up">
                         <p>{faq.a}</p>
                         {faq.highlight && (
-                          <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/60 text-xs text-emerald-900 flex items-center gap-2">
+                          <div className="p-3.5 rounded-2xl bg-emerald-50/75 backdrop-blur-md border border-emerald-200/70 text-xs text-emerald-900 flex items-center gap-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                             <Sparkles className="w-3.5 h-3.5 text-[#009966] shrink-0" />
                             <span>
                               <strong>Key Takeaway:</strong> {faq.highlight}
@@ -310,11 +314,13 @@ export default function FaqPage() {
         </section>
 
         {/* ================= DIRECT CLINICAL SUPPORT BOX ================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="backdrop-blur-[45px] bg-white/[0.82] border border-white/90 shadow-[0_20px_60px_-15px_rgba(0,40,25,0.06),_0_10px_25px_-5px_rgba(0,0,0,0.02),_inset_0_1px_2px_rgba(255,255,255,1)] rounded-[36px] sm:rounded-[48px] p-8 sm:p-12">
+        <section className="mx-auto px-4 sm:px-6 lg:px-8">
+          <div data-aos="fade-up" className="liquid-glass-shell relative rounded-[36px] sm:rounded-[48px] p-8 sm:p-12 overflow-hidden">
+            <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
+
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-8 space-y-3">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ED3237]/10 text-[#ED3237] text-xs font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ED3237]/12 border border-[#ED3237]/20 text-[#ED3237] text-xs font-bold uppercase tracking-wider">
                   <PhoneCall className="w-3.5 h-3.5" />
                   <span>Immediate Medical Specialist Assistance</span>
                 </span>
@@ -330,14 +336,14 @@ export default function FaqPage() {
               <div className="md:col-span-4 flex flex-col sm:flex-row md:flex-col gap-3 justify-end">
                 <Link
                   href="/contact"
-                  className="px-6 py-3.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] hover:from-[#00B87A] hover:to-[#008559] shadow-md text-center transition-all cursor-pointer"
+                  className="liquid-btn-emerald px-6 py-3.5 rounded-full text-xs font-bold text-center cursor-pointer"
                 >
-                  Contact Clinical Desk
+                  <span className="relative z-10">Contact Clinical Desk</span>
                 </Link>
                 <button
                   type="button"
                   onClick={() => setIsDemoModalOpen(true)}
-                  className="px-6 py-3.5 rounded-full text-xs font-bold text-slate-700 bg-white/80 hover:bg-white border border-slate-200 shadow-2xs text-center transition-all cursor-pointer"
+                  className="liquid-btn-glass px-6 py-3.5 rounded-full text-xs font-bold text-slate-700 text-center cursor-pointer"
                 >
                   Schedule Live Consultation
                 </button>
@@ -347,10 +353,12 @@ export default function FaqPage() {
         </section>
 
         {/* ================= BOTTOM CTA BANNER ================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-[40px] sm:rounded-[48px] bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] text-white p-8 sm:p-14 lg:p-16 overflow-hidden shadow-[0_25px_70px_-15px_rgba(0,153,102,0.45)]">
+        <section className="mx-auto px-4 sm:px-6 lg:px-8">
+          <div data-aos="zoom-in" className="relative rounded-[40px] sm:rounded-[48px] bg-gradient-to-br from-[#00B276] via-[#009966] to-[#007A52] text-white p-8 sm:p-14 lg:p-16 overflow-hidden border border-white/30 shadow-[0_28px_75px_-15px_rgba(0,153,102,0.45),_inset_0_1.5px_2px_rgba(255,255,255,0.45)]">
+            <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/15 blur-3xl" />
+
             <div className="relative z-10 max-w-3xl space-y-6">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold text-white uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 border border-white/25 backdrop-blur-md text-xs font-bold text-white uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Ready to experience clarity?</span>
               </span>
@@ -363,14 +371,14 @@ export default function FaqPage() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/auth/signup"
-                  className="px-7 py-3.5 rounded-full text-sm font-bold text-[#007A52] bg-white hover:bg-slate-50 shadow-lg active:scale-95 transition-all cursor-pointer"
+                  className="liquid-btn-glass px-7 py-3.5 rounded-full text-sm font-bold text-[#007A52] cursor-pointer"
                 >
                   Create Free Account
                 </Link>
                 <button
                   type="button"
                   onClick={() => setIsDemoModalOpen(true)}
-                  className="px-7 py-3.5 rounded-full text-sm font-bold text-white bg-black/25 hover:bg-black/35 border border-white/25 backdrop-blur-md active:scale-95 transition-all cursor-pointer"
+                  className="px-7 py-3.5 rounded-full text-sm font-bold text-white bg-black/25 hover:bg-black/35 border border-white/25 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] active:scale-95 transition-all cursor-pointer"
                 >
                   Book Clinical Demo
                 </button>
@@ -380,10 +388,12 @@ export default function FaqPage() {
         </section>
       </main>
 
-      {/* Clinical Demo Modal */}
-      <BookDemoModal isOpen={isDemoModalOpen} onClose={() => setIsDemoModalOpen(false)} />
+      {/* Lazy-Loaded Clinical Demo Modal */}
+      {isDemoModalOpen && (
+        <BookDemoModal isOpen={isDemoModalOpen} onClose={() => setIsDemoModalOpen(false)} />
+      )}
 
-      {/* Master High-Contrast Footer matching Main Index */}
+      {/* Master High-Contrast Liquid Glass Footer */}
       <HomeFooter />
     </div>
   );

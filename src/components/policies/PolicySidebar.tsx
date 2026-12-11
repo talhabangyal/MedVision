@@ -18,11 +18,11 @@ export function PolicySidebar({ onItemClick, className = "" }: PolicySidebarProp
     <nav className={`w-full space-y-6 ${className}`} aria-label="Legal Policies Navigation">
       {policyCategories.map((category) => (
         <div key={category.title} className="space-y-1.5">
-          <h3 className="px-3 text-xs font-bold uppercase tracking-wider text-[#373435]/80">
+          <h3 className="px-3 text-xs font-bold uppercase tracking-wider text-[#373435]/75">
             {category.title}
           </h3>
 
-          <div className="space-y-0.5">
+          <div className="space-y-1">
             {category.items.map((item) => {
               const isActive = pathname === item.href;
 
@@ -31,10 +31,10 @@ export function PolicySidebar({ onItemClick, className = "" }: PolicySidebarProp
                   key={item.id}
                   href={item.href}
                   onClick={onItemClick}
-                  className={`group relative flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm transition-all duration-150 ${
+                  className={`group relative flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm transition-all duration-200 ${
                     isActive
-                      ? "bg-white/90 text-[#009966] font-semibold shadow-[0_2px_10px_rgba(0,153,102,0.1),_inset_0_1px_1px_rgba(255,255,255,0.95)] border border-[#009966]/20"
-                      : "text-slate-600 hover:text-[#373435] hover:bg-white/50"
+                      ? "bg-[#009966]/12 text-[#007A52] font-semibold border border-[#009966]/25 shadow-[0_4px_14px_rgba(0,153,102,0.12),_inset_0_1px_1px_rgba(255,255,255,0.95)]"
+                      : "text-slate-600 hover:text-[#373435] hover:bg-white/70 border border-transparent"
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">

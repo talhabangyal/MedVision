@@ -15,9 +15,16 @@ import {
   Stethoscope,
   Globe,
   Lock,
-  MessageSquare,
 } from "lucide-react";
-import { HomeNavbar, HomeFooter, BookDemoModal, secondaryNavLinks } from "@/components/home";
+import dynamic from "next/dynamic";
+import { HomeNavbar, secondaryNavLinks } from "@/components/home/HomeNavbar";
+import { HomeFooter } from "@/components/home/HomeFooter";
+import { LiquidMeshBackdrop } from "@/components/ui";
+
+const BookDemoModal = dynamic(
+  () => import("@/components/home/BookDemoModal").then((m) => m.BookDemoModal),
+  { ssr: false }
+);
 
 export default function ContactPage() {
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
@@ -38,38 +45,34 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-[#F2F6F3] font-sans antialiased text-[#373435] flex flex-col justify-between selection:bg-[#009966]/20 selection:text-[#009966]">
-      {/* Light Apple Liquid Ambient Mesh Background */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute inset-0 bg-radial from-[#FFFFFF] via-[#F1F6F3] to-[#DFEBE4]" />
-        <div className="absolute -top-32 -left-32 w-[650px] h-[650px] rounded-full bg-[#009966]/12 blur-[140px] mix-blend-multiply" />
-        <div className="absolute top-1/4 -right-28 w-[600px] h-[600px] rounded-full bg-[#009966]/10 blur-[150px] mix-blend-multiply" />
-        <div className="absolute top-2/3 left-1/4 w-[540px] h-[540px] rounded-full bg-[#ED3237]/7 blur-[140px] mix-blend-multiply" />
-        <div className="absolute -bottom-40 right-1/3 w-[620px] h-[620px] rounded-full bg-[#00A870]/9 blur-[130px] mix-blend-multiply" />
-        <div
-          className="absolute inset-0 opacity-[0.02] mix-blend-overlay pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(rgba(0,0,0,0.8) 1px, transparent 1px)`,
-            backgroundSize: "24px 24px",
-          }}
-        />
-      </div>
+    <div className="relative min-h-screen w-full bg-[#F2F6F4] font-sans antialiased text-[#373435] flex flex-col justify-between selection:bg-[#009966]/20 selection:text-[#009966]">
+      {/* Apple Liquid Ambient Mesh Background */}
+      <LiquidMeshBackdrop />
 
       {/* Floating Navbar matching Main Index Header */}
       <HomeNavbar links={secondaryNavLinks} />
 
       {/* Main Content Stream */}
       <main className="relative z-10 w-full pt-28 sm:pt-36 pb-20 space-y-16 sm:space-y-20">
-        {/* ================= HERO SECTION (Curved Charcoal Container) ================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-[40px] sm:rounded-[56px] bg-[#252324] text-white p-8 sm:p-14 lg:p-18 overflow-hidden shadow-[0_30px_90px_-20px_rgba(0,0,0,0.35)] border border-white/10">
+        {/* ================= HERO SECTION (Dark Apple Liquid Glass Container) ================= */}
+        <section className="mx-auto px-4 sm:px-6 lg:px-8">
+          <div data-aos="fade-up" className="liquid-glass-dark relative rounded-[40px] sm:rounded-[56px] text-white p-8 sm:p-14 lg:p-18 overflow-hidden">
+            {/* Top Specular Edge Reflection */}
+            <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+
             {/* Ambient Interior Glows */}
-            <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#009966]/25 blur-[120px] pointer-events-none" />
-            <div className="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-[#ED3237]/15 blur-[120px] pointer-events-none" />
+            <div
+              className="absolute -top-40 -left-40 w-[440px] h-[440px] rounded-full pointer-events-none"
+              style={{ background: "radial-gradient(circle, rgba(0,153,102,0.28) 0%, transparent 70%)" }}
+            />
+            <div
+              className="absolute -bottom-40 -right-40 w-[440px] h-[440px] rounded-full pointer-events-none"
+              style={{ background: "radial-gradient(circle, rgba(237,50,55,0.16) 0%, transparent 70%)" }}
+            />
 
             <div className="relative z-10 max-w-4xl space-y-6">
               {/* Category Pill Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-emerald-400 text-xs sm:text-sm font-semibold">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.1] border border-white/20 backdrop-blur-xl text-emerald-300 text-xs sm:text-sm font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
                 <Mail className="w-4 h-4 text-[#00A870]" />
                 <span>Clinical &amp; Enterprise Communication Desk</span>
               </div>
@@ -77,7 +80,7 @@ export default function ContactPage() {
               {/* Master Headline */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white">
                 Connect with Our Medical Imaging{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B87A] via-[#009966] to-[#00A870]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-[#00A870] to-emerald-400">
                   AI Specialists
                 </span>
               </h1>
@@ -113,11 +116,13 @@ export default function ContactPage() {
         </section>
 
         {/* ================= SPLIT CONTACT FORM & CLINICAL DIRECTORY ================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Interactive Liquid Glass Message Form */}
-            <div className="lg:col-span-7 backdrop-blur-[45px] bg-white/[0.82] border border-white/90 shadow-[0_20px_60px_-15px_rgba(0,40,25,0.06),_0_10px_25px_-5px_rgba(0,0,0,0.02),_inset_0_1px_2px_rgba(255,255,255,1)] rounded-[36px] sm:rounded-[44px] p-8 sm:p-12 space-y-6">
-              <div className="space-y-2 border-b border-slate-200/80 pb-5">
+            <div data-aos="fade-right" className="liquid-glass-shell relative lg:col-span-7 rounded-[36px] sm:rounded-[44px] p-8 sm:p-12 space-y-6 overflow-hidden">
+              <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
+
+              <div className="space-y-2 border-b border-slate-200/70 pb-5">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#009966]">Direct Message</span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[#373435]">
                   Send a Secure Clinical Inquiry
@@ -128,8 +133,8 @@ export default function ContactPage() {
               </div>
 
               {formSubmitted ? (
-                <div className="p-8 rounded-3xl bg-emerald-50 border border-emerald-200/80 text-center space-y-4 animate-in fade-in-50 duration-200">
-                  <div className="w-14 h-14 rounded-full bg-[#009966] text-white flex items-center justify-center mx-auto shadow-md">
+                <div className="liquid-glass-card p-8 rounded-3xl bg-emerald-50/75 border-emerald-200/80 text-center space-y-4 animate-glass-fade-up">
+                  <div className="w-14 h-14 rounded-full bg-[#009966] text-white flex items-center justify-center mx-auto shadow-[0_8px_20px_rgba(0,153,102,0.35)]">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <h3 className="text-xl font-extrabold text-[#373435]">
@@ -152,7 +157,7 @@ export default function ContactPage() {
                         message: "",
                       });
                     }}
-                    className="px-5 py-2.5 rounded-full text-xs font-bold text-[#009966] bg-white border border-[#009966]/30 hover:bg-emerald-50/50 shadow-2xs transition-all cursor-pointer"
+                    className="liquid-btn-glass px-5 py-2.5 rounded-full text-xs font-bold text-[#009966] cursor-pointer"
                   >
                     Send Another Inquiry
                   </button>
@@ -161,7 +166,7 @@ export default function ContactPage() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-[#373435] flex items-center gap-1">
+                      <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
                         <span>Your Full Name</span>
                         <span className="text-[#ED3237]">*</span>
                       </label>
@@ -171,12 +176,12 @@ export default function ContactPage() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Dr. Alexander Wright"
-                        className="w-full px-4 py-3 rounded-2xl bg-white/70 hover:bg-white focus:bg-white border border-slate-200/90 focus:border-[#009966] text-xs sm:text-sm text-[#373435] focus:outline-none focus:ring-4 focus:ring-[#009966]/10 transition-all"
+                        className="liquid-glass-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-[#373435] flex items-center gap-1">
+                      <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
                         <span>Professional / Personal Email</span>
                         <span className="text-[#ED3237]">*</span>
                       </label>
@@ -186,18 +191,18 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="wright@healthsystem.org"
-                        className="w-full px-4 py-3 rounded-2xl bg-white/70 hover:bg-white focus:bg-white border border-slate-200/90 focus:border-[#009966] text-xs sm:text-sm text-[#373435] focus:outline-none focus:ring-4 focus:ring-[#009966]/10 transition-all"
+                        className="liquid-glass-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-[#373435]">Inquiry Category</label>
+                      <label className="text-xs font-bold text-[#373435] px-1">Inquiry Category</label>
                       <select
                         value={formData.inquiryType}
                         onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                        className="w-full px-4 py-3 rounded-2xl bg-white/70 hover:bg-white focus:bg-white border border-slate-200/90 focus:border-[#009966] text-xs sm:text-sm text-[#373435] focus:outline-none focus:ring-4 focus:ring-[#009966]/10 transition-all"
+                        className="liquid-glass-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] cursor-pointer"
                       >
                         <option value="pacs">Hospital PACS / VNA Integration</option>
                         <option value="explainer">Report Explainer Clinical Trial</option>
@@ -209,19 +214,19 @@ export default function ContactPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-[#373435]">Hospital / Healthcare Facility</label>
+                      <label className="text-xs font-bold text-[#373435] px-1">Hospital / Healthcare Facility</label>
                       <input
                         type="text"
                         value={formData.organization}
                         onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
                         placeholder="Massachusetts General / Private Clinic"
-                        className="w-full px-4 py-3 rounded-2xl bg-white/70 hover:bg-white focus:bg-white border border-slate-200/90 focus:border-[#009966] text-xs sm:text-sm text-[#373435] focus:outline-none focus:ring-4 focus:ring-[#009966]/10 transition-all"
+                        className="liquid-glass-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-[#373435] flex items-center gap-1">
+                    <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
                       <span>Message / Diagnostic Specifics</span>
                       <span className="text-[#ED3237]">*</span>
                     </label>
@@ -231,11 +236,11 @@ export default function ContactPage() {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Please describe your imaging workflow, number of monthly studies, or specific questions regarding radiology report interpretation..."
-                      className="w-full px-4 py-3 rounded-2xl bg-white/70 hover:bg-white focus:bg-white border border-slate-200/90 focus:border-[#009966] text-xs sm:text-sm text-[#373435] focus:outline-none focus:ring-4 focus:ring-[#009966]/10 transition-all resize-none"
+                      className="liquid-glass-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400 resize-none"
                     />
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-500 flex items-center gap-2">
+                  <div className="liquid-glass-card p-3.5 rounded-2xl text-[11px] text-slate-600 flex items-center gap-2">
                     <Lock className="w-4 h-4 text-[#009966] shrink-0" />
                     <span>
                       Submissions are encrypted via TLS 1.3 under our strict HIPAA Safe Harbor de-identification protocol.
@@ -244,13 +249,12 @@ export default function ContactPage() {
 
                   <button
                     type="submit"
-                    className="relative group overflow-hidden w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] hover:from-[#00B87A] hover:to-[#008559] shadow-[0_10px_24px_-4px_rgba(0,153,102,0.45),_inset_0_1px_1px_rgba(255,255,255,0.4)] active:scale-98 transition-all cursor-pointer"
+                    className="liquid-btn-emerald group w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer"
                   >
                     <span className="relative z-10 flex items-center gap-2">
                       <Send className="w-4 h-4" />
                       <span>Transmit Clinical Inquiry</span>
                     </span>
-                    <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent rounded-t-full pointer-events-none" />
                   </button>
                 </form>
               )}
@@ -261,8 +265,8 @@ export default function ContactPage() {
               {/* Directory Cards */}
               <div className="space-y-4">
                 {/* 1. Partnerships */}
-                <div className="p-6 rounded-[28px] bg-white/80 border border-white/90 shadow-2xs backdrop-blur-md space-y-2 hover:shadow-md transition-shadow">
-                  <div className="w-10 h-10 rounded-xl bg-[#009966]/10 flex items-center justify-center text-[#009966]">
+                <div data-aos="fade-left" data-aos-delay="0" className="liquid-glass-card p-6 rounded-[28px] space-y-2 hover:-translate-y-0.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#009966]/12 border border-[#009966]/20 flex items-center justify-center text-[#009966]">
                     <Building2 className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold text-[#373435]">Institutional Partnerships</h3>
@@ -273,8 +277,8 @@ export default function ContactPage() {
                 </div>
 
                 {/* 2. HIPAA Office */}
-                <div className="p-6 rounded-[28px] bg-white/80 border border-white/90 shadow-2xs backdrop-blur-md space-y-2 hover:shadow-md transition-shadow">
-                  <div className="w-10 h-10 rounded-xl bg-[#ED3237]/10 flex items-center justify-center text-[#ED3237]">
+                <div data-aos="fade-left" data-aos-delay="70" className="liquid-glass-card p-6 rounded-[28px] space-y-2 hover:-translate-y-0.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#ED3237]/12 border border-[#ED3237]/20 flex items-center justify-center text-[#ED3237]">
                     <ShieldAlert className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold text-[#373435]">HIPAA &amp; Privacy Office</h3>
@@ -285,8 +289,8 @@ export default function ContactPage() {
                 </div>
 
                 {/* 3. Clinical Support */}
-                <div className="p-6 rounded-[28px] bg-white/80 border border-white/90 shadow-2xs backdrop-blur-md space-y-2 hover:shadow-md transition-shadow">
-                  <div className="w-10 h-10 rounded-xl bg-[#009966]/10 flex items-center justify-center text-[#009966]">
+                <div data-aos="fade-left" data-aos-delay="140" className="liquid-glass-card p-6 rounded-[28px] space-y-2 hover:-translate-y-0.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#009966]/12 border border-[#009966]/20 flex items-center justify-center text-[#009966]">
                     <Phone className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold text-[#373435]">24/7 Clinical Support Line</h3>
@@ -297,8 +301,8 @@ export default function ContactPage() {
                 </div>
 
                 {/* 4. Headquarters */}
-                <div className="p-6 rounded-[28px] bg-white/80 border border-white/90 shadow-2xs backdrop-blur-md space-y-2 hover:shadow-md transition-shadow">
-                  <div className="w-10 h-10 rounded-xl bg-[#009966]/10 flex items-center justify-center text-[#009966]">
+                <div data-aos="fade-left" data-aos-delay="210" className="liquid-glass-card p-6 rounded-[28px] space-y-2 hover:-translate-y-0.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#009966]/12 border border-[#009966]/20 flex items-center justify-center text-[#009966]">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold text-[#373435]">Clinical Headquarters</h3>
@@ -310,8 +314,9 @@ export default function ContactPage() {
               </div>
 
               {/* Direct Booking Card */}
-              <div className="p-7 rounded-[32px] bg-gradient-to-br from-[#252324] to-[#1E1C1D] text-white shadow-xl space-y-4 border border-white/10 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-44 h-44 bg-[#009966]/20 rounded-full blur-[60px] pointer-events-none" />
+              <div data-aos="fade-up" className="liquid-glass-dark p-7 rounded-[32px] text-white space-y-4 relative overflow-hidden">
+                <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+                <div className="absolute top-0 right-0 w-44 h-44 bg-[#009966]/24 rounded-full blur-[60px] pointer-events-none" />
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A870]">
                   <Stethoscope className="w-4 h-4" />
                   <span>Prefer an Interactive Walkthrough?</span>
@@ -325,9 +330,9 @@ export default function ContactPage() {
                 <button
                   type="button"
                   onClick={() => setIsDemoModalOpen(true)}
-                  className="w-full py-3 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#00A870] to-[#009966] hover:from-[#00B87A] hover:to-[#008559] shadow-md transition-all cursor-pointer active:scale-95"
+                  className="liquid-btn-emerald w-full py-3 rounded-full text-xs font-bold cursor-pointer"
                 >
-                  Book Clinical Demo
+                  <span className="relative z-10">Book Clinical Demo</span>
                 </button>
               </div>
             </div>
@@ -335,10 +340,12 @@ export default function ContactPage() {
         </section>
 
         {/* ================= BOTTOM CTA BANNER ================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-[40px] sm:rounded-[48px] bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] text-white p-8 sm:p-14 lg:p-16 overflow-hidden shadow-[0_25px_70px_-15px_rgba(0,153,102,0.45)]">
+        <section className="mx-auto px-4 sm:px-6 lg:px-8">
+          <div data-aos="zoom-in" className="relative rounded-[40px] sm:rounded-[48px] bg-gradient-to-br from-[#00B276] via-[#009966] to-[#007A52] text-white p-8 sm:p-14 lg:p-16 overflow-hidden border border-white/30 shadow-[0_28px_75px_-15px_rgba(0,153,102,0.45),_inset_0_1.5px_2px_rgba(255,255,255,0.45)]">
+            <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/15 blur-3xl" />
+
             <div className="relative z-10 max-w-3xl space-y-6">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold text-white uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 border border-white/25 backdrop-blur-md text-xs font-bold text-white uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Ready to experience clarity?</span>
               </span>
@@ -351,14 +358,14 @@ export default function ContactPage() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/auth/signup"
-                  className="px-7 py-3.5 rounded-full text-sm font-bold text-[#007A52] bg-white hover:bg-slate-50 shadow-lg active:scale-95 transition-all cursor-pointer"
+                  className="liquid-btn-glass px-7 py-3.5 rounded-full text-sm font-bold text-[#007A52] cursor-pointer"
                 >
                   Launch Platform
                 </Link>
                 <button
                   type="button"
                   onClick={() => setIsDemoModalOpen(true)}
-                  className="px-7 py-3.5 rounded-full text-sm font-bold text-white bg-black/25 hover:bg-black/35 border border-white/25 backdrop-blur-md active:scale-95 transition-all cursor-pointer"
+                  className="px-7 py-3.5 rounded-full text-sm font-bold text-white bg-black/25 hover:bg-black/35 border border-white/25 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] active:scale-95 transition-all cursor-pointer"
                 >
                   Schedule Demo
                 </button>
@@ -368,10 +375,12 @@ export default function ContactPage() {
         </section>
       </main>
 
-      {/* Clinical Demo Modal */}
-      <BookDemoModal isOpen={isDemoModalOpen} onClose={() => setIsDemoModalOpen(false)} />
+      {/* Lazy-Loaded Clinical Demo Modal */}
+      {isDemoModalOpen && (
+        <BookDemoModal isOpen={isDemoModalOpen} onClose={() => setIsDemoModalOpen(false)} />
+      )}
 
-      {/* Master High-Contrast Footer matching Main Index */}
+      {/* Master High-Contrast Liquid Glass Footer */}
       <HomeFooter />
     </div>
   );

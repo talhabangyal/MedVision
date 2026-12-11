@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Mail, Lock, Stethoscope, Hospital } from "lucide-react";
+import { Mail, Lock, ArrowRight } from "lucide-react";
 import {
   AuthLayout,
   AuthInput,
@@ -13,8 +13,6 @@ import {
 
 export default function LoginPage() {
   const [role, setRole] = useState("admin");
-  const [specialization, setSpecialization] = useState("");
-  const [hospitalName, setHospitalName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -23,17 +21,6 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage("");
-
-    if (role === "medical_officer") {
-      if (!specialization.trim()) {
-        setErrorMessage("Please enter your medical specialization.");
-        return;
-      }
-      if (!hospitalName.trim()) {
-        setErrorMessage("Please enter your hospital or institution name.");
-        return;
-      }
-    }
 
     if (!email || !password) {
       setErrorMessage("Please enter both email and password.");
@@ -44,10 +31,8 @@ export default function LoginPage() {
     // Simulate authentication processing for medical imaging platform
     setTimeout(() => {
       setIsLoading(false);
-      const extra =
-        role === "medical_officer" ? ` (${specialization} - ${hospitalName})` : "";
-      alert(`Authenticated successfully as ${role.toUpperCase().replace("_", " ")}${extra}: ${email}`);
-    }, 1000);
+      alert(`Authenticated successfully as ${role.toUpperCase().replace("_", " ")}: ${email}`);
+    }, 350);
   };
 
   return (
@@ -84,36 +69,12 @@ export default function LoginPage() {
           onAppleClick={() => alert("Initiating Hospital Institutional SSO...")}
         />
 
-        {/* Dynamic Medical Officer Fields: Specialization & Hospital Name */}
-        {role === "medical_officer" && (
-          <>
-            <AuthInput
-              label="Specialization"
-              required
-              type="text"
-              placeholder="e.g. Diagnostic Radiology, Oncology"
-              value={specialization}
-              onChange={(e) => setSpecialization(e.target.value)}
-              leftIcon={<Stethoscope className="w-[18px] h-[18px]" strokeWidth={1.8} />}
-            />
-            <AuthInput
-              label="Hospital Name"
-              required
-              type="text"
-              placeholder="e.g. Johns Hopkins Hospital"
-              value={hospitalName}
-              onChange={(e) => setHospitalName(e.target.value)}
-              leftIcon={<Hospital className="w-[18px] h-[18px]" strokeWidth={1.8} />}
-            />
-          </>
-        )}
-
         {/* Email Input */}
         <AuthInput
-          label={role === "medical_officer" ? "Institutional Email" : "Email"}
+          label="Email"
           required
           type="email"
-          placeholder={role === "medical_officer" ? "doctor@hospital.org" : "user@domain.com"}
+          placeholder="user@domain.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           leftIcon={<Mail className="w-[18px] h-[18px]" strokeWidth={1.8} />}
@@ -135,15 +96,16 @@ export default function LoginPage() {
         />
 
         {errorMessage && (
-          <p className="text-xs text-[#ED3237] bg-rose-50/80 border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium shadow-2xs">
+          <p className="text-xs text-[#ED3237] bg-rose-500/12 backdrop-blur-md border border-[#ED3237]/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)] rounded-2xl p-2.5 text-center font-semibold">
             {errorMessage}
           </p>
         )}
 
-        {/* Action Button */}
+        {/* Primary Liquid Glass Action Button */}
         <div className="pt-2">
           <AuthButton type="submit" isLoading={isLoading}>
-            Sign In
+            <span>Sign In</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </AuthButton>
         </div>
 
@@ -153,7 +115,7 @@ export default function LoginPage() {
             Don&apos;t have an account?{" "}
             <Link
               href="/auth/signup"
-              className="text-[#009966] hover:text-[#007A52] font-bold hover:underline"
+              className="text-[#009966] hover:text-[#007A52] font-bold hover:underline transition-colors"
             >
               Sign Up
             </Link>

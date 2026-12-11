@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, ArrowUpRight, AlertCircle } from "lucide-react";
+import { ArrowUpRight, AlertCircle } from "lucide-react";
 
 export function DiagnosticChallengeSection() {
   const challenges = [
@@ -14,10 +14,10 @@ export function DiagnosticChallengeSection() {
   ];
 
   return (
-    <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 sm:py-24 mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Left Column: Problem & Clinical Value Proposition */}
-        <div className="lg:col-span-6 space-y-6">
+        <div data-aos="fade-right" className="lg:col-span-6 space-y-6">
           <div className="space-y-3">
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#373435] leading-tight">
               Transform <span className="text-[#009966]">Diagnostic Radiology</span> Workflows
@@ -50,8 +50,13 @@ export function DiagnosticChallengeSection() {
             </p>
             <div className="space-y-2.5">
               {challenges.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#ED3237]/10 flex items-center justify-center shrink-0 mt-0.5 text-[#ED3237]">
+                <div
+                  key={idx}
+                  data-aos="fade-up"
+                  data-aos-delay={idx * 70}
+                  className="liquid-glass-card rounded-2xl p-3.5 flex items-center gap-3 hover:-translate-y-0.5"
+                >
+                  <div className="w-7 h-7 rounded-full bg-[#ED3237]/12 border border-[#ED3237]/20 flex items-center justify-center shrink-0 text-[#ED3237] shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                     <AlertCircle className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-sm font-medium text-slate-700">{item}</span>
@@ -63,34 +68,40 @@ export function DiagnosticChallengeSection() {
           <div className="pt-4">
             <Link
               href="#solutions"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold text-white bg-[#373435] hover:bg-[#252324] shadow-md transition-all active:scale-95"
+              className="liquid-glass-dark group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold text-white hover:brightness-110 transition-all active:scale-95"
             >
               <span>Explore Diagnostic Solutions</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#009966]" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#00A870] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
         </div>
 
-        {/* Right Column: Overlapping Dual Rounded Image Cards matching Video Frame 002s */}
-        <div className="lg:col-span-6 relative flex justify-center py-6">
+        {/* Right Column: Overlapping Dual Frosted Glass Portrait Cards */}
+        <div data-aos="fade-left" data-aos-delay="120" className="lg:col-span-6 relative flex justify-center py-6">
           {/* Card 1: Senior Clinician */}
-          <div className="relative w-64 sm:w-80 aspect-[4/5] rounded-[36px] overflow-hidden border-4 border-white shadow-xl bg-slate-100 z-10">
-            <Image
-              src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600&h=800"
-              alt="Department Radiologist"
-              fill
-              className="object-cover"
-            />
+          <div className="liquid-glass-card group relative w-64 sm:w-80 p-2 rounded-[40px] z-10 hover:-translate-y-1">
+            <div className="relative w-full aspect-[4/5] rounded-[32px] overflow-hidden bg-slate-100">
+              <Image
+                src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600&h=800"
+                alt="Department Radiologist"
+                fill
+                sizes="(max-width: 640px) 260px, 320px"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
           </div>
 
-          {/* Card 2: Overlapping Attending Physician with Hand Gestures */}
-          <div className="absolute top-16 right-4 sm:right-8 w-56 sm:w-72 aspect-[4/5] rounded-[36px] overflow-hidden border-4 border-white shadow-2xl bg-slate-900 z-20">
-            <Image
-              src="https://images.unsplash.com/photo-1594824813501-48358488e0f6?auto=format&fit=crop&q=80&w=600&h=800"
-              alt="Diagnostic Imaging Specialist"
-              fill
-              className="object-cover"
-            />
+          {/* Card 2: Overlapping Attending Physician */}
+          <div className="liquid-glass-card group absolute top-16 right-4 sm:right-8 w-56 sm:w-72 p-2 rounded-[40px] z-20 hover:-translate-y-1">
+            <div className="relative w-full aspect-[4/5] rounded-[32px] overflow-hidden bg-slate-900">
+              <Image
+                src="https://images.unsplash.com/photo-1594824813501-48358488e0f6?auto=format&fit=crop&q=80&w=600&h=800"
+                alt="Diagnostic Imaging Specialist"
+                fill
+                sizes="(max-width: 640px) 230px, 290px"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
           </div>
 
           {/* Decorative Vector Doodle */}

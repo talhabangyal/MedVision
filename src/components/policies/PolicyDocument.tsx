@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { ChevronRight, Calendar, Printer, Share2, Check } from "lucide-react";
+import { useCurrentYear } from "@/hooks/useCurrentYear";
 
 interface PolicySection {
   id: string;
@@ -27,11 +28,7 @@ export function PolicyDocument({
   effectiveDate = "November 2026",
 }: PolicyDocumentProps) {
   const [copied, setCopied] = useState(false);
-  const [year, setYear] = useState<number | string>("");
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const year = useCurrentYear();
 
   const handlePrint = () => {
     if (typeof window !== "undefined") {
@@ -49,7 +46,7 @@ export function PolicyDocument({
 
   return (
     <article className="space-y-8 text-[#373435]">
-      {/* Breadcrumb matching reference image: Legal Notes > [Page Title] */}
+      {/* Breadcrumb: Legal Notes > [Page Title] */}
       <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
         <Link href="/policies" className="hover:text-[#009966] transition-colors">
           Legal Notes
@@ -70,7 +67,7 @@ export function PolicyDocument({
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 bg-white/70 hover:bg-white hover:text-[#009966] border border-white/80 shadow-2xs transition-colors cursor-pointer"
+              className="liquid-btn-glass inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-[#009966] cursor-pointer"
               title="Print document"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -79,7 +76,7 @@ export function PolicyDocument({
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 bg-white/70 hover:bg-white hover:text-[#009966] border border-white/80 shadow-2xs transition-colors cursor-pointer"
+              className="liquid-btn-glass inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-[#009966] cursor-pointer"
               title="Copy URL link"
             >
               {copied ? (
@@ -97,13 +94,13 @@ export function PolicyDocument({
           </div>
         </div>
 
-        {/* Metadata badge */}
+        {/* Metadata Badges */}
         <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100/80 text-slate-600 font-medium">
+          <span className="liquid-glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-slate-600 font-medium">
             <Calendar className="w-3.5 h-3.5 text-slate-400" />
             <span>Effective Date: {effectiveDate}</span>
           </span>
-          <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#009966]/10 text-[#009966] font-semibold">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#009966]/12 border border-[#009966]/20 text-[#007A52] font-semibold">
             {category}
           </span>
         </div>
@@ -114,10 +111,10 @@ export function PolicyDocument({
         </div>
       </div>
 
-      {/* Numbered Sections matching reference image */}
+      {/* Numbered Sections */}
       <div className="space-y-10">
         {sections.map((sec, idx) => (
-          <section key={sec.id || idx} id={sec.id} className="space-y-3.5 scroll-mt-24">
+          <section key={sec.id || idx} id={sec.id} data-aos="fade-up" className="space-y-3.5 scroll-mt-24">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#373435]">
               {sec.number ? `${sec.number} ` : `${idx + 1}. `}
               {sec.title}

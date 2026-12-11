@@ -41,12 +41,15 @@ const reviews = [
 
 export function ReviewsSection() {
   return (
-    <section id="reviews" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Master Liquid Glass Container matching Reference Video Frame 014s */}
-      <div className="backdrop-blur-[45px] bg-white/[0.8] border border-white/90 shadow-[0_20px_60px_-15px_rgba(0,40,25,0.06),_0_10px_25px_-5px_rgba(0,0,0,0.02),_inset_0_1px_2px_rgba(255,255,255,1)] rounded-[36px] sm:rounded-[48px] p-6 sm:p-12 lg:p-16">
+    <section id="reviews" className="py-16 sm:py-24 mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Master Apple Liquid Glass Shell */}
+      <div data-aos="fade-up" className="liquid-glass-shell relative rounded-[36px] sm:rounded-[48px] p-6 sm:p-12 lg:p-16">
+        {/* Top Specular Edge Reflection */}
+        <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left Column: Heading & Value Proposition */}
-          <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
+          <div data-aos="fade-right" className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
                 <span>✳</span>
@@ -83,35 +86,41 @@ export function ReviewsSection() {
             <div className="pt-2">
               <Link
                 href="/auth/signup"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold text-white bg-[#009966] hover:bg-[#007A52] shadow-md transition-all active:scale-95"
+                className="liquid-btn-emerald group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold"
               >
-                <span>Read All Clinical Case Studies</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span className="relative z-10 flex items-center gap-2">
+                  <span>Read All Clinical Case Studies</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
               </Link>
             </div>
           </div>
 
-          {/* Right Column: Stack of Testimonial Cards matching Video Frame 014s */}
+          {/* Right Column: Stack of Liquid Glass Testimonial Cards */}
           <div className="lg:col-span-7 space-y-4">
             {reviews.map((rev, idx) => (
               <div
                 key={idx}
-                className="p-5 sm:p-6 rounded-3xl bg-white/90 border border-white/90 shadow-[0_4px_20px_rgba(0,0,0,0.03),_inset_0_1px_1px_rgba(255,255,255,0.95)] hover:shadow-md transition-all space-y-3"
+                data-aos="fade-up"
+                data-aos-delay={idx * 80}
+                className="liquid-glass-card p-5 sm:p-6 rounded-3xl hover:-translate-y-0.5 space-y-3"
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <img
-                      src={rev.avatar}
-                      alt={rev.name}
-                      className="w-11 h-11 rounded-full object-cover border-2 border-white shadow-sm"
-                    />
+                    <div className="p-0.5 rounded-full bg-white/80 border border-white shadow-sm shrink-0">
+                      <img
+                        src={rev.avatar}
+                        alt={rev.name}
+                        className="w-11 h-11 rounded-full object-cover"
+                      />
+                    </div>
                     <div>
                       <h3 className="text-sm font-bold text-[#373435]">{rev.name}</h3>
                       <p className="text-xs text-slate-500 font-medium">{rev.role}</p>
                     </div>
                   </div>
 
-                  <div className="text-right">
+                  <div className="text-right shrink-0">
                     <span className="text-xs font-bold text-slate-700">Excellent</span>
                     <div className="flex items-center gap-0.5 text-amber-500 justify-end">
                       {[...Array(5)].map((_, i) => (

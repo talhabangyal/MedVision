@@ -25,9 +25,9 @@ export function PricingSection() {
   ];
 
   return (
-    <section id="pricing" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="pricing" className="py-16 sm:py-24 mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="text-center space-y-3 mb-12 sm:mb-16">
+      <div data-aos="fade-up" className="text-center space-y-3 mb-12 sm:mb-16">
         <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
           <span>✳</span>
           <span>Choose Your Plan</span>
@@ -57,10 +57,13 @@ export function PricingSection() {
         </div>
       </div>
 
-      {/* 2 Comparison Cards matching Reference Video Frame 012s */}
+      {/* 2 Comparison Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
         {/* Card 1: Clinical Department Plan */}
-        <div className="rounded-[36px] bg-white/80 backdrop-blur-xl border border-white/90 shadow-[0_15px_45px_-10px_rgba(0,0,0,0.04),_inset_0_1px_1px_rgba(255,255,255,1)] p-8 sm:p-10 flex flex-col justify-between space-y-8">
+        <div data-aos="fade-right" data-aos-delay="80" className="liquid-glass-shell relative rounded-[36px] p-8 sm:p-10 flex flex-col justify-between space-y-8 transition-transform duration-300 hover:-translate-y-1">
+          {/* Top Specular Edge */}
+          <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
+
           <div className="space-y-4">
             <div>
               <h3 className="text-2xl font-black text-[#373435]">Clinical Department</h3>
@@ -95,10 +98,10 @@ export function PricingSection() {
             </div>
 
             {/* Features Checklist */}
-            <div className="space-y-3 pt-4 border-t border-slate-100">
+            <div className="space-y-3 pt-4 border-t border-slate-200/70">
               {departmentFeatures.map((feat, idx) => (
                 <div key={idx} className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#009966]/15 flex items-center justify-center shrink-0 text-[#009966]">
+                  <div className="w-5 h-5 rounded-full bg-[#009966]/15 border border-[#009966]/20 flex items-center justify-center shrink-0 text-[#009966]">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-xs sm:text-sm font-medium text-slate-700">{feat}</span>
@@ -107,25 +110,37 @@ export function PricingSection() {
             </div>
           </div>
 
-          <div className="space-y-2 pt-4">
+          <div className="space-y-2.5 pt-4">
             <Link
               href="/auth/signup"
-              className="w-full py-3.5 px-6 rounded-full text-xs font-bold text-white bg-[#009966] hover:bg-[#007A52] shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-98 cursor-pointer"
+              className="liquid-btn-emerald group w-full py-3.5 px-6 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <span>Start 30-Day Clinical Trial</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span className="relative z-10 flex items-center gap-1.5">
+                <span>Start 30-Day Clinical Trial</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
             </Link>
-            <p className="text-[11px] text-slate-400 text-center flex items-center justify-center gap-1">
+            <p className="text-[11px] text-slate-500 text-center flex items-center justify-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-[#009966]" />
               <span>HIPAA Compliant. No long-term lock-in.</span>
             </p>
           </div>
         </div>
 
-        {/* Card 2: Hospital Enterprise (Featured High-Contrast Card in Deep Medical Charcoal #373435) */}
-        <div className="relative rounded-[36px] bg-[#373435] text-white p-8 sm:p-10 flex flex-col justify-between space-y-8 shadow-[0_25px_60px_-15px_rgba(55,52,53,0.4)] border border-slate-700/80 overflow-hidden">
+        {/* Card 2: Hospital Enterprise (Smoked Dark Liquid Glass) */}
+        <div data-aos="fade-left" data-aos-delay="160" className="liquid-glass-dark relative rounded-[36px] text-white p-8 sm:p-10 flex flex-col justify-between space-y-8 overflow-hidden transition-transform duration-300 hover:-translate-y-1">
+          {/* Top Specular Edge */}
+          <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+
           {/* Luminous Ambient Glow Orbs inside card */}
-          <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-[#009966]/30 blur-3xl pointer-events-none" />
+          <div
+            className="absolute -top-20 -right-20 w-72 h-72 rounded-full pointer-events-none"
+            style={{ background: "radial-gradient(circle, rgba(0,153,102,0.34) 0%, transparent 70%)" }}
+          />
+          <div
+            className="absolute -bottom-24 -left-16 w-60 h-60 rounded-full pointer-events-none"
+            style={{ background: "radial-gradient(circle, rgba(0,168,112,0.18) 0%, transparent 70%)" }}
+          />
 
           <div className="space-y-4 relative z-10">
             <div className="flex items-start justify-between gap-4">
@@ -136,8 +151,8 @@ export function PricingSection() {
                 </p>
               </div>
 
-              {/* MOST POPULAR Pill Badge matching Reference Video Frame 012s */}
-              <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400 text-[#373435] shadow-xs shrink-0">
+              {/* Frosted Gold Glass MOST POPULAR Badge */}
+              <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/90 backdrop-blur-md border border-amber-200/70 text-[#373435] shadow-[0_6px_16px_rgba(251,191,36,0.3),_inset_0_1px_1px_rgba(255,255,255,0.65)] shrink-0">
                 Most Popular
               </span>
             </div>
@@ -168,10 +183,10 @@ export function PricingSection() {
             </div>
 
             {/* Features Checklist */}
-            <div className="space-y-3 pt-4 border-t border-slate-700">
+            <div className="space-y-3 pt-4 border-t border-white/12">
               {enterpriseFeatures.map((feat, idx) => (
                 <div key={idx} className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#00A870]/20 flex items-center justify-center shrink-0 text-[#00A870]">
+                  <div className="w-5 h-5 rounded-full bg-[#00A870]/20 border border-[#00A870]/35 flex items-center justify-center shrink-0 text-[#00A870]">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-xs sm:text-sm font-medium text-slate-200">{feat}</span>
@@ -180,13 +195,15 @@ export function PricingSection() {
             </div>
           </div>
 
-          <div className="space-y-2 pt-4 relative z-10">
+          <div className="space-y-2.5 pt-4 relative z-10">
             <Link
               href="/contact"
-              className="w-full py-3.5 px-6 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] hover:from-[#00B87A] hover:to-[#008559] shadow-[0_10px_25px_-5px_rgba(0,153,102,0.45)] flex items-center justify-center gap-1.5 transition-all active:scale-98 cursor-pointer"
+              className="liquid-btn-emerald group w-full py-3.5 px-6 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <span>Deploy Hospital Enterprise</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span className="relative z-10 flex items-center gap-1.5">
+                <span>Deploy Hospital Enterprise</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
             </Link>
             <p className="text-[11px] text-slate-400 text-center flex items-center justify-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-[#00A870]" />

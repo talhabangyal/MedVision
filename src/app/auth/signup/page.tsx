@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { User, Mail, Lock, ShieldCheck, Stethoscope, Hospital } from "lucide-react";
+import { User, Mail, Lock, Stethoscope, Hospital, ArrowRight } from "lucide-react";
 import {
   AuthLayout,
   AuthInput,
@@ -68,7 +68,7 @@ export default function SignUpPage() {
       alert(
         `Account created successfully for ${name}${extraInfo} (${email}) as ${role.toUpperCase().replace("_", " ")}!`
       );
-    }, 1200);
+    }, 350);
   };
 
   return (
@@ -158,15 +158,15 @@ export default function SignUpPage() {
           leftIcon={<Lock className="w-[18px] h-[18px]" strokeWidth={1.8} />}
         />
 
-        {/* Medical & HIPAA Agreement Checkbox */}
-        <label className="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
+        {/* Medical & HIPAA Agreement Checkbox inside Recessed Glass Capsule */}
+        <label className="apple-liquid-recessed flex items-start gap-2.5 p-3 rounded-2xl cursor-pointer select-none">
           <input
             type="checkbox"
             checked={agreeTerms}
             onChange={(e) => setAgreeTerms(e.target.checked)}
-            className="mt-0.5 w-4 h-4 rounded text-[#009966] accent-[#009966] border-slate-300 focus:ring-[#009966] cursor-pointer"
+            className="mt-0.5 w-4 h-4 rounded text-[#009966] accent-[#009966] border-slate-300 focus:ring-[#009966] cursor-pointer shrink-0"
           />
-          <span className="text-[11px] text-slate-500 leading-snug">
+          <span className="text-[11px] text-slate-600 leading-snug">
             I agree to the{" "}
             <Link
               href="/policies/hipaa"
@@ -188,7 +188,7 @@ export default function SignUpPage() {
         </label>
 
         {errorMessage && (
-          <p className="text-xs text-[#ED3237] bg-rose-50/80 border border-[#ED3237]/25 rounded-2xl p-2.5 text-center font-medium shadow-2xs">
+          <p className="text-xs text-[#ED3237] bg-rose-500/12 backdrop-blur-md border border-[#ED3237]/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)] rounded-2xl p-2.5 text-center font-semibold">
             {errorMessage}
           </p>
         )}
@@ -196,7 +196,8 @@ export default function SignUpPage() {
         {/* Submit Button */}
         <div className="pt-2">
           <AuthButton type="submit" isLoading={isLoading}>
-            Create Account
+            <span>Create Account</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </AuthButton>
         </div>
 
@@ -206,7 +207,7 @@ export default function SignUpPage() {
             Already have an account?{" "}
             <Link
               href="/auth/login"
-              className="text-[#009966] hover:text-[#007A52] font-bold hover:underline"
+              className="text-[#009966] hover:text-[#007A52] font-bold hover:underline transition-colors"
             >
               Sign In
             </Link>

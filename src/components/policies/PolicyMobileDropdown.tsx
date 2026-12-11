@@ -52,11 +52,11 @@ export function PolicyMobileDropdown() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full bg-white/85 hover:bg-white/95 text-[#373435] text-sm font-semibold rounded-2xl py-3 px-4 border border-white/90 backdrop-blur-xl shadow-[0_4px_16px_rgba(0,0,0,0.04),_inset_0_1px_1px_rgba(255,255,255,0.95)] flex items-center justify-between transition-all duration-200 cursor-pointer active:scale-[0.99]"
+        className="liquid-btn-glass w-full text-[#373435] text-sm font-semibold rounded-2xl py-3 px-4 flex items-center justify-between cursor-pointer"
         aria-expanded={isOpen}
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-xl bg-[#009966]/10 text-[#009966] flex items-center justify-center shrink-0 border border-[#009966]/20">
+          <div className="w-8 h-8 rounded-xl bg-[#009966]/12 text-[#009966] flex items-center justify-center shrink-0 border border-[#009966]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <FileText className="w-4 h-4" />
           </div>
           <div className="text-left truncate">
@@ -78,9 +78,9 @@ export function PolicyMobileDropdown() {
         </div>
       </button>
 
-      {/* Dropdown Menu Panel showing links grouped by category exactly as in desktopview sidebar */}
+      {/* Dropdown Menu Panel */}
       {isOpen && (
-        <div className="absolute inset-x-0 top-full mt-2 bg-white/95 backdrop-blur-2xl rounded-2xl border border-white/90 shadow-[0_15px_40px_rgba(0,0,0,0.12),_inset_0_1px_1px_rgba(255,255,255,0.95)] p-3 space-y-4 max-h-[70vh] overflow-y-auto animate-in fade-in-50 zoom-in-95 duration-150">
+        <div className="liquid-glass-shell absolute inset-x-0 top-full mt-2 rounded-2xl p-3 space-y-4 max-h-[70vh] overflow-y-auto animate-glass-fade-up">
           {policyCategories.map((category) => (
             <div key={category.title} className="space-y-1">
               <h4 className="px-3 text-[11px] font-bold uppercase tracking-wider text-[#373435]/70">
@@ -98,8 +98,8 @@ export function PolicyMobileDropdown() {
                       onClick={() => setIsOpen(false)}
                       className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-150 ${
                         isActive
-                          ? "bg-[#009966]/10 text-[#009966] font-bold border border-[#009966]/25 shadow-2xs"
-                          : "text-slate-700 hover:text-slate-900 hover:bg-slate-100/70"
+                          ? "bg-[#009966]/12 text-[#007A52] font-bold border border-[#009966]/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
+                          : "text-slate-700 hover:text-slate-900 hover:bg-white/70 border border-transparent"
                       }`}
                     >
                       <div className="flex items-center gap-2.5 truncate">

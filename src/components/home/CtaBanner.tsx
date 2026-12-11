@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 
 interface CtaBannerProps {
@@ -10,14 +9,23 @@ interface CtaBannerProps {
 
 export function CtaBanner({ onBookDemo }: CtaBannerProps) {
   return (
-    <section className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Expansive Rounded Card matching Reference Video Frame 018s */}
-      <div className="relative overflow-hidden rounded-[36px] sm:rounded-[52px] bg-[#373435] text-white p-8 sm:p-16 lg:p-20 text-center space-y-6 shadow-[0_30px_70px_-20px_rgba(55,52,53,0.45)] border border-slate-700/80">
-        {/* Luminous Glow Accents */}
-        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 rounded-full bg-[#009966]/25 blur-[120px] pointer-events-none" />
-        <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-80 h-80 rounded-full bg-[#ED3237]/15 blur-[130px] pointer-events-none" />
+    <section className="py-12 sm:py-20 mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Expansive Dark Apple Liquid Glass Banner */}
+      <div data-aos="zoom-in" className="liquid-glass-dark relative overflow-hidden rounded-[36px] sm:rounded-[52px] text-white p-8 sm:p-16 lg:p-20 text-center space-y-6">
+        {/* Top Specular Reflection */}
+        <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
 
-        {/* Decorative Constellations on left and right matching Video */}
+        {/* Luminous Glow Accents */}
+        <div
+          className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(0,153,102,0.28) 0%, transparent 70%)" }}
+        />
+        <div
+          className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(237,50,55,0.16) 0%, transparent 70%)" }}
+        />
+
+        {/* Decorative Constellations */}
         <div className="absolute top-10 left-10 text-[#00A870]/40 hidden md:block">
           <svg width="80" height="80" viewBox="0 0 100 100" fill="none" stroke="currentColor">
             <path d="M10 80 Q 40 20 90 30" strokeWidth="2" strokeDasharray="4 4" />
@@ -30,10 +38,10 @@ export function CtaBanner({ onBookDemo }: CtaBannerProps) {
         </div>
 
         {/* Content */}
-        <div className="relative z-10 max-w-3xl mx-auto space-y-4">
+        <div className="relative z-10 max-w-3xl mx-auto space-y-5">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
             Elevate Your Diagnostic Precision &amp;{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-[#00A870]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-[#00A870] to-emerald-400">
               Imaging Workflow
             </span>
           </h2>
@@ -64,10 +72,13 @@ export function CtaBanner({ onBookDemo }: CtaBannerProps) {
             <button
               type="button"
               onClick={onBookDemo}
-              className="relative group overflow-hidden inline-flex items-center gap-2 px-8 sm:px-10 py-4 rounded-full text-xs sm:text-sm font-bold text-[#373435] bg-amber-400 hover:bg-amber-300 shadow-[0_12px_24px_-6px_rgba(251,191,36,0.45)] transition-all active:scale-95 cursor-pointer"
+              className="relative group overflow-hidden inline-flex items-center gap-2 px-8 sm:px-10 py-4 rounded-full text-xs sm:text-sm font-bold text-[#373435] bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 border border-amber-200/70 shadow-[0_14px_30px_-6px_rgba(251,191,36,0.45),_inset_0_1.5px_1.5px_rgba(255,255,255,0.65)] transition-all active:scale-95 cursor-pointer"
             >
-              <span>Launch Interactive Platform Demo</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent rounded-t-full" />
+              <span className="relative z-10 flex items-center gap-2">
+                <span>Launch Interactive Platform Demo</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
             </button>
           </div>
         </div>

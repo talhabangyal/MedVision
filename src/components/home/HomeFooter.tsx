@@ -1,18 +1,15 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { useCurrentYear } from "@/hooks/useCurrentYear";
 
 export function HomeFooter() {
-  const [year, setYear] = useState<number | string>("");
+  const year = useCurrentYear();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,8 +20,21 @@ export function HomeFooter() {
   };
 
   return (
-    <footer className="relative bg-[#252324] text-white pt-16 sm:pt-24 pb-12 overflow-hidden rounded-t-[40px] sm:rounded-t-[64px] border-t border-slate-700/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+    <footer className="relative liquid-glass-dark text-white pt-16 sm:pt-24 pb-12 overflow-hidden rounded-t-[40px] sm:rounded-t-[64px]">
+      {/* Top Specular Edge Reflection */}
+      <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+
+      {/* Luminous Ambient Refraction Orbs */}
+      <div
+        className="pointer-events-none absolute -top-28 left-1/4 w-[420px] h-[420px] rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(0,153,102,0.22) 0%, transparent 70%)" }}
+      />
+      <div
+        className="pointer-events-none absolute bottom-4 right-1/5 w-[380px] h-[380px] rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(237,50,55,0.13) 0%, transparent 70%)" }}
+      />
+
+      <div data-aos="fade-up" className="mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16">
           {/* Brand & Mission */}
           <div className="md:col-span-5 space-y-4">
@@ -48,25 +58,25 @@ export function HomeFooter() {
           {/* Company Links */}
           <div className="md:col-span-2 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Company</h4>
-            <ul className="space-y-2 text-xs font-semibold text-slate-300">
+            <ul className="space-y-2.5 text-xs font-semibold text-slate-300">
               <li>
-                <Link href="/" className="hover:text-[#009966] transition-colors">
+                <Link href="/" className="hover:text-[#00A870] transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#009966] transition-colors">
+                <Link href="/blogs" className="hover:text-[#00A870] transition-colors">
+                  News & Blogs
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-[#00A870] transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="#pricing" className="hover:text-[#009966] transition-colors">
-                  Pricing Plans
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies" className="hover:text-[#009966] transition-colors">
-                  Legal Policies
+                <Link href="/contact" className="hover:text-[#00A870] transition-colors">
+                  Contact Us
                 </Link>
               </li>
             </ul>
@@ -75,31 +85,36 @@ export function HomeFooter() {
           {/* Quick Links */}
           <div className="md:col-span-2 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Quick Links</h4>
-            <ul className="space-y-2 text-xs font-semibold text-slate-300">
+            <ul className="space-y-2.5 text-xs font-semibold text-slate-300">
               <li>
-                <Link href="#solutions" className="hover:text-[#009966] transition-colors">
+                <Link href="/#solutions" className="hover:text-[#00A870] transition-colors">
                   Diagnostic Solutions
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-[#009966] transition-colors">
-                  FAQ
+                <Link href="/#research" className="hover:text-[#00A870] transition-colors">
+                  Research
                 </Link>
               </li>
               <li>
-                <Link href="#reviews" className="hover:text-[#009966] transition-colors">
+                <Link href="/#reviews" className="hover:text-[#00A870] transition-colors">
                   Clinical Reviews
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#009966] transition-colors">
-                  Contact Us
+                <Link href="/policies" className="hover:text-[#00A870] transition-colors">
+                  Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-[#00A870] transition-colors">
+                  FAQ
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Newsletter Subscribe matching Video Frame 024s */}
+          {/* Newsletter Subscribe */}
           <div className="md:col-span-3 space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
               Subscribe to our clinical updates
@@ -112,27 +127,29 @@ export function HomeFooter() {
                   placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-slate-800/80 text-white text-xs rounded-full py-3 pl-4 pr-24 border border-slate-700 focus:border-[#009966] outline-none"
+                  className="w-full bg-white/[0.08] hover:bg-white/[0.12] focus:bg-white/[0.14] text-white placeholder:text-slate-400 text-xs rounded-full py-3 pl-4 pr-24 border border-white/15 focus:border-[#00A870]/70 focus:ring-4 focus:ring-[#009966]/20 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)] outline-none transition-all"
                 />
                 <button
                   type="submit"
-                  className="absolute right-1 top-1 bottom-1 px-3.5 rounded-full bg-[#009966] hover:bg-[#007A52] text-white text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                  className="liquid-btn-emerald absolute right-1 top-1 bottom-1 px-3.5 rounded-full text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                 >
-                  <span>Submit</span>
-                  <ArrowUpRight className="w-3 h-3" />
+                  <span className="relative z-10 flex items-center gap-1">
+                    <span>Submit</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </span>
                 </button>
               </div>
               {subscribed && (
-                <p className="text-[11px] text-[#00A870]">Thank you for subscribing!</p>
+                <p className="text-[11px] text-[#00A870] font-medium">Thank you for subscribing!</p>
               )}
             </form>
 
             <div className="pt-2">
-              <p className="text-xs text-slate-400 mb-2">Follow our research:</p>
-              <div className="flex items-center gap-2">
+              <p className="text-xs text-slate-400 mb-2.5">Follow our research:</p>
+              <div className="flex items-center gap-2.5">
                 <a
                   href="#"
-                  className="w-8 h-8 rounded-full bg-slate-800 hover:bg-[#009966] flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+                  className="w-9 h-9 rounded-full bg-white/[0.08] border border-white/15 backdrop-blur-md hover:bg-[#009966] hover:border-[#00A870] hover:shadow-[0_0_20px_rgba(0,153,102,0.45)] flex items-center justify-center text-slate-300 hover:text-white transition-all active:scale-95"
                   aria-label="X / Twitter"
                 >
                   <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -141,7 +158,7 @@ export function HomeFooter() {
                 </a>
                 <a
                   href="#"
-                  className="w-8 h-8 rounded-full bg-slate-800 hover:bg-[#009966] flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+                  className="w-9 h-9 rounded-full bg-white/[0.08] border border-white/15 backdrop-blur-md hover:bg-[#009966] hover:border-[#00A870] hover:shadow-[0_0_20px_rgba(0,153,102,0.45)] flex items-center justify-center text-slate-300 hover:text-white transition-all active:scale-95"
                   aria-label="LinkedIn"
                 >
                   <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -150,7 +167,7 @@ export function HomeFooter() {
                 </a>
                 <a
                   href="#"
-                  className="w-8 h-8 rounded-full bg-slate-800 hover:bg-[#009966] flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+                  className="w-9 h-9 rounded-full bg-white/[0.08] border border-white/15 backdrop-blur-md hover:bg-[#009966] hover:border-[#00A870] hover:shadow-[0_0_20px_rgba(0,153,102,0.45)] flex items-center justify-center text-slate-300 hover:text-white transition-all active:scale-95"
                   aria-label="GitHub"
                 >
                   <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -163,24 +180,24 @@ export function HomeFooter() {
         </div>
 
         {/* Divider & Copyright */}
-        <div className="pt-8 border-t border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <span suppressHydrationWarning>&copy; {year} copyright Medvision.ai</span>
           <div className="flex items-center gap-4">
-            <Link href="/policies/terms" className="hover:text-[#009966] transition-colors">
+            <Link href="/policies/terms" className="hover:text-[#00A870] transition-colors">
               Terms &amp; Conditions
             </Link>
-            <Link href="/policies/privacy" className="hover:text-[#009966] transition-colors">
+            <Link href="/policies/privacy" className="hover:text-[#00A870] transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/policies/hipaa" className="hover:text-[#009966] transition-colors">
+            <Link href="/policies/hipaa" className="hover:text-[#00A870] transition-colors">
               HIPAA Standards
             </Link>
           </div>
         </div>
 
-        {/* Giant Watermark Typography matching Reference Video Frame 024s / 028s */}
+        {/* Giant Watermark Typography */}
         <div className="pt-8 select-none pointer-events-none text-center overflow-hidden">
-          <span className="text-[14vw] font-black leading-none tracking-tighter text-white/[0.04] uppercase block">
+          <span className="text-[14vw] font-black leading-none tracking-tighter text-white/[0.045] uppercase block">
             MEDVISION
           </span>
         </div>

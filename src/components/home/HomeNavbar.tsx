@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 export interface NavLinkItem {
@@ -20,12 +21,11 @@ export const secondaryNavLinks: NavLinkItem[] = [
 
 export const defaultHomeNavLinks: NavLinkItem[] = [
   { title: "Home", href: "/" },
-  { title: "About Us", href: "/about" },
   { title: "Solutions", href: "/#solutions" },
   { title: "Reviews", href: "/#reviews" },
   { title: "Pricing", href: "/#pricing" },
-  { title: "Policies", href: "/policies" },
-  { title: "FAQ", href: "/faq" },
+  { title: "Research", href: "/#research" },
+  { title: "About Us", href: "/about" },
   { title: "Contact", href: "/contact" },
 ];
 
@@ -34,15 +34,56 @@ interface HomeNavbarProps {
 }
 
 export function HomeNavbar({ links }: HomeNavbarProps = {}) {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const scrolledRef = useRef(false);
+  const tickingRef = useRef(false);
   const navLinks = links || defaultHomeNavLinks;
 
+  useEffect(() => {
+    const updateScroll = () => {
+      const nextScrolled = window.scrollY > 16;
+      if (nextScrolled !== scrolledRef.current) {
+        scrolledRef.current = nextScrolled;
+        setScrolled(nextScrolled);
+      }
+      tickingRef.current = false;
+    };
+
+    const handleScroll = () => {
+      if (!tickingRef.current) {
+        tickingRef.current = true;
+        window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const isLinkActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href.startsWith("/#")) return false;
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
-    <nav className="fixed top-4 sm:top-6 inset-x-0 z-50 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Floating Liquid Glass Pill Navbar */}
-      <div className="backdrop-blur-[35px] bg-white/80 border border-white/90 shadow-[0_10px_35px_-5px_rgba(0,40,25,0.06),_inset_0_1px_2px_rgba(255,255,255,0.95)] rounded-full px-5 sm:px-6 py-2.5 flex items-center justify-between transition-all">
+    <nav className="fixed top-4 sm:top-5 inset-x-0 z-50 mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Floating Apple Liquid Glass Pill Navbar */}
+      <div
+        className={`liquid-glass-pill relative rounded-full px-5 sm:px-6 flex items-center justify-between transition-[padding,box-shadow] duration-200 ${
+          scrolled
+            ? "py-2 shadow-[0_16px_38px_-12px_rgba(0,40,25,0.13),_inset_0_1.5px_2px_rgba(255,255,255,1)]"
+            : "py-2.5"
+        }`}
+      >
+        {/* Top Hairline Specular Reflection */}
+        <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
+
         {/* Transparent Floating Logo (Never wrapped in background box) */}
-        <Link href="/" className="inline-flex items-center transition-opacity hover:opacity-90">
+        <Link href="/" className="inline-flex items-center transition-opacity hover:opacity-90 shrink-0">
           <Image
             src="/logo/logo.svg"
             alt="MedVision AI Logo"
@@ -53,38 +94,45 @@ export function HomeNavbar({ links }: HomeNavbarProps = {}) {
           />
         </Link>
 
-        {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
-          {navLinks.map((item) => (
-            <Link
-              key={item.title}
-              href={item.href}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#009966] hover:bg-slate-100/60 transition-all duration-150"
-            >
-              {item.title}
-            </Link>
-          ))}
+        {/* Desktop Navigation Links */}
+        <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+          {navLinks.map((item) => {
+            const active = isLinkActive(item.href);
+            return (
+              <Link
+                key={item.title}
+                href={item.href}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150 ${
+                  active
+                    ? "bg-[#009966]/12 text-[#007A52] border border-[#009966]/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
+                    : "text-slate-600 hover:text-[#009966] hover:bg-white/65 border border-transparent"
+                }`}
+              >
+                {item.title}
+              </Link>
+            );
+          })}
         </div>
 
         {/* Right CTA Button & Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <Link
             href="/auth/login"
-            className="relative group overflow-hidden inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#00A870] via-[#009966] to-[#007A52] hover:from-[#00B87A] hover:to-[#008559] shadow-[0_6px_20px_-3px_rgba(0,153,102,0.45),_inset_0_1px_1px_rgba(255,255,255,0.4)] active:scale-95 transition-all cursor-pointer"
+            className="liquid-btn-emerald group inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs font-bold cursor-pointer"
           >
             <span className="relative z-10 flex items-center gap-1">
               <span>Launch Platform</span>
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
-            <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent rounded-t-full pointer-events-none" />
           </Link>
 
           {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden h-9 w-9 flex items-center justify-center rounded-full bg-slate-100/70 hover:bg-slate-200/80 text-slate-700 transition-colors"
+            className="lg:hidden liquid-btn-glass h-9 w-9 flex items-center justify-center rounded-full text-slate-700 cursor-pointer"
             aria-label="Toggle navigation"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-4 h-4 text-[#009966]" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -93,18 +141,25 @@ export function HomeNavbar({ links }: HomeNavbarProps = {}) {
 
       {/* Mobile Drawer Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden mt-2 p-4 rounded-3xl bg-white/95 backdrop-blur-2xl border border-white/90 shadow-xl space-y-1 animate-in fade-in-50 duration-150">
+        <div className="lg:hidden mt-2.5 p-4 rounded-3xl liquid-glass-shell space-y-2 animate-glass-fade-up">
           <div className="grid grid-cols-2 gap-1.5">
-            {navLinks.map((item) => (
-              <Link
-                key={item.title}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:text-[#009966] hover:bg-slate-100/80 transition-colors"
-              >
-                {item.title}
-              </Link>
-            ))}
+            {navLinks.map((item) => {
+              const active = isLinkActive(item.href);
+              return (
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-colors ${
+                    active
+                      ? "bg-[#009966]/12 text-[#007A52] border border-[#009966]/25"
+                      : "text-slate-700 hover:text-[#009966] hover:bg-white/70 border border-transparent"
+                  }`}
+                >
+                  {item.title}
+                </Link>
+              );
+            })}
           </div>
         </div>
       )}
