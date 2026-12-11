@@ -3,29 +3,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Calendar, Tag } from "lucide-react";
-const articles = [
-    {
-        title: "Sub-Second Multi-Planar CT Reformatting via WebGL Shaders",
-        excerpt: "Benchmarking GPU-accelerated volumetric rendering across dense 1,000+ slice thoracic CT series in modern clinical browsers.",
-        category: "Diagnostic Radiology",
-        date: "November 2026",
-        imageUrl: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=600&h=400",
-    },
-    {
-        title: "Deep Neural Volumetric Segmentation in Glioblastoma Trials",
-        excerpt: "Analyzing automated tumor kinetic metrics and inter-observer concordance rates in multi-center neuro-oncology cohorts.",
-        category: "Clinical Oncology",
-        date: "November 2026",
-        imageUrl: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&q=80&w=600&h=400",
-    },
-    {
-        title: "HIPAA Safe Harbor De-identification for Cloud PACS Archives",
-        excerpt: "Automated sanitization of 18 direct Protected Health Information tags across DICOM metadata arrays and pixel headers.",
-        category: "Health Informatics",
-        date: "November 2026",
-        imageUrl: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=600&h=400",
-    },
-];
+import { publicationsData } from "@/components/publications";
 export function ResearchGrid() {
     return (<section id="research" className="py-16 sm:py-24 mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header */}
@@ -36,9 +14,18 @@ export function ResearchGrid() {
           <span>✳</span>
         </div>
 
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#373435]">
-          Diagnostic Research &amp;{" "}
-          <span className="text-[#009966]">Clinical Insights</span>
+        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#373435] inline-flex items-center justify-center gap-3 flex-wrap">
+          <span>
+            Diagnostic Research &amp;{" "}
+            <span className="text-[#009966]">Clinical Insights</span>
+          </span>
+          <Link
+            href="/publications"
+            aria-label="View all publications"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#009966]/10 border border-[#009966]/25 text-[#009966] hover:bg-[#009966] hover:text-white transition-all shadow-sm"
+          >
+            <ArrowUpRight className="w-5 h-5" />
+          </Link>
         </h2>
 
         {/* Decorative Squiggle */}
@@ -51,7 +38,7 @@ export function ResearchGrid() {
 
       {/* Grid of 3 Apple Liquid Glass Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-        {articles.map((item, idx) => (<article key={idx} data-aos="fade-up" data-aos-delay={idx * 100} className="liquid-glass-card group rounded-[32px] overflow-hidden flex flex-col justify-between hover:-translate-y-1.5">
+        {publicationsData.map((item, idx) => (<article key={item.slug} data-aos="fade-up" data-aos-delay={idx * 100} className="liquid-glass-card group rounded-[32px] overflow-hidden flex flex-col justify-between hover:-translate-y-1.5">
             <div>
               {/* Image Frame */}
               <div className="p-2.5 pb-0">
@@ -84,7 +71,7 @@ export function ResearchGrid() {
             </div>
 
             <div className="p-6 pt-0">
-              <Link href="/auth/signup" className="liquid-glass-dark group/btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold text-white hover:brightness-110 transition-all active:scale-95">
+              <Link href={`/publications/${item.slug}`} className="liquid-glass-dark group/btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold text-white hover:brightness-110 transition-all active:scale-95">
                 <span>Read Study</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#00A870] transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"/>
               </Link>

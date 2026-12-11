@@ -74,8 +74,8 @@ export function HomeFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#research" className="hover:text-[#00A870] transition-colors">
-                  Research
+                <Link href="/publications" className="hover:text-[#00A870] transition-colors">
+                  Publications
                 </Link>
               </li>
               <li>

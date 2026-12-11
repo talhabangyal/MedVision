@@ -10,6 +10,7 @@ export function PolicyHeader() {
     const mainNavLinks = [
         { title: "Home", href: "/", icon: Home },
         { title: "About Us", href: "/pages/about", icon: Info },
+        { title: "Publications", href: "/publications", icon: Info },
         { title: "Contact", href: "/pages/contact", icon: Mail },
         { title: "FAQ", href: "/pages/faq", icon: HelpCircle },
     ];

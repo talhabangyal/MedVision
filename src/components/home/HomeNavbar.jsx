@@ -7,6 +7,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 export const secondaryNavLinks = [
     { title: "Home", href: "/" },
     { title: "About", href: "/pages/about" },
+    { title: "Publications", href: "/publications" },
     { title: "Policies", href: "/policies" },
     { title: "FAQ", href: "/pages/faq" },
     { title: "Contact", href: "/pages/contact" },
