@@ -38,10 +38,10 @@ export function DashboardShell({ role = "patient", children }) {
   const user = shellUsers[role] || shellUsers.patient;
 
   return (
-    <div className="relative min-h-screen w-full bg-[#F2F6F4] font-sans antialiased text-[#373435] selection:bg-[#009966]/20 selection:text-[#009966]">
-      <LiquidMeshBackdrop />
+    <div className="relative min-h-screen w-full bg-[#F1F5F3] font-sans text-[#373435] selection:bg-[#009966]/20 selection:text-[#007A52]">
+      <LiquidMeshBackdrop variant="dashboard" />
 
-      <div className="relative z-10 flex min-h-screen w-full">
+      <div className="relative z-10 mx-auto p-3 sm:p-5 flex gap-5 items-start">
         <DashboardSidebar
           role={role}
           items={[{ id: "dashboard", label: "Dashboard", icon: LayoutGrid }]}
@@ -51,7 +51,7 @@ export function DashboardShell({ role = "patient", children }) {
           onCloseMobile={() => setMobileSidebarOpen(false)}
         />
 
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className="flex-1 min-w-0 space-y-5">
           <DashboardTopbar
             role={role}
             user={user}
@@ -62,7 +62,7 @@ export function DashboardShell({ role = "patient", children }) {
             onOpenMobileMenu={() => setMobileSidebarOpen(true)}
           />
 
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
+          <main className="space-y-6">
             {children}
           </main>
         </div>
