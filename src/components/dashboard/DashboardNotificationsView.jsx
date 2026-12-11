@@ -91,15 +91,7 @@ export function DashboardNotificationsView({ role = "patient" }) {
 
   return (
     <DashboardShell role={role}>
-      <div className="max-w-4xl space-y-6">
-        <Link
-          href={`/${role}/dashboard`}
-          className="inline-flex items-center gap-2 text-xs font-bold text-[#009966] hover:text-[#007A52] transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to {role.charAt(0).toUpperCase() + role.slice(1)} Dashboard</span>
-        </Link>
-
+      <div className="max-w-6xl mx-auto space-y-6">
         <div className="liquid-glass-shell rounded-[32px] sm:rounded-[40px] p-6 sm:p-10 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 pb-5">
             <div className="flex items-center gap-3">
