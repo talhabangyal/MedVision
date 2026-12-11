@@ -5,3 +5,6 @@ export * from "./DashboardStatCards";
 export * from "./DashboardItemCard";
 export * from "./DashboardModals";
 export * from "./ClinicalDashboardView";
+export { DashboardProfileView } from "./DashboardProfileView";
+export { DashboardNotificationsView } from "./DashboardNotificationsView";
+export { DashboardSettingsView } from "./DashboardSettingsView";
