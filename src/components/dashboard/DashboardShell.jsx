@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { LayoutGrid } from "lucide-react";
 import { LiquidMeshBackdrop } from "@/components/ui";
 import { DashboardSidebar } from "./DashboardSidebar";
@@ -31,6 +32,7 @@ const shellUsers = {
 };
 
 export function DashboardShell({ role = "patient", children }) {
+  const router = useRouter();
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const user = shellUsers[role] || shellUsers.patient;
@@ -44,7 +46,7 @@ export function DashboardShell({ role = "patient", children }) {
           role={role}
           items={[{ id: "dashboard", label: "Dashboard", icon: LayoutGrid }]}
           activeId=""
-          onSelect={() => {}}
+          onSelect={() => router.push(`/${role}/dashboard`)}
           mobileOpen={mobileSidebarOpen}
           onCloseMobile={() => setMobileSidebarOpen(false)}
         />
