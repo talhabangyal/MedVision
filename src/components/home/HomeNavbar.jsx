@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React, { Suspense, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -19,7 +19,7 @@ export const defaultHomeNavLinks = [
     { title: "Pricing", href: "/#pricing" },
     { title: "Research", href: "/#research" },
 ];
-export function HomeNavbar({ links } = {}) {
+function HomeNavbarInner({ links } = {}) {
     const pathname = usePathname();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -155,4 +155,12 @@ export function HomeNavbar({ links } = {}) {
           </div>
         </div>)}
     </nav>);
+}
+
+export function HomeNavbar({ links } = {}) {
+    return (
+        <Suspense fallback={<div className="h-16" />}>
+            <HomeNavbarInner links={links} />
+        </Suspense>
+    );
 }
