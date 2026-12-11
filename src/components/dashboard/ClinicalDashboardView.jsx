@@ -53,7 +53,7 @@ export function ClinicalDashboardView(props) {
       {/* Outer Shell Matching Reference Image Proportions */}
       <div className="relative z-10 mx-auto p-3 sm:p-5 flex gap-5 items-start">
         {/* Left Floating Sidebar */}
-        <DashboardSidebar items={props.sidebarItems} activeId={activeSidebarId} onSelect={setActiveSidebarId} mobileOpen={mobileSidebarOpen} onCloseMobile={() => setMobileSidebarOpen(false)}/>
+        <DashboardSidebar role={props.role} items={props.sidebarItems} activeId={activeSidebarId} onSelect={setActiveSidebarId} mobileOpen={mobileSidebarOpen} onCloseMobile={() => setMobileSidebarOpen(false)}/>
 
         {/* Right Main Content Column */}
         <div className="flex-1 min-w-0 space-y-5">

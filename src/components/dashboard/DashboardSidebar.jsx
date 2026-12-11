@@ -2,12 +2,14 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Settings, Link2, LifeBuoy, LogOut, X, } from "lucide-react";
-export function DashboardSidebar({ items, activeId, onSelect, mobileOpen, onCloseMobile, }) {
+import { Settings, LifeBuoy, LogOut, X, } from "lucide-react";
+export function DashboardSidebar({ role, items, activeId, onSelect, mobileOpen, onCloseMobile, }) {
+    const rolePath = role || "patient";
     const bottomLinks = [
-        { id: "settings", label: "Settings", icon: Settings, href: "#" },
-        { id: "policies", label: "Policies & HIPAA", icon: Link2, href: "/policies" },
-        { id: "support", label: "Support", icon: LifeBuoy, href: "/pages/contact" },
+        { id: "settings", label: "Settings", icon: Settings, href: `/${rolePath}/settings` },
+        ...(rolePath !== "admin"
+            ? [{ id: "support", label: "Support", icon: LifeBuoy, href: `/${rolePath}/support` }]
+            : []),
         { id: "logout", label: "Log out", icon: LogOut, href: "/auth/login" },
     ];
     const renderSidebarContent = () => (<div className="flex flex-col justify-between h-full py-6 px-4 select-none">
