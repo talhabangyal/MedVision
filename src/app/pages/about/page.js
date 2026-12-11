@@ -102,8 +102,9 @@ export default function AboutPage() {
               Our Mission &amp; Vision
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              We envision a world where medical imaging is no longer a source of helpless confusion or
-              anxiety, but an empowering window into personal health.
+              We explain your X-rays in plain, understandable language using AI—and whenever you want
+              to consult a specialist, you can easily book an appointment with certified doctors
+              directly through MedVision.
             </p>
           </div>
 

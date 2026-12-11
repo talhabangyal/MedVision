@@ -28,6 +28,12 @@ const faqDataset = [
     },
     {
         category: "explainer",
+        q: "How does MedVision AI explain my X-rays, and how can I consult a doctor?",
+        a: "MedVision AI translates your X-ray findings into clear, plain-language explanations so you can understand your scan without confusing medical jargon. If you would like a professional medical opinion or follow-up, you can easily book an appointment with our certified doctors directly from the platform.",
+        highlight: "Instant AI X-ray explanations with easy 1-click doctor appointment booking.",
+    },
+    {
+        category: "explainer",
         q: "Does MedVision AI make autonomous clinical diagnostic decisions?",
         a: "No. MedVision AI is classified as a Clinical Decision Support (CDS) Software as a Medical Device (SaMD). The AI provides quantitative metrics, volumetric contours, and plain-language report explanations to empower patients and assist physicians. All automated findings require review and validation by a licensed, board-certified medical officer.",
         highlight: "Strict Class II Decision Support architecture requiring physician oversight.",

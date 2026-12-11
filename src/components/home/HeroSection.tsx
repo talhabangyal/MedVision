@@ -58,9 +58,9 @@ export function HeroSection() {
 
             {/* Subtitle */}
             <p className="relative z-10 text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mb-8 font-normal">
-              High-velocity cloud DICOM analysis built for clinical radiology reading rooms.
-              Execute 3D volumetric organ segmentation, automated tumor kinetics, and multi-planar
-              reconstruction in sub-second inference.
+              We explain your X-rays in clear, plain language using AI—helping you understand
+              every finding in seconds. Want a specialist&apos;s opinion? Easily book an appointment
+              to consult certified doctors directly on the platform.
             </p>
 
             {/* Primary & Secondary Action Buttons */}
