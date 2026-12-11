@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import { Mail, MapPin, Phone, Building2, ShieldAlert, Sparkles, Send, Clock, CheckCircle2, Stethoscope, Globe, Lock, } from "lucide-react";
+import { Mail, MapPin, Phone, Building2, User, BookOpen, Clock, CheckCircle2, Stethoscope, Globe, Lock, Sparkles, } from "lucide-react";
 import dynamic from "next/dynamic";
 import { HomeNavbar, secondaryNavLinks } from "@/components/home/HomeNavbar";
 import { HomeFooter } from "@/components/home/HomeFooter";
@@ -11,15 +11,17 @@ export function ContactPageContent() {
     const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
     const [formSubmitted, setFormSubmitted] = useState(false);
     const [formData, setFormData] = useState({
-        name: "",
+        firstName: "",
+        lastName: "",
         email: "",
-        inquiryType: "pacs",
-        organization: "",
+        phone: "",
+        company: "",
+        subject: "",
         message: "",
     });
     const handleSubmit = (e) => {
         e.preventDefault();
-        if (formData.name && formData.email && formData.message) {
+        if (formData.firstName && formData.email && formData.message) {
             setFormSubmitted(true);
         }
     };
@@ -87,179 +89,206 @@ export function ContactPageContent() {
           </div>
         </section>
 
-        {/* ================= SPLIT CONTACT FORM & CLINICAL DIRECTORY ================= */}
+        {/* ================= CONTACT INFORMATION & SEND US A MESSAGE ================= */}
         <section className="mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left Column: Interactive Liquid Glass Message Form */}
-            <div data-aos="fade-right" className="liquid-glass-shell relative lg:col-span-7 rounded-[36px] sm:rounded-[44px] p-8 sm:p-12 space-y-6 overflow-hidden">
-              <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
-
-              <div className="space-y-2 border-b border-slate-200/70 pb-5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#009966]">Direct Message</span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#373435]">
-                  Send a Secure Clinical Inquiry
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-600">
-                  Fill out the form below. Inquiries are routed directly to licensed medical officers or lead platform engineers.
-                </p>
-              </div>
-
-              {formSubmitted ? (<div className="liquid-glass-card p-8 rounded-3xl bg-emerald-50/75 border-emerald-200/80 text-center space-y-4 animate-glass-fade-up">
-                  <div className="w-14 h-14 rounded-full bg-[#009966] text-white flex items-center justify-center mx-auto shadow-[0_8px_20px_rgba(0,153,102,0.35)]">
-                    <CheckCircle2 className="w-7 h-7"/>
-                  </div>
-                  <h3 className="text-xl font-extrabold text-[#373435]">
-                    Message Transmitted Securely
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                    Thank you, <strong className="text-[#373435]">{formData.name}</strong>. Your message regarding{" "}
-                    <strong className="text-[#009966] uppercase">{formData.inquiryType}</strong> has been logged in our HIPAA-compliant dispatch queue. A clinical specialist will reply to{" "}
-                    <strong className="text-[#373435]">{formData.email}</strong> within 2 hours.
+          <div className="liquid-glass-shell relative rounded-[36px] sm:rounded-[44px] p-8 sm:p-12 overflow-hidden">
+            <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              {/* Left Column: Contact Information + Map */}
+              <div data-aos="fade-right" className="lg:col-span-5 space-y-6">
+                <div className="space-y-2.5">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#373435]">
+                    Contact information
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    We help you find clarity, remove friction, and keep your clinical workflow moving forward—strategically and confidently.
                   </p>
-                  <button type="button" onClick={() => {
-                setFormSubmitted(false);
-                setFormData({
-                    name: "",
-                    email: "",
-                    inquiryType: "pacs",
-                    organization: "",
-                    message: "",
-                });
-            }} className="liquid-btn-glass px-5 py-2.5 rounded-full text-xs font-bold text-[#009966] cursor-pointer">
-                    Send Another Inquiry
-                  </button>
-                </div>) : (<form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
-                        <span>Your Full Name</span>
-                        <span className="text-[#ED3237]">*</span>
-                      </label>
-                      <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Dr. Alexander Wright" className="liquid-glass-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"/>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
-                        <span>Professional / Personal Email</span>
-                        <span className="text-[#ED3237]">*</span>
-                      </label>
-                      <input type="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="wright@healthsystem.org" className="liquid-glass-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"/>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-[#373435] px-1">Inquiry Category</label>
-                      <select value={formData.inquiryType} onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })} className="liquid-glass-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] cursor-pointer">
-                        <option value="pacs">Hospital PACS / VNA Integration</option>
-                        <option value="explainer">Report Explainer Clinical Trial</option>
-                        <option value="hipaa">HIPAA BAA &amp; Security Compliance</option>
-                        <option value="research">Academic &amp; Clinical Research</option>
-                        <option value="billing">Enterprise Licensing &amp; Billing</option>
-                        <option value="other">General Medical Query</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-[#373435] px-1">Hospital / Healthcare Facility</label>
-                      <input type="text" value={formData.organization} onChange={(e) => setFormData({ ...formData, organization: e.target.value })} placeholder="Massachusetts General / Private Clinic" className="liquid-glass-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"/>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-[#373435] flex items-center gap-1 px-1">
-                      <span>Message / Diagnostic Specifics</span>
-                      <span className="text-[#ED3237]">*</span>
-                    </label>
-                    <textarea required rows={4} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder="Please describe your imaging workflow, number of monthly studies, or specific questions regarding radiology report interpretation..." className="liquid-glass-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400 resize-none"/>
-                  </div>
-
-                  <div className="liquid-glass-card p-3.5 rounded-2xl text-[11px] text-slate-600 flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-[#009966] shrink-0"/>
-                    <span>
-                      Submissions are encrypted via TLS 1.3 under our strict HIPAA Safe Harbor de-identification protocol.
-                    </span>
-                  </div>
-
-                  <button type="submit" className="liquid-btn-emerald group w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer">
-                    <span className="relative z-10 flex items-center gap-2">
-                      <Send className="w-4 h-4"/>
-                      <span>Transmit Clinical Inquiry</span>
-                    </span>
-                  </button>
-                </form>)}
-            </div>
-
-            {/* Right Column: Department Directory & Booking Banner */}
-            <div className="lg:col-span-5 space-y-6">
-              {/* Directory Cards */}
-              <div className="space-y-4">
-                {/* 1. Partnerships */}
-                <div data-aos="fade-left" data-aos-delay="0" className="liquid-glass-card p-6 rounded-[28px] space-y-2 hover:-translate-y-0.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#009966]/12 border border-[#009966]/20 flex items-center justify-center text-[#009966]">
-                    <Building2 className="w-5 h-5"/>
-                  </div>
-                  <h3 className="text-base font-bold text-[#373435]">Institutional Partnerships</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Hospital enterprise contracts, custom PACS relay connectors, and multi-department licensing.
-                  </p>
-                  <p className="text-xs font-semibold text-[#009966] pt-1">partnerships@medvision.ai</p>
                 </div>
 
-                {/* 2. HIPAA Office */}
-                <div data-aos="fade-left" data-aos-delay="70" className="liquid-glass-card p-6 rounded-[28px] space-y-2 hover:-translate-y-0.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#ED3237]/12 border border-[#ED3237]/20 flex items-center justify-center text-[#ED3237]">
-                    <ShieldAlert className="w-5 h-5"/>
+                <div className="space-y-4 pt-1">
+                  <div className="flex items-center gap-3.5 text-sm text-[#373435] font-medium">
+                    <Phone className="w-4 h-4 text-[#009966] shrink-0"/>
+                    <span>+1 (555) 842-9200</span>
                   </div>
-                  <h3 className="text-base font-bold text-[#373435]">HIPAA &amp; Privacy Office</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Direct inquiries to our Data Protection Officer, BAA counter-signatures, and SOC2 audit reports.
-                  </p>
-                  <p className="text-xs font-semibold text-[#009966] pt-1">privacy@medvision.ai</p>
+                  <div className="flex items-center gap-3.5 text-sm text-[#373435] font-medium">
+                    <Mail className="w-4 h-4 text-[#009966] shrink-0"/>
+                    <span>clinical@medvision.ai</span>
+                  </div>
+                  <div className="flex items-center gap-3.5 text-sm text-[#373435] font-medium">
+                    <MapPin className="w-4 h-4 text-[#009966] shrink-0"/>
+                    <span>400 Brookline Ave, Boston, MA 02215</span>
+                  </div>
+                  <div className="flex items-center gap-3.5 text-sm text-[#373435] font-medium">
+                    <Clock className="w-4 h-4 text-[#009966] shrink-0"/>
+                    <span>Monday - Friday, 9:00 AM - 6:00 PM (EST)</span>
+                  </div>
                 </div>
 
-                {/* 3. Clinical Support */}
-                <div data-aos="fade-left" data-aos-delay="140" className="liquid-glass-card p-6 rounded-[28px] space-y-2 hover:-translate-y-0.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#009966]/12 border border-[#009966]/20 flex items-center justify-center text-[#009966]">
-                    <Phone className="w-5 h-5"/>
-                  </div>
-                  <h3 className="text-base font-bold text-[#373435]">24/7 Clinical Support Line</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Emergency radiologist workstation routing and urgent DICOM sync support.
-                  </p>
-                  <p className="text-xs font-semibold text-[#373435] pt-1">+1 (800) 555-MEDV (6338)</p>
-                </div>
-
-                {/* 4. Headquarters */}
-                <div data-aos="fade-left" data-aos-delay="210" className="liquid-glass-card p-6 rounded-[28px] space-y-2 hover:-translate-y-0.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#009966]/12 border border-[#009966]/20 flex items-center justify-center text-[#009966]">
-                    <MapPin className="w-5 h-5"/>
-                  </div>
-                  <h3 className="text-base font-bold text-[#373435]">Clinical Headquarters</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    MedVision AI Inc. • 400 Technology Square, Cambridge, MA 02139
-                  </p>
-                  <p className="text-[11px] text-slate-500 font-mono">Mon – Fri: 08:00 – 20:00 EST</p>
+                {/* Embedded Map */}
+                <div className="rounded-3xl overflow-hidden border border-white/80 shadow-sm h-56 sm:h-64 bg-slate-100">
+                  <iframe
+                    title="MedVision AI Clinical Headquarters Map"
+                    src="https://www.google.com/maps?q=400+Brookline+Ave,+Boston,+MA+02215&output=embed"
+                    className="w-full h-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
                 </div>
               </div>
 
-              {/* Direct Booking Card */}
-              <div data-aos="fade-up" className="liquid-glass-dark p-7 rounded-[32px] text-white space-y-4 relative overflow-hidden">
-                <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"/>
-                <div className="absolute top-0 right-0 w-44 h-44 bg-[#009966]/24 rounded-full blur-[60px] pointer-events-none"/>
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A870]">
-                  <Stethoscope className="w-4 h-4"/>
-                  <span>Prefer an Interactive Walkthrough?</span>
+              {/* Right Column: Send Us a Message Form */}
+              <div data-aos="fade-left" className="lg:col-span-7 space-y-6">
+                <div className="space-y-2">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#373435]">
+                    Send Us a Message
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600">
+                    Fill up the form and our team will get back to you within 24 hours.
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-white">
-                  Schedule a 1-on-1 Clinical Demonstration
-                </h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Book directly with our lead neuroradiologists or PACS integration specialists for a real-time study demonstration.
-                </p>
-                <button type="button" onClick={() => setIsDemoModalOpen(true)} className="liquid-btn-emerald w-full py-3 rounded-full text-xs font-bold cursor-pointer">
-                  <span className="relative z-10">Book Clinical Demo</span>
-                </button>
+
+                {formSubmitted ? (
+                  <div className="liquid-glass-card p-8 rounded-3xl bg-emerald-50/75 border-emerald-200/80 text-center space-y-4 animate-glass-fade-up">
+                    <div className="w-14 h-14 rounded-full bg-[#009966] text-white flex items-center justify-center mx-auto shadow-[0_8px_20px_rgba(0,153,102,0.35)]">
+                      <CheckCircle2 className="w-7 h-7"/>
+                    </div>
+                    <h3 className="text-xl font-extrabold text-[#373435]">
+                      Message Transmitted Securely
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                      Thank you, <strong className="text-[#373435]">{formData.firstName} {formData.lastName}</strong>. Our clinical team will reply to{" "}
+                      <strong className="text-[#373435]">{formData.email}</strong> within 24 hours.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFormSubmitted(false);
+                        setFormData({
+                          firstName: "",
+                          lastName: "",
+                          email: "",
+                          phone: "",
+                          company: "",
+                          subject: "",
+                          message: "",
+                        });
+                      }}
+                      className="liquid-btn-glass px-5 py-2.5 rounded-full text-xs font-bold text-[#009966] cursor-pointer"
+                    >
+                      Send Another Message
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-[#373435] px-1">First name</label>
+                        <div className="relative">
+                          <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                          <input
+                            type="text"
+                            required
+                            value={formData.firstName}
+                            onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                            placeholder="Enter first name"
+                            className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                          />
+                        </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-[#373435] px-1">Last name</label>
+                        <div className="relative">
+                          <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                          <input
+                            type="text"
+                            value={formData.lastName}
+                            onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                            placeholder="Enter last name"
+                            className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-[#373435] px-1">Email</label>
+                        <div className="relative">
+                          <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                          <input
+                            type="email"
+                            required
+                            value={formData.email}
+                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                            placeholder="Enter email"
+                            className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                          />
+                        </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-[#373435] px-1">Phone</label>
+                        <div className="relative">
+                          <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                          <input
+                            type="tel"
+                            value={formData.phone}
+                            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                            placeholder="Enter phone"
+                            className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-[#373435] px-1">Company Name</label>
+                        <div className="relative">
+                          <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                          <input
+                            type="text"
+                            value={formData.company}
+                            onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                            placeholder="Enter company name"
+                            className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                          />
+                        </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-[#373435] px-1">Subject</label>
+                        <div className="relative">
+                          <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
+                          <input
+                            type="text"
+                            value={formData.subject}
+                            onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                            placeholder="Enter Subject"
+                            className="liquid-glass-input w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#373435] px-1">Message</label>
+                      <textarea
+                        rows={4}
+                        required
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        placeholder="Type here . . ."
+                        className="liquid-glass-input w-full px-4 py-3 rounded-2xl text-xs sm:text-sm text-[#373435] placeholder:text-slate-400 resize-none"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="liquid-btn-emerald px-7 py-3.5 rounded-2xl text-xs sm:text-sm font-bold cursor-pointer"
+                    >
+                      <span className="relative z-10">Send Message</span>
+                    </button>
+                  </form>
+                )}
               </div>
             </div>
           </div>
