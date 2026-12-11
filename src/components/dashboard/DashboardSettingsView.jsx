@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Settings, Shield, Bell } from "lucide-react";
-import { LiquidMeshBackdrop } from "@/components/ui";
+import { DashboardShell } from "./DashboardShell";
 
 export function DashboardSettingsView({ role = "patient" }) {
   const [emailAlerts, setEmailAlerts] = useState(true);
@@ -18,10 +18,8 @@ export function DashboardSettingsView({ role = "patient" }) {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-[#F2F6F4] font-sans antialiased text-[#373435] p-4 sm:p-8">
-      <LiquidMeshBackdrop />
-
-      <div className="relative z-10 max-w-4xl mx-auto space-y-6">
+    <DashboardShell role={role}>
+      <div className="max-w-4xl space-y-6">
         <Link
           href={`/${role}/dashboard`}
           className="inline-flex items-center gap-2 text-xs font-bold text-[#009966] hover:text-[#007A52] transition-colors"
@@ -111,6 +109,6 @@ export function DashboardSettingsView({ role = "patient" }) {
           </form>
         </div>
       </div>
-    </div>
+    </DashboardShell>
   );
 }
