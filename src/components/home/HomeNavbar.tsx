@@ -25,8 +25,6 @@ export const defaultHomeNavLinks: NavLinkItem[] = [
   { title: "Reviews", href: "/#reviews" },
   { title: "Pricing", href: "/#pricing" },
   { title: "Research", href: "/#research" },
-  { title: "About Us", href: "/pages/about" },
-  { title: "Contact", href: "/pages/contact" },
 ];
 
 interface HomeNavbarProps {
@@ -37,7 +35,9 @@ export function HomeNavbar({ links }: HomeNavbarProps = {}) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("/");
   const scrolledRef = useRef(false);
+  const activeSectionRef = useRef("/");
   const tickingRef = useRef(false);
   const navLinks = links || defaultHomeNavLinks;
 
@@ -48,6 +48,26 @@ export function HomeNavbar({ links }: HomeNavbarProps = {}) {
         scrolledRef.current = nextScrolled;
         setScrolled(nextScrolled);
       }
+
+      if (pathname === "/") {
+        let nextSection = "/";
+        if (window.scrollY >= 200) {
+          for (const item of navLinks) {
+            if (item.href.startsWith("/#")) {
+              const id = item.href.slice(2);
+              const el = document.getElementById(id);
+              if (el && el.getBoundingClientRect().top <= 160) {
+                nextSection = item.href;
+              }
+            }
+          }
+        }
+        if (nextSection !== activeSectionRef.current) {
+          activeSectionRef.current = nextSection;
+          setActiveSection(nextSection);
+        }
+      }
+
       tickingRef.current = false;
     };
 
@@ -61,9 +81,37 @@ export function HomeNavbar({ links }: HomeNavbarProps = {}) {
     updateScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname, navLinks]);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMobileMenuOpen(false);
+    if (pathname !== "/") return;
+
+    if (href === "/") {
+      e.preventDefault();
+      activeSectionRef.current = "/";
+      setActiveSection("/");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (href.startsWith("/#")) {
+      const id = href.slice(2);
+      const el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        activeSectionRef.current = href;
+        setActiveSection(href);
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
 
   const isLinkActive = (href: string) => {
+    if (pathname === "/") {
+      if (href === "/") return activeSection === "/";
+      if (href.startsWith("/#")) return activeSection === href;
+    }
     if (href === "/") return pathname === "/";
     if (href.startsWith("/#")) return false;
     return pathname === href || pathname.startsWith(`${href}/`);
@@ -102,6 +150,7 @@ export function HomeNavbar({ links }: HomeNavbarProps = {}) {
               <Link
                 key={item.title}
                 href={item.href}
+                onClick={(e) => handleLinkClick(e, item.href)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150 ${
                   active
                     ? "bg-[#009966]/12 text-[#007A52] border border-[#009966]/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
