@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import "aos/dist/aos.css";
 function isReactHydrated(el) {
@@ -10,7 +10,7 @@ function isReactHydrated(el) {
     }
     return false;
 }
-export function AOSProvider() {
+function AOSProviderInner() {
     const pathname = usePathname();
     useEffect(() => {
         if (typeof window === "undefined" ||
@@ -80,4 +80,12 @@ export function AOSProvider() {
         };
     }, [pathname]);
     return null;
+}
+
+export function AOSProvider() {
+    return (
+        <Suspense fallback={null}>
+            <AOSProviderInner />
+        </Suspense>
+    );
 }
